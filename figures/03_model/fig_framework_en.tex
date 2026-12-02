@@ -1,0 +1,62 @@
+% Theoretical framework diagram, English, standalone and cropped for slides.
+% Signal equations follow the manuscript verbatim: (eq:q), (eq:F), (eq:B) carry the
+% obligor and time subscripts, while (eq:M) and (eq:R) suppress them, as in the paper.
+% Compile: xelatex fig_framework_en.tex
+\documentclass[border=8pt,11pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+
+\begin{document}
+\begin{tikzpicture}[
+  >={Stealth[length=2.4mm]},
+  box/.style={draw,rounded corners=2pt,align=center,font=\normalsize,inner sep=10pt,minimum height=20mm},
+  src/.style={box,fill=gray!8,text width=2cm},
+  sig/.style={box,fill=blue!4,text width=4.5cm},
+  jud/.style={box,fill=green!6,text width=5cm},
+  rat/.style={box,fill=orange!8,text width=4.4cm},
+  old/.style={box,fill=orange!4,font=\footnotesize,text width=2.4cm},
+  lab/.style={font=\normalsize,fill=white, inner sep=2pt},
+  x=1cm,y=1cm]
+
+% ---------- real world ----------
+\node[src] (z) at (0,1.5) {$z_{t}$\\Geopolitical shock};
+\node[src] (u) at (0,-1.5) {$u_{t}$\\Idiosyncratic shock};
+\node[box,fill=gray!15,text width=3.3cm] (q) at (4.2,0) {$q_{t} = \bar q - \alpha z_{t} + u_{t}$ \\Latent repayment capacity};
+\draw[->] (z.east) -- node[lab,above,sloped,pos=0.5] {$-\alpha$} (q.163);
+\draw[->] (u.east) -- node[lab,below,sloped,pos=0.5] {} (q.197);
+
+% ---------- signals ----------
+\node[sig] (BG) at (10.2,4.1) {$B^{G}_{t}=q_{t}-k_Gz_{t}+e^{G}_{t}$\\[2pt] Green bond signal,\\precision $p_G$};
+\node[sig] (M0) at (10.2,1.2) {$M_{0}$\\Prior credit judgement,\\precision $p_0$};
+\node[sig] (F)  at (10.2,-1.2) {$F_{t}=q_{t}+e^{F}_{t}$\\Firm-level credit signal,\\precision $p_F$};
+\node[sig] (BC) at (10.2,-4.1) {$B^{C}_{t}=q_{t}-k_C z_{t}+e^{C}_{t}$\\[2pt] Conventional bond signal,\\precision $p_C$};
+\begin{scope}[on background layer]
+\node[draw,dashed,rounded corners=3pt,fit=(M0)(F),inner sep=5pt,fill=gray!3] (common) {};
+\end{scope}
+\node[font=\footnotesize,anchor=south] at ($(common.north)+(0,0.08)$) {Shared by both bonds};
+\draw[->] (q.east) -- (BG.west);
+\draw[->] (q.east) -- (BC.west);
+\draw[->] (q.east) -- (F.west);
+
+% ---------- judgement ----------
+\node[jud] (MG) at (17.3,2.1) {$M^{G}_t=w_0M_{0}+w_FF_{t}+w_GB^{G}_t$  \\[2pt] Combined Credit judgement};
+\node[jud] (MC) at (17.3,-2.1) {$M^{C}_t=w_0M_{0}+w_FF_{t}+w_CB^{C}_t$ \\[2pt] Combined Credit judgement};
+\draw[->] (BG.east) -- node[lab,above,sloped,pos=0.55] {$w_G$} (MG.west);
+\draw[->] (BC.east) -- node[lab,below,sloped,pos=0.55] {$w_C$} (MC.west);
+\draw[->] (common.east) -- node[lab,above,sloped,pos=0.6] {$w_0,\,w_F$} (MG.west);
+\draw[->] (common.east) -- node[lab,below,sloped,pos=0.6] {$w_0,\,w_F$} (MC.west);
+
+% ---------- rating ----------
+\node[rat] (RG) at (24.1,2.1) {$R^{G}_t=\rho R^{G}_{t-1}+(1-\rho)M^{G}_t$\\[2pt] Rating decision};
+\node[rat] (RC) at (24.1,-2.1) {$R^{C}_t=\rho R^{C}_{t-1}+(1-\rho)M^{C}_t$\\[2pt] Rating decision};
+\node[old] (RG0) at (24.1,4.9) {$R^{G}_{t-1}$\\ Green bond rating in previous period};
+\node[old] (RC0) at (24.1,-4.9) {$R^{C}_{t-1}$\\ Conventional bond rating in previous period};
+\draw[->] (MG.east) -- node[lab,above] {$1-\rho$} (RG.west);
+\draw[->] (MC.east) -- node[lab,below] {$1-\rho$} (RC.west);
+\draw[->] (RG0.south) -- node[lab,right] {$\rho$} (RG.north);
+\draw[->] (RC0.north) -- node[lab,right] {$\rho$} (RC.south);
+\end{tikzpicture}
+\end{document}
