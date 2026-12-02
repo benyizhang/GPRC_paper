@@ -2,12 +2,6 @@
 \label{sec:results}
 
 We report the results in the order in which the designs tighten. We begin with the unmatched bond universe (\autoref{sec:res_unmatched}) and the within-pair rating gap (\autoref{sec:res_rd}), then turn to the matched difference-in-differences estimates that are our main result (\autoref{sec:res_did}) and their validity (\autoref{sec:res_validity}), the timing of the response on each side of a pair (\autoref{sec:res_dynamics}) and the reading of the estimates against H1 to H3 (\autoref{sec:res_model}). Throughout, the treatment is the lagged high-GPRC state $D_{c,t-1}$, the indicator that the GPRC overhang of \autoref{sec:data} was positive in the previous quarter, which the tables label GPRC overhang$_{t-1}$. A coefficient on it compares quarters that follow a high-GPRC quarter with all other quarters, and is not the effect of entering the state. Ratings are measured in notches, with higher values denoting better credit quality, and the within-pair gap is green minus conventional.
-%------------------------------
-% Regression results
-%------------------------------
-\input{tables/tab_subsample}
-\input{tables/tab_rd_both}
-\input{tables/tab_did_both}
 
 \subsection{Unmatched Evidence}
 \label{sec:res_unmatched}
@@ -41,6 +35,14 @@ The economic reading follows from adding the two. In column (3) of Panel B the c
 Outside high-GPRC episodes, $\beta_2$ is small without controls in the Mahalanobis block, $-0.008$ and insignificant under quarter fixed effects and $-0.022$ and marginal under sector-quarter fixed effects, but with the controls it runs from $-0.031$ (SE 0.011) to $-0.038$ across the sector$\times$quarter and sector$\times$country$\times$quarter cells of that block and is significant at the 1\% level in every such cell of both blocks. Green bonds thus carry a lower conditional rating than their matched conventional counterparts to begin with, and the differential in high-GPRC quarters adds to a gap that already exists. The $\beta_2$ row is not comparable across the two blocks, because the bias correction shifts the conventional side only and is collinear with $\mathrm{Green}_i$ by construction, which is why the coefficient is about twice as large in the Abadie-Imbens block.
 
 The ten controls carry the signs the rating-determinants literature of \autoref{sec:lit} predicts, and each retains its sign in every cell of the table. Ratings are higher for larger firms (log assets, $+0.32$ to $+0.39$), more profitable firms (return on assets, $+0.14$ to $+0.15$), firms in richer countries (log real GDP per capita, $+1.02$ to $+1.13$) and in countries running current-account surpluses ($+0.05$ to $+0.06$). They are lower with leverage ($-0.11$ to $-0.16$), leverage volatility (about $-0.05$), membership of the bottom interest-coverage quantile ($-0.10$ to $-0.11$), government debt ($-0.88$ to $-1.13$) and term-spread volatility (about $-0.05$). Government expenditure relative to GDP enters positively, and with an ambiguous prior we count it neither for nor against the specification. Dropping loss frequency from the control set, for the reason given in \autoref{sec:controls}, moves the interaction from $-0.0678$ to $-0.0677$.
+
+%------------------------------
+% Regression results
+%------------------------------
+\input{tables/tab_subsample}
+\input{tables/tab_rd_both}
+\input{tables/tab_did_both}
+
 
 \subsection{Validity of the Differential}
 \label{sec:res_validity}
