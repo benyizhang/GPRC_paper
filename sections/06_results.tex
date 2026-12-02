@@ -80,7 +80,7 @@ Check this and correct in both the main text and the description of Figure 11.
         \footnotesize
           This figure reports the parallel analysis. Each cell is one regression, and each is the same equation \eqref{eq:pt} that produces Panels A and B of Table~\ref{tab:did_fw_robust}. Horizons $-4$ to $-2$ are the leads that test parallel trends and should sit on zero, and horizons $0$ to $+4$ trace the dynamic response. There is no horizon $-1$ because the treatment is already dated one quarter back, so $D_{c,t+1}$ would be the contemporaneous raw risk state rather than a lead. This is a feature of the dating rather than a missing estimate. Bands are $90\%$ (dark) and $95\%$ (light). The joint $p$ of the three leads is printed in each cell. Lead-and-lag path of the interaction, for the two matched samples (columns) and the two fixed-effect structures (rows), under sector$\times$country$\times$quarter clustering.
     \end{minipage}
-\includegraphics[width=0.8\linewidth]{figures/memo/fig_pt_quiet.pdf}
+\includegraphics[width=0.8\linewidth]{figures/06_results/fig_pt_quiet.pdf}
 \end{figure}
 
 \begin{figure}[htbp!]
@@ -91,7 +91,7 @@ Check this and correct in both the main text and the description of Figure 11.
     This figure reports the joint test of the lead interactions in all 20 model specifications, including two matched samples, two fixed-effect structures and five clustering schemes. Failing to reject (a point outside the shaded region) is the desired outcome.
 \end{minipage}
 \label{fig:joint}
-\includegraphics[width=0.9\linewidth]{figures/memo/fig_leadlag_joint.pdf}
+\includegraphics[width=0.9\linewidth]{figures/06_results/fig_leadlag_joint.pdf}
 \end{figure}
 
 Second, we ask whether the matching machinery, or the systematic issue-year gap between green bonds and their matches, can manufacture the interaction on its own. Green bonds are issued later than their matched conventional bonds, with a standardised issue-year difference of about 0.43, the one structural asymmetry a sceptic would nominate. We re-run the matching algorithm on a universe containing no green bonds at all, pairing conventional bonds with conventional bonds of the same credit obligor under the same rule, and label the later-issued bond of each pair pseudo-green, in the spirit of the same-issuer pair design of \citet{larcker_wheres_2020}. This yields 4,609 pseudo pairs and 89,039 bond-quarters under quarter fixed effects (89,028 under sector-quarter), so the placebo is better powered than the estimate it checks. The check passes if the pseudo-green interaction is indistinguishable from zero, and it is, at $-0.003$ and $-0.008$ under the two fixed-effect structures, with $p$-values from 0.490 to 0.793, against $-0.068$ and $-0.062$ for the actual green interaction (Panel C.1). The largest pseudo coefficient in absolute value is 0.0075, roughly one eighth of the smallest actual estimate. In \autoref{fig:pairs} the actual intervals lie entirely to the left of zero and the pseudo intervals all straddle it.
@@ -100,7 +100,7 @@ Second, we ask whether the matching machinery, or the systematic issue-year gap 
 \centering
 \caption{Pseudo pairs. The interaction coefficient with $95\%$ confidence intervals, actual green bonds against pseudo-green bonds built from conventional bonds only by the same matching algorithm, with the later-issued bond of each pair labelled pseudo-green.}
 \label{fig:pairs}
-\includegraphics[width=\linewidth]{figures/memo/fig_pseudopairs_p.png}
+\includegraphics[width=\linewidth]{figures/06_results/fig_pseudopairs_p.pdf}
 \end{figure}
 
 Third, we ask whether the interaction could come from global co-movement in geopolitical risk rather than from the risk of the country to which the bond is exposed. Within each quarter we permute the high-GPRC state across the sample countries, holding the number of countries in the state at its actual value and randomising only their identity, re-estimate the full model and repeat the exercise 5,000 times under a fixed seed.
@@ -121,7 +121,7 @@ alongside. Because every draw carries the true timing of the global episodes, th
     This figure reports the randomisation inference on which countries are at risk. Null distribution of the cluster-$t$ of the interaction over $5,000$ draws in which the number of countries under elevated risk in each quarter is held at its actual value and only their identity is randomised. The vertical line is the actual statistic, and $p$ is the share of draws at least as extreme in absolute value. A small $p$ is the desired outcome.
 \end{minipage}
 \label{fig:ri}
-    \includegraphics[width=0.8\linewidth]{figures/memo/fig_ri_null_scq.png}
+    \includegraphics[width=0.8\linewidth]{figures/06_results/fig_ri_null_scq.pdf}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -132,7 +132,7 @@ alongside. Because every draw carries the true timing of the global episodes, th
     This figure reports the placebo outcomes sorted by $p$-value. Each pre-determined characteristic is taken in turn as the dependent variable, with the specification, fixed effects and clustering unchanged. Points outside the shaded region are insignificant at the $10\%$ level, which is the desired outcome for the eleven placebo outcomes. The rating itself, in the upper facet, is a positive control and must fall inside it.
 \end{minipage}
 \label{fig:placout}
-\includegraphics[width=0.8\linewidth]{figures/memo/fig_panelD_balance.pdf}
+\includegraphics[width=0.8\linewidth]{figures/06_results/fig_panelD_balance.pdf}
 \end{figure}
 
 Fourth, we place on the left-hand side variables that cannot respond to geopolitical risk. The pairs are balanced on issue year only within the three-year caliper and green bonds are systematically younger. If that imbalance, or any other pre-existing difference within a pair, drove the interaction, the same specification would find an effect on a characteristic fixed at issuance. This is the diagnostic of \citet{pei_poorly_2019}, namely that
@@ -153,7 +153,7 @@ The single interaction coefficient reports an average per high-GPRC quarter and 
 %    The value at horizon $h$ is the running total of the lag interactions from $0$ through $h$, so it reads as the rating gap opened up by $h$ quarters into a spell of elevated geopolitical risk, for the two matched samples and the two fixed-effect structures. Bands are $90\%$ (dark) and $95\%$ (light) with delta-method standard errors. The five-quarter total runs from $-0.166$ to $-0.176$ across the four cells, is negative in every one of them and its band never touches zero.
 %\end{minipage}
 %\label{fig:cum}
-%\includegraphics[width=0.8\linewidth]{figures/memo/fig_leadlag_cumpath_scq.pdf}
+%\includegraphics[width=0.8\linewidth]{figures/_unused/fig_leadlag_cumpath_scq.pdf}
 %\end{figure}
 
 The distributed lags describe the differential but not the two paths that produce it. To see when each side moves, we estimate the local projections of \autoref{eq:lp} \citep{jorda_estimation_2005}
@@ -182,13 +182,13 @@ The differential is therefore a matter of timing. Within the window we observe, 
 
     \begin{minipage}[t]{\linewidth}\centering
     \text{Panel A: Green bonds and conventional bonds}\\[2pt]
-    \includegraphics[width=\linewidth]{figures/memo/fig_lp_gbcb.pdf}
+    \includegraphics[width=\linewidth]{figures/06_results/fig_lp_gbcb.pdf}
     \end{minipage}
     \vspace{2mm}
 
     \begin{minipage}[t]{\linewidth}\centering
     \text{Panel B: Rating difference between green and conventional bonds}\\[2pt]
-    \includegraphics[width=\linewidth]{figures/memo/fig_lp_rd.pdf}
+    \includegraphics[width=\linewidth]{figures/06_results/fig_lp_rd.pdf}
     \end{minipage}
 \end{figure}
 

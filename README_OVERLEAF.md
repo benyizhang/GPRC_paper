@@ -23,9 +23,12 @@ sections/01_introduction.tex ... 08_conclusion.tex
 appendix/A_proofs.tex        Appendix A (proofs, model), input by main.tex
 appendix/online_appendix_A_wse.tex   WSE matching design, input by online_appendix.tex
 tables/tab_*.tex             regression tables, verbatim from the results memo
-figures/user/                the authors' figures (Data Section, GRPC)
-figures/memo/                figures from the results memo
-figures/model/               fig_model_paths.pdf (Section 3 illustration)
+figures/03_model/            figures of sections/03_model.tex (every figure is a PDF, one folder per file that includes it)
+figures/04_data/             figures of sections/04_data.tex
+figures/05_strategy/         figures of sections/05_strategy.tex
+figures/06_results/          figures of sections/06_results.tex
+figures/online_appendix/     figures of online_appendix.tex
+figures/_unused/             files that neither document includes
 ```
 
 ## Notes
