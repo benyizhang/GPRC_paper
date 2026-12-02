@@ -1,0 +1,362 @@
+% Appendix A — Proofs for Section 3.
+
+% -----------------------------------------------------------------
+% Appendix A: CRA credit judgement with only information precision channel
+% -----------------------------------------------------------------
+\begin{appendices}
+\numberwithin{equation}{section}
+\section{Credit Judgement}
+\subsection{CRA Baseline Credit Judgement: \texorpdfstring{$k_b = 0$}{kb = 0}}
+\label{app:a.1}
+In the baseline setting ($k_b = 0$) described in Section~\ref{sec:model_env}, the credit signals simplify to $F_t = q_t + e^F_t$ and $B^b_t = q_t + e^b_t$ for $b \in \{G, C\}$. The respective error terms are conditionally independent given $q_t$ and are normally distributed with precisions $p_F= 1/v_F$ and $p_b=1/v_b$. Accordingly, the prior distribution of $q_t$ and the signal distributions conditional on $q_t$ can be specified as
+\begin{equation}
+\label{appA:func1}
+q_t \sim N \left(M_0, 1/p_0\right), \qquad
+F_t \mid q_t \sim N \left(q_t, 1/p_F\right), \qquad
+B^b_t \mid q_t \sim N \left(q_t, 1/p_b\right),
+\end{equation}
+with the corresponding probability density functions
+\begin{equation}
+\label{appA:func2}
+\begin{split}
+f(q_t) & = \sqrt{\frac{p_0}{2\pi}} \exp \left\{ -\frac{p_0}{2} (q_t - M_0)^2 \right\}, \\[2mm]
+f(F_t \mid q_t) &= \sqrt{\frac{p_F}{2\pi}} \exp \left\{ -\frac{p_F}{2} (F_t - q_t)^2   \right\}, \\[2mm]
+f(B^b_t \mid q_t) &= \sqrt{\frac{p_b}{2\pi}} \exp \left\{ -\frac{p_b}{2} (B^b_t - q_t)^2 \right\}.
+\end{split}
+\end{equation}
+
+Applying Bayes' rule, the posterior density function of $q_t$ is proportional to the product of its prior density and the conditional likelihoods of $F_t$ and $B^b_t$. Other terms that do not depend on $q_t$ are absorbed into a proportionality constant, and we have
+\begin{equation}
+\begin{split}
+    f \left(q_t \mid F_t, B^b_t\right)
+    & \propto f(q_t) f \left(F_t \mid q_t\right) f \left(B^b_t \mid q_t\right) \\
+    & \propto \exp \left\{ -\frac{1}{2}\bigg[ (p_0 + p_F + p_b) q_t^2 - 2 q_t \left( p_0 M_0 + p_F F_t + p_b B^b_t \right) \bigg] \right\} \\
+    & \propto \exp \left\{ -\frac{1}{2} P \bigg[ q_t^2 - 2 q_t \cdot \frac{p_0 M_0 + p_F F_t + p_b B^b_t}{P} \bigg] \right\} \\
+    & \propto \exp \left\{ -\frac{1}{2} P \bigg[ q_t^2 - 2 q_t m^b_t \bigg] \right\} \\
+    & \propto \exp \left\{ -\frac{1}{2} P \left( q_t - m^b_t \right)^2 \right\},
+\end{split}    
+\end{equation}
+where $P \equiv p_0 + p_F + p_b$ and $m^b_t \equiv \left( p_0 M_0 + p_F F_t + p_b B^b_t \right)/P$. The posterior density function of $q_t$ thus takes the form of a normal kernel with mean $m^b_t$ and precision $P$, implying
+\begin{equation}
+q_t \mid F_t, B^b_t \sim N \left( m^b_t, 1/P \right), \qquad \mathbb{E}_t[q_t] = m^b_t. 
+\end{equation}
+The CRA adopts the posterior mean as its credit judgement. Distributing the total precision $P$ across the three terms of $m^b_t$, we express the CRA's baseline credit judgement $M^b_t$ as a precision-weighted average
+\begin{equation}
+\begin{split}
+M^b_t \equiv \mathbb{E}_t[q_t]
+& = \frac{p_0 M_0 + p_F F_t + p_b B^b_t}{P} \\[2mm]
+& = \frac{p_0}{P} M_0 + \frac{p_F}{P} F_t + \frac{p_b}{P} B^b_t \\[2mm]
+& = w_0 M_0 + w_F F_t + w_b B^b_t, \\
+w_0 = \frac{p_0}{P}, \quad & w_F = \frac{p_F}{P}, \quad w_b = \frac{p_b}{P}.
+\end{split}
+\end{equation}
+The three weights are strictly positive and sum to one. The condition $p_0 > 0$ ensures that the static prior invariably retains a positive weight in the judgement of both bonds. Note that the total precision $P$ and the weights $w_0$ and $w_F$ are evaluated separately for each bond type, since they depend on the bond-specific precision $p_b$.
+
+\subsection{Credit Judgement: Incremental Risk Exposure, \texorpdfstring{$k_b > 0$}{kb > 0}}
+\label{app:a.2}
+
+Incorporating incremental risk exposure ($k_b >0$) extends the bond-specific credit signal in Eq.~\eqref{eq:B} to  $B^b_t = q_t - k_b z_t + e^b_t$ for bond $b \in \{G, C\}$. Given that the CRA observes the geopolitical stress $z_t$ and knows the risk exposure parameter $k_b$, the conditional distribution of the bond-level credit signal $B^b_t$, given $q_t$, can be written as
+\begin{equation}
+B^b_t \mid q_t \sim N \left(q_t - k_b z_t, 1/p_b\right).
+\end{equation}
+Meanwhile, the prior distribution of $q_t$ and the obligor-level signal distribution conditional on $q_t$ remain unchanged, as stated in Eq.~\eqref{appA:func1}. Consequently, the density function of the bond-level signal becomes 
+\begin{equation}
+f(B^b_t \mid q_t) = \sqrt{\frac{p_b}{2\pi}} \exp \left\{ -\frac{p_b}{2} (B^b_t - q_t + k_b z_t)^2 \right\},
+\end{equation}
+while the density functions $f(q_t)$ and $f(F_t \mid q_t)$ are those given in Appendix~\ref{app:a.1}. Following the Bayesian updating procedure, the posterior density function of $q_t$ is
+\begin{equation}
+\begin{split}
+    f \left(q_t \mid F_t, B^b_t\right)
+    & \propto f(q_t) f \left(F_t \mid q_t\right) f \left(B^b_t \mid q_t\right) \\
+    & \propto \exp \left\{ -\frac{1}{2}\bigg[ (p_0 + p_F + p_b) q_t^2 - 2 q_t \left( p_0 M_0 + p_F F_t + p_b (B^b_t + k_b z_t) \right) \bigg] \right\} \\
+    & \propto \exp \left\{ -\frac{1}{2} P \bigg[ q_t^2 - 2 q_t \cdot \frac{p_0 M_0 + p_F F_t + p_b (B^b_t + k_b z_t)}{P} \bigg] \right\} \\
+    & \propto \exp \left\{ -\frac{1}{2} P \bigg[ q_t^2 - 2 q_t \widehat m^b_t \bigg] \right\} \\
+    & \propto \exp \left\{ -\frac{1}{2} P \left( q_t - \widehat m^b_t \right)^2 \right\},
+\end{split}
+\end{equation}
+where $P \equiv p_0 + p_F + p_b$ and $\widehat m^b_t \equiv \left[ p_0 M_0 + p_F F_t + p_b (B^b_t + k_b z_t) \right]/P$. The posterior density of $q_t$ is therefore proportional to the kernel of a normal density function with mean $\widehat m^b_t$ and precision $P$, so that
+\begin{equation}
+q_t \mid F_t, B^b_t \sim N \left( \widehat m^b_t, 1/P \right), \qquad \mathbb{E}_t[q_t] = \widehat m^b_t .
+\end{equation}
+
+With $k_b >0$, bond $b$ bears the additional credit loss $k_b z_t$ under geopolitical stress, shifting its latent repayment capacity from $q_t$ to $q_t - k_b z_t$. The loss function in Eq.~\eqref{eq:loss_function} is therefore evaluated at $q_t - k_b z_t$ rather than $q_t$, and the first-order condition in Eq.~\eqref{eq:foc} holds with $\mathbb{E}_t[q_t - k_b z_t]$ in place of $\mathbb{E}_t[q_t]$. The partial-adjustment rule in Eq.~\eqref{eq:partial_adjustment} therefore applies with the posterior mean of $q_t - k_b z_t$ as the relevant credit judgement $\widehat M^b_t$, given by 
+\begin{equation}
+\begin{split}
+\label{appB:func5}
+\widehat M^b_t \equiv \mathbb{E}_t[q_t - k_b z_t]
+& = \widehat m^b_t - k_b z_t \\[2mm]
+& = \frac{p_0 M_0 + p_F F_t + p_b (B^b_t + k_b z_t)}{P} - k_b z_t \\[2mm]
+& = \frac{p_0}{P} M_0 + \frac{p_F}{P} F_t + \frac{p_b}{P} B^b_t + \frac{p_b}{P} k_b z_t - k_b z_t \\[2mm]
+& = w_0 M_0 + w_F F_t + w_b B^b_t - (1 - w_b) k_b z_t.
+\end{split}
+\end{equation}
+Hence, for $k_b>0$ the CRA credit judgement equals the baseline combination of the prior and the two credit signals derived in Appendix~\ref{app:a.1}, lowered by $(1 - w_b) k_b z_t$.  
+
+% -----------------------------------------------------------------
+% Appendix C： Proof of proposation
+% -----------------------------------------------------------------
+\section{Proof of Propositions}
+\subsection{Proof of Proposition~\ref{prop:common}}
+\label{app:B.1}
+
+% -----------------------------------------------------
+% Proposition 1: Common deterioration
+% -----------------------------------------------------
+% I am removing the whole baseline case because it is essentially more detailed replication of the proof already contained in the main tex
+% \textbf{\emph{Baseline case: $k_b = 0$}}
+
+% The proof traces the shock from the latent repayment capacity, through the credit judgement, to the rating response. The geopolitical shock enters Eqs.~\eqref{eq:q}--\eqref{eq:B} through $q_t$, since the other terms $\bar q$, $u_t$, $e^F_t$ and $e^b_t$ do not depend on $z_t$. The first-order derivatives of $q_t$, $F_t$ and $B^b_t$ with respect to $z_t$ are thus
+% \begin{equation}
+% \frac{\partial q_t}{\partial z_t} = -\alpha, \qquad
+% \frac{\partial F_t}{\partial z_t} = \frac{\partial q_t}{\partial z_t} = -\alpha, \qquad
+% \frac{\partial B^b_t}{\partial z_t} = \frac{\partial q_t}{\partial z_t} = -\alpha.
+% \end{equation}
+% Since the prior judgement $M_0$ predates the shock and the Bayesian weights $w_0$, $w_F$ and $w_b$ are functions of the information precisions alone, differentiating the credit judgement in Eq.~\eqref{eq:bayes_weights} with respect to $z_t$ yields
+% \begin{equation}
+% \begin{split}
+% \frac{\partial M^b_t}{\partial z_t}
+% & = w_0 \frac{\partial M_0}{\partial z_t} + w_F \frac{\partial F_t}{\partial z_t} + w_b \frac{\partial B^b_t}{\partial z_t} \\[2mm]
+% & = w_0 \cdot 0 - w_F \cdot \alpha - w_b \cdot \alpha \\[2mm]
+% & = -(w_F + w_b) \alpha.
+% \end{split}
+% \end{equation}
+% The lagged rating $R^b_{t-1}$ is a known value from the previous quarter. Substituting the response of the credit judgement into the first-order derivative of Eq.~\eqref{eq:partial_adjustment} with respect to $z_t$, we obtain
+% \begin{equation}
+% \begin{split}
+% \frac{\partial R^b_t}{\partial z_t}
+% & = \rho \frac{\partial R^b_{t-1}}{\partial z_t} + (1-\rho) \frac{\partial M^b_t}{\partial z_t} \\[2mm]
+% & = -(1-\rho) (w_F + w_b) \alpha \\[2mm]
+% & = -(1-\rho) \alpha \frac{p_F + p_b}{p_0 + p_F + p_b} <0.
+% \end{split}
+% \end{equation}
+% With $\alpha>0$, $0<\rho<1$ and strictly positive information precisions, each factor in the last line is positive, and the rating response is therefore negative for both bonds, $b \in \{G, C\}$.
+% \vspace{3mm}
+
+\noindent \textbf{\emph{Incremental risk exposure case: $k_b > 0$}}
+
+The baseline case $(k_b=0)$ is established in Eq.~\eqref{eq:dR}. We now consider the extension with incremental risk exposure, $(k_b>0)$. The first-order derivatives of $(q_t)$ and $(F_t)$ with respect to $(z_t)$ remain unchanged from the baseline case, while that of the bond-level signal in Eq.~\eqref{eq:B}  becomes
+\begin{equation}
+\frac{\partial B^b_t}{\partial z_t} = \frac{\partial q_t}{\partial z_t} - k_b = -(\alpha + k_b).
+\end{equation}
+The unrestricted credit judgement $\widehat M^b_t$ in Eq.~\eqref{appB:func5} carries the additional term $-(1 - w_b) k_b z_t$. Differentiating $\widehat M^b_t$ with respect to $z_t$ yields
+\begin{equation}
+\begin{split}
+\frac{\partial \widehat M^b_t}{\partial z_t}
+& = w_0 \frac{\partial M_0}{\partial z_t} + w_F \frac{\partial F_t}{\partial z_t} + w_b \frac{\partial B^b_t}{\partial z_t} - (1 - w_b) k_b \\[2mm]
+& = - w_F \alpha - w_b (\alpha + k_b) - (1 - w_b) k_b \\[2mm]
+& = - w_F \alpha - w_b \alpha - w_b k_b - k_b + w_b k_b \\[2mm]
+& = -(w_F + w_b) \alpha - k_b.
+\end{split}
+\end{equation}
+The partial-adjustment rule in Eq.~\eqref{eq:partial_adjustment} applies with $\widehat M^b_t$ as the credit judgement, as shown in Appendix~\ref{app:a.2}. Substituting the response of $\widehat M^b_t$ into the first-order derivative of Eq.~\eqref{eq:partial_adjustment} with respect to $z_t$, we obtain
+\begin{equation}
+\begin{split}
+\frac{\partial R^b_t}{\partial z_t}
+\label{appC:func6}
+& = \rho \frac{\partial R^b_{t-1}}{\partial z_t} + (1-\rho) \frac{\partial \widehat M^b_t}{\partial z_t} \\[2mm]
+& = -(1-\rho) \bigg[ (w_F + w_b) \alpha + k_b \bigg] \\[2mm]
+& = -(1-\rho) \bigg[ \alpha \frac{p_F + p_b}{p_0 + p_F + p_b} + k_b \bigg] <0 .
+\end{split}
+\end{equation}
+Since the previous-period rating is predetermined with respect to the contemporaneous geopolitical shock, $\partial R_{t-1}^b/\partial z_t=0$.
+The incremental risk exposure adds $k_b > 0$ to the term in brackets, and the rating response is more negative than in the baseline case for both bonds, $b \in \{G, C\}$. Proposition~\ref{prop:common} therefore holds in both cases.
+
+
+% -----------------------------------------------------
+% Proposition 2: Differential incorporation
+% -----------------------------------------------------
+\subsection{Proof of Proposition~\ref{prop:diff}}
+\label{app:B.2}
+% I am removing the whole baseline case because it is essentially more detailed replication of the proof already contained in the main text and also it is just a case of incremental risk exposure proof with k_C,G=0 everywhere.
+% \textbf{\emph{Baseline case: $k_G = k_C = k_b = 0$}}
+
+% While Proposition~\ref{prop:common} reveals a negative rating response for both bonds, Proposition~\ref{prop:diff} concerns the divergence in their rating responses. The proof places the two responses side by side and traces their gap to the bond-level precisions $p_G$ and $p_C$. For the green and conventional bonds, Eq.~\eqref{eq:dR} reads
+% \begin{equation}
+% \label{appC:func7}
+% \frac{\partial R^G_t}{\partial z_t} = -(1-\rho) \frac{\alpha (p_F + p_G)}{p_0 + p_F + p_G}, \qquad
+% \frac{\partial R^C_t}{\partial z_t} = -(1-\rho) \frac{\alpha (p_F + p_C)}{p_0 + p_F + p_C}.
+% \end{equation}
+% Subtracting the rating response of the conventional bond from that of the green bond, we obtain
+% \begin{equation}
+% \label{appC:func8}
+% \begin{split}
+% \frac{\partial R^G_t}{\partial z_t} - \frac{\partial R^C_t}{\partial z_t}
+% & = -(1-\rho)\bigg[ \frac{\alpha (p_F + p_G)}{p_0 + p_F + p_G} - \frac{\alpha (p_F + p_C)}{p_0 + p_F + p_C} \bigg] \\[2mm]
+% & = -(1-\rho) \alpha \bigg[ \bigg( 1 - \frac{p_0}{p_0 + p_F + p_G} \bigg) - \bigg( 1 - \frac{p_0}{p_0 + p_F + p_C} \bigg) \bigg] \\[2mm]
+% & = -(1-\rho) \alpha \bigg[ \frac{p_0}{p_0 + p_F + p_C} - \frac{p_0}{p_0 + p_F + p_G} \bigg] \\[2mm]
+% & = -(1-\rho) \alpha p_0 \frac{(p_0 + p_F + p_G) - (p_0 + p_F + p_C)}{(p_0 + p_F + p_G)(p_0 + p_F + p_C)} \\[2mm]
+% & = -(1-\rho) \alpha p_0 \frac{(p_G - p_C)}{(p_0 + p_F + p_G)(p_0 + p_F + p_C)} < 0.
+% \end{split}
+% \end{equation}
+% With $\alpha>0$, $0<\rho<1$ and strictly positive information precisions, the sign of the gap is set by $p_G - p_C$. Given the assumption that $p_G > p_C$, the green bond rating therefore falls by more than the conventional bond rating in response to the same geopolitical shock.
+% \vspace{3mm}
+
+\noindent \textbf{\emph{Incremental risk exposure case: $k_G > k_C > 0$}}
+
+The baseline result with $k_G=k_C=0$ is established in Eq.~\eqref{eq:diff}. We now consider the extension with incremental risk exposure, $k_G>k_C>0$. Using the rating responses derived in Eq.~\eqref{appC:func6}, the difference between the green and conventional bond responses is given by
+%Beyond the information precision channel, the incremental risk exposure opens a second source of divergence in the rating responses. Eq.~\eqref{appC:func6} shows that a positive $k_b$ enters the rating response of each bond, and we assume that the green bond bears the larger risk exposure, $k_G > k_C > 0$. With both channels at work, the gap between the two rating responses in Eq.~\eqref{appC:func6} becomes
+\begin{equation}
+\begin{split}
+\frac{\partial R^G_t}{\partial z_t} - \frac{\partial R^C_t}{\partial z_t}
+& = -(1-\rho) \bigg[ \alpha \frac{p_F + p_G}{p_0 + p_F + p_G} + k_G \bigg] + (1-\rho) \bigg[ \alpha \frac{p_F + p_C}{p_0 + p_F + p_C} + k_C \bigg] \\[2mm]
+& = -(1-\rho) \alpha \bigg[ \frac{p_F + p_G}{p_0 + p_F + p_G} - \frac{p_F + p_C}{p_0 + p_F + p_C} \bigg] - (1-\rho) (k_G - k_C) \\[2mm]
+& = -(1-\rho) \bigg[ \frac{\alpha p_0 (p_G - p_C)}{(p_0 + p_F + p_G)(p_0 + p_F + p_C)} + k_G - k_C \bigg] < 0.
+\end{split}
+\end{equation}
+The information precision channel alone delivers the baseline gap in baseline case in Eq.~\eqref{eq:diff}, and the larger risk exposure of the green bond widens it by $(1-\rho)(k_G - k_C)$. Proposition~\ref{prop:diff} therefore holds in both cases.
+
+% -----------------------------------------------------
+% Proposition Covergence: Covergence
+% -----------------------------------------------------
+
+% -----------------------------------------------------
+% Proposition 3: Temporary rating divergence
+% -----------------------------------------------------
+\subsection{Proof of Proposition~\ref{prop:rating convergence}}
+\label{app:B.3}
+\textbf{\emph{Baseline case: $k_G = k_C = k_b = 0$}}
+
+Proposition~\ref{prop:rating convergence} extends the rating responses in Propositions~\ref{prop:common} and~\ref{prop:diff} from the onset of the shock to every post-shock horizon $h$. The proof starts from the credit judgement at horizon $h$, carries its response to the rating through the partial-adjustment rule, and closes with the gap between the two bonds. As in Appendix~\ref{app:B.1}, the baseline restriction implies $\partial F(h)/\partial z = \partial B^b/\partial z = -\alpha$, while the prior judgement $M_0$ predates the shock ($\partial M_0/\partial z = 0$) and the information precisions do not depend on $z$. Differentiating the credit judgement in Eq.~\eqref{eq:Mh} with respect to $z$ thus yields
+\begin{equation}
+\label{appC:func10}
+\begin{split}
+\frac{\partial M^b(h)}{\partial z}
+& = \frac{1}{p_0 + p_F(h) + p_b} \bigg[ p_0 \frac{\partial M_0}{\partial z} + p_F(h) \frac{\partial F(h)}{\partial z} + p_b \frac{\partial B^b}{\partial z} \bigg] \\[2mm]
+& = \frac{p_0 \cdot 0 - p_F(h) \cdot \alpha - p_b \cdot \alpha}{p_0 + p_F(h) + p_b} \\
+& = -\alpha + \frac{\alpha p_0}{p_0 + p_F(h) + p_b}.
+\end{split}
+\end{equation}
+The first term, $-\alpha$, is the response of the latent repayment capacity and is common to both bonds. The second term depends on the bond-specific signal precision $p_b$. Since $p_F(h)$ in Eq.~\eqref{eq:pFh} increases without bound over horizon $h$, while $p_0$ and $p_b$ remain unchanged, this term vanishes in the limit,
+\begin{equation}
+\label{appC:func11}
+\lim_{h\to\infty} \frac{\partial M^b(h)}{\partial z} = -\alpha + \lim_{h\to\infty} \frac{\alpha p_0}{p_0 + p_F(h) + p_b} = -\alpha, \quad b \in \{G, C\},
+\end{equation}
+as stated in Eq.~\eqref{eq:dMh}.
+
+Written at horizon $h$, the partial-adjustment rule in the first-order linear nonhomogeneous difference equation Eq.~\eqref{eq:partial_adjustment}, with initial condition $R^b(-1)$, links the rating $R^b(h)$ to the lagged rating $R^b(h-1)$ and the credit judgement $M^b(h)$. Substituting the same rule for the lagged rating repeatedly, back to the pre-shock rating $R^b(-1)$, we recover Eq.~\eqref{eq:Rh},
+\begin{equation}
+\label{appC:func12}
+\begin{split}
+R^b(h)
+& = \rho R^b(h-1) + (1-\rho) M^b(h) \\[2mm]
+& = \rho \bigg[ \rho R^b(h-2) + (1-\rho) M^b(h-1) \bigg] + (1-\rho) M^b(h) \\[2mm]
+& = \rho^{h+1} R^b(-1) + (1-\rho) \sum_{j=0}^{h} \rho^{h-j} M^b(j).
+\end{split}
+\end{equation}
+The pre-shock rating is predetermined ($\partial R^b(-1)/\partial z = 0$), and the geometric weights sum to $(1-\rho) \sum_{j=0}^{h} \rho^{h-j} = 1 - \rho^{h+1}$. Differentiating Eq.~\eqref{appC:func12} with respect to $z$ and substituting the judgement response in Eq.~\eqref{appC:func10}, we obtain
+\begin{equation}
+\label{appC:func13}
+\begin{split}
+\frac{\partial R^b(h)}{\partial z}
+& = \rho^{h+1} \frac{\partial R^b(-1)}{\partial z} + (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\partial M^b(j)}{\partial z} \\[2mm]
+& = (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\partial M^b(j)}{\partial z} \\[2mm]
+& = (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \bigg[ -\alpha + \frac{\alpha p_0}{p_0 + p_F(j) + p_b} \bigg] \\[2mm]
+& = -\alpha (1 - \rho^{h+1}) + (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0}{p_0 + p_F(j) + p_b}.
+\end{split}
+\end{equation}
+With $0<\rho<1$, $\rho^{h+1}$ vanishes as $h$ increases. The weighted sum vanishes as well, because the weight $\rho^{h-j}$ on any given horizon $j$ vanishes, while the fractions at the most recent horizons vanish as $p_F(j)$ increases without bound. 
+To see this, for any \(\varepsilon>0\), choose \(J\) sufficiently large that \(\alpha p_0/[p_0+p_F(j)+p_b]<\varepsilon\) for all \(j\geq J\). The contribution of the finitely many terms with \(j<J\) converges to zero as \(h\to\infty\), while the contribution of the remaining terms is bounded above by \(\varepsilon\), since the geometric weights sum to less than one. As \(\varepsilon\) is arbitrary, the weighted sum converges to zero.
+
+Taking the limit of Eq.~\eqref{appC:func13}, we obtain
+\begin{equation}
+\label{appC:func14}
+\begin{split}
+\lim_{h\to\infty} \frac{\partial R^b(h)}{\partial z}
+& = -\alpha \lim_{h\to\infty} (1 - \rho^{h+1}) + \lim_{h\to\infty} (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0}{p_0 + p_F(j) + p_b} \\[2mm]
+& = -\alpha \cdot 1 + 0 \\[2mm]
+& = -\alpha, \quad b \in \{G, C\},
+\end{split}
+\end{equation}
+as stated in Eq.~\eqref{eq:dRh}.
+
+Subtracting the rating response of the conventional bond from that of the green bond in Eq.~\eqref{appC:func13}, we derive the horizon-$h$ gap $D(h)$ in Proposition~\ref{prop:rating convergence},
+\begin{equation}
+\label{appC:func15}
+\begin{split}
+D(h)
+& = \frac{\partial R^G(h)}{\partial z} - \frac{\partial R^C(h)}{\partial z} \\[2mm]
+& = \bigg[ -\alpha (1 - \rho^{h+1}) + (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0}{p_0 + p_F(j) + p_G} \bigg] \\[2mm]
+& \quad - \bigg[ -\alpha (1 - \rho^{h+1}) + (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0}{p_0 + p_F(j) + p_C} \bigg] \\[2mm]
+& = (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \bigg[ \frac{\alpha p_0}{p_0 + p_F(j) + p_G} - \frac{\alpha p_0}{p_0 + p_F(j) + p_C} \bigg] \\
+& = -(1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0 (p_G - p_C)}{(p_0 + p_F(j) + p_G)(p_0 + p_F(j) + p_C)} < 0.
+\end{split}
+\end{equation}
+At the onset of the shock, with $h=0$ and $p_F(0)=p_F$, the gap coincides with the contemporaneous gap in Eq.~\eqref{eq:diff}. Given the assumption that $p_G>p_C$, Eq.~\eqref{appC:func15} implies that the green bond rating response is more negative than the conventional bond rating response at every finite horizon. The gap nonetheless closes in the limit, because both rating responses converge to $-\alpha$ in Eq.~\eqref{appC:func14},
+\begin{equation}
+\label{appC:func16}
+\lim_{h\to\infty} D(h) = \lim_{h\to\infty} \frac{\partial R^G(h)}{\partial z} - \lim_{h\to\infty} \frac{\partial R^C(h)}{\partial z} = -\alpha - (-\alpha) = 0.
+\end{equation}
+The rating divergence induced by the information precision channel is therefore temporary, as stated in Eq.~\eqref{eq:limits}.
+\vspace{3mm}
+
+\noindent \textbf{\emph{Incremental risk exposure case: $k_G > k_C > 0$}}
+
+Because the increase in $z$ is permanent, the additional loss $k_b z$ borne by bond $b$ remains in place at every post-shock horizon, and the unrestricted credit judgement in Eq.~\eqref{appB:func5} holds at each of them. Incorporating the updated common obligor-level signal $F(h)$ and its precision $p_F(h)$ into  Eq.~\eqref{appB:func5}, we have
+\begin{equation}
+\label{appC:func17}
+\widehat M^b(h) = \frac{p_0 M_0 + p_F(h) F(h) + p_b B^b}{p_0 + p_F(h) + p_b} - \frac{p_0 + p_F(h)}{p_0 + p_F(h) + p_b} k_b z, \quad b \in \{G, C\}.
+\end{equation}
+The first-order derivative of the bond-level signal now becomes $\partial B^b/\partial z = -(\alpha + k_b)$, as shown in Appendix~\ref{app:B.1}, while $\partial F(h)/\partial z = -\alpha$ and $\partial M_0/\partial z = 0$ remain unchanged. Differentiating Eq.~\eqref{appC:func17} with respect to $z$ yields
+\begin{equation}
+\label{appC:func18}
+\begin{split}
+\frac{\partial \widehat M^b(h)}{\partial z}
+& = \frac{1}{p_0 + p_F(h) + p_b} \bigg[ p_0 \frac{\partial M_0}{\partial z} + p_F(h) \frac{\partial F(h)}{\partial z} + p_b \frac{\partial B^b}{\partial z} \bigg] - \frac{p_0 + p_F(h)}{p_0 + p_F(h) + p_b} k_b \\[2mm]
+& = \frac{- p_F(h) \alpha - p_b (\alpha + k_b)}{p_0 + p_F(h) + p_b} - \frac{p_0 + p_F(h)}{p_0 + p_F(h) + p_b} k_b \\[2mm]
+& = -\alpha \frac{p_F(h) + p_b}{p_0 + p_F(h) + p_b} - \frac{p_b + p_0 + p_F(h)}{p_0 + p_F(h) + p_b} k_b \\[2mm]
+& = -\alpha \frac{p_F(h) + p_b}{p_0 + p_F(h) + p_b} - k_b \\[2mm]
+& = -\alpha + \frac{\alpha p_0}{p_0 + p_F(h) + p_b} - k_b.
+\end{split}
+\end{equation}
+The exposure term $-k_b$ enters the judgement response in full and does not vary with $h$, whereas the term induced by the information precision channel is the same as in Eq.~\eqref{appC:func10} and vanishes in the limit as before,
+\begin{equation}
+\label{appC:func19}
+\lim_{h\to\infty} \frac{\partial \widehat M^b(h)}{\partial z} = -\alpha + \lim_{h\to\infty} \frac{\alpha p_0}{p_0 + p_F(h) + p_b} - k_b = -(\alpha + k_b), \quad b \in \{G, C\}.
+\end{equation}
+
+The partial-adjustment rule in Eq.~\eqref{eq:partial_adjustment} applies with $\widehat M^b$ as the credit judgement, as shown in Appendix~\ref{app:a.2}, so that Eq.~\eqref{appC:func12} holds with $\widehat M^b(j)$ in place of $M^b(j)$. Differentiating it with respect to $z$ and substituting the judgement response in Eq.~\eqref{appC:func18}, we obtain
+\begin{equation}
+\label{appC:func20}
+\begin{split}
+\frac{\partial R^b(h)}{\partial z}
+& = (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\partial \widehat M^b(j)}{\partial z} \\[2mm]
+& = (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \bigg[ -\alpha + \frac{\alpha p_0}{p_0 + p_F(j) + p_b} - k_b \bigg] \\[2mm]
+& = -(\alpha + k_b) (1-\rho) \sum_{j=0}^{h} \rho^{h-j} + (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0}{p_0 + p_F(j) + p_b} \\[2mm]
+& = -(\alpha + k_b) (1 - \rho^{h+1}) + (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0}{p_0 + p_F(j) + p_b}.
+\end{split}
+\end{equation}
+The weighted sum is the same as in Eq.~\eqref{appC:func13} and vanishes in the limit. Taking the limit of Eq.~\eqref{appC:func20}, we obtain
+\begin{equation}
+\label{appC:func21}
+\begin{split}
+\lim_{h\to\infty} \frac{\partial R^b(h)}{\partial z}
+& = -(\alpha + k_b) \lim_{h\to\infty} (1 - \rho^{h+1}) + \lim_{h\to\infty} (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0}{p_0 + p_F(j) + p_b} \\[2mm]
+& = -(\alpha + k_b) \cdot 1 + 0 \\[2mm]
+& = -(\alpha + k_b), \quad b \in \{G, C\}.
+\end{split}
+\end{equation}
+The long-run response of bond $b$ thus combines the response of the latent repayment capacity, $-\alpha$, with the bond-level risk exposure, $-k_b$.
+
+Subtracting the rating response of the conventional bond from that of the green bond in Eq.~\eqref{appC:func20}, we derive
+\begin{equation}
+\label{appC:func22}
+\begin{split}
+D(h)
+& = \frac{\partial R^G(h)}{\partial z} - \frac{\partial R^C(h)}{\partial z} \\[2mm]
+& = \bigg[ -(\alpha + k_G) (1 - \rho^{h+1}) + (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0}{p_0 + p_F(j) + p_G} \bigg] \\[2mm]
+& \quad - \bigg[ -(\alpha + k_C) (1 - \rho^{h+1}) + (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0}{p_0 + p_F(j) + p_C} \bigg] \\[2mm]
+& = -(k_G - k_C) (1 - \rho^{h+1}) \\[2mm]
+& \quad + (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \bigg[ \frac{\alpha p_0}{p_0 + p_F(j) + p_G} - \frac{\alpha p_0}{p_0 + p_F(j) + p_C} \bigg] \\[2mm]
+& = -(k_G - k_C) (1 - \rho^{h+1}) \\[2mm]
+& \quad - (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0 (p_G - p_C)}{(p_0 + p_F(j) + p_G)(p_0 + p_F(j) + p_C)} < 0.
+\end{split}
+\end{equation}
+The second term is the baseline gap in Eq.~\eqref{appC:func15}, which closes in the limit as shown in Eq.~\eqref{appC:func16}. The first term stems from the incremental risk exposure and persists. With the long-run responses in Eq.~\eqref{appC:func21}, the limit of the gap is
+\begin{equation}
+\label{appC:func23}
+\lim_{h\to\infty} D(h) = \lim_{h\to\infty} \frac{\partial R^G(h)}{\partial z} - \lim_{h\to\infty} \frac{\partial R^C(h)}{\partial z} = -(\alpha + k_G) + (\alpha + k_C) = -(k_G - k_C).
+\end{equation}
+The rating divergence induced by the information precision channel is therefore temporary in both cases, whereas the difference in incremental risk exposure leaves a persistent rating gap.
+
+
+\end{appendices}

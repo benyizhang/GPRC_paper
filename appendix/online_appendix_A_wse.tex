@@ -1,0 +1,37 @@
+% Online Appendix A — the weighted standardised Euclidean (WSE) matching design.
+% Fragment (no preamble): to be \input by the online-appendix driver. Rewritten from the user's
+% 04_matching WSE paragraphs (preserved voice) to the facts of results_memo_appendix.tex §A
+% (eq:wse_apx, weights (1,1,1,0.5), same eligibility screen, same control for 96.6% of green bonds).
+% No regression numbers are reported here by design.
+% Cross-references to the main text are written in words ("Section 5.2 of the main text") because
+% the online appendix may be compiled as a separate document; update if sections are renumbered.
+\subsection{The Weighted Standardised Euclidean Design}
+\label{app:wse}
+
+The main text pairs each green bond with a conventional bond of the same credit obligor by the Mahalanobis distance over four continuous bond characteristics (Section~5.2 of the main text). Given that nearest-neighbour matches may depend on the choice of distance metric, we also construct a matched sample using a weighted standardised Euclidean distance, and we use it as a robustness check on the main design. Every element of the procedure other than the distance function is held fixed. A conventional bond is eligible as a control only if it is associated with the same credit obligor as the green bond, agrees with it exactly on the seven contractual flags (callability, putability, straight-bond status, guarantee status, sinking-fund provision, extendibility and zero-coupon status) and satisfies the issue-year caliper $|\Delta\text{year}|\le 3$, that is, it was issued within three years before or after the green bond. The caliper is an eligibility screen applied before we compute any distance rather than a post-matching trim. It is narrower than the six-year issuance-date restriction used by \citet{zerbib_effect_2019} and the four-year restriction used by \citet{janda_estimation_2023}, and the nearest-neighbour selection follows the framework of \citet{flammer_corporate_2021}. % user-authored characterisation of the three designs (original 04_matching.tex); restored on 2026-09-13 as the user's own reading, not verified against abstracts
+Pair selection is one-to-one nearest-neighbour matching with replacement. We resolve ties at the minimum distance sequentially, by the absolute differences in issue date, years to maturity and coupon rate. Bond rating outcomes and GPRC exposure do not enter the pair selection.
+
+The distance is computed on the same four continuous bond characteristics as in the main design, years to maturity, the logarithm of the issuance amount, the coupon rate and the issue price. We standardise each characteristic over the full bond-level matching pool before calculating pairwise distances. Formally, for green bond $i$ and eligible conventional bond $j$, the weighted standardised Euclidean distance is
+\begin{equation}
+\label{eq:wse_apx}
+d_E(i,j)^2
+=
+\sum_{k=1}^{4}
+w_k\left(\frac{x_{ik}-x_{jk}}{s_k}\right)^2,
+\qquad
+w=(1,1,1,0.5),
+\end{equation}
+where $x_{ik}$ and $x_{jk}$ denote the values of characteristic $k$ for the green bond $i$ and the conventional bond $j$, $s_k$ is the standard deviation of characteristic $k$ over the full pool and the weights $w_k$ determine the contribution of each characteristic to the distance, with issue price receiving half the weight of the other three. The matched conventional bond is the eligible candidate that minimises $d_E(i,j)$. The relation to the main design is exact, because setting the off-diagonal elements of the covariance matrix in the Mahalanobis distance to zero and replacing its diagonal by these weights reduces the Mahalanobis distance to \eqref{eq:wse_apx}. The Euclidean design therefore differs from the main design only in ignoring the correlation among the four characteristics and in the relative weight it assigns to issue price.
+
+The two designs yield the same number of pairs and select the same control bond for 96.6\% of green bonds, which is why the estimates obtained under the Euclidean design track those of the main text so closely. The balance diagnostics of Section~5.3 of the main text, the standardised mean differences, the logit of the green indicator on the eleven gated covariates and the equivalence tests, are reported for both designs in this online appendix, together with the full grid of estimates under the Euclidean design.
+% TODO: insert \ref to the joint balance table and the two-design balance figure (memo appendix Table A.1 / Figure A.1) once the online appendix is assembled; labels not created here.
+% The sentence on Zerbib (2019) / Janda et al. (2023) / Flammer (2021) windows is the user's own (restored 2026-09-13); the three abstracts in references.bib do not describe the matching designs, so it rests on the user's reading of the full texts.
+
+% ===== NUMBER SOURCE TABLE =====
+% seven contractual flags; |Δyear| ≤ 3 eligibility screen; one-to-one with replacement | memo appendix §A L70–73; memo §1 steps 1–4
+% four features; weights w = (1,1,1,0.5); s_k = full-pool SD | ledger Balance block "WSE weights"; memo appendix eq:wse_apx (L75–81)
+% zero off-diagonals + manual diagonal reduces Mahalanobis to WSE | memo appendix L81–83
+% same number of pairs; same control for 96.6% of green bonds | ledger Balance block "WSE vs Mahalanobis"; memo appendix L83–85
+% eleven gated covariates | memo appendix Table A.1
+% ===== CITATION TABLE =====
+% (none) — the user's zerbib_effect_2019 / janda_estimation_2023 / flammer_corporate_2021 sentence was withheld pending verification; see the TODO above.

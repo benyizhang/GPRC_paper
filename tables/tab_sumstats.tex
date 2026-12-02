@@ -1,0 +1,52 @@
+% Cut verbatim from results_memo/results_memo_single.tex by checks/setup_manuscript.py.
+% Do not edit numbers here; the memo is the sole source.
+\begin{table}[htbp]\centering
+\caption{Summary statistics}\label{tab:sumstats}
+\begin{threeparttable}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccc|cccc}
+\toprule
+ & \multicolumn{4}{c}{Unmatched universe} & \multicolumn{4}{c}{Matched: Mahalanobis} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & \multicolumn{2}{c}{GB} & \multicolumn{2}{c}{CB} & \multicolumn{2}{c}{GB} & \multicolumn{2}{c}{CB} \\
+ & Mean & SD & Mean & SD & Mean & SD & Mean & SD \\
+\midrule
+\multicolumn{9}{l}{\textbf{Panel A: Bond characteristics} (unmatched 1,284 / 10,770 bonds)} \\[2pt]
+Years to maturity & 9.21 & 8.61 & 10.95 & 9.86 & 9.34 & 8.45 & 9.25 & 8.27 \\
+Log amount issued (USD) & 19.23 & 1.11 & 18.69 & 1.85 & 19.27 & 1.13 & 19.29 & 1.08 \\
+Coupon (\%) & 3.14 & 3.01 & 3.04 & 2.41 & 2.85 & 3.32 & 2.82 & 3.82 \\
+Issue price & 99.82 & 0.52 & 99.88 & 1.54 & 99.80 & 0.58 & 99.80 & 0.38 \\
+Callable & 0.37 & 0.48 & 0.28 & 0.45 & 0.36 & 0.48 & 0.36 & 0.48 \\
+Putable & 0.10 & 0.29 & 0.04 & 0.20 & 0.05 & 0.22 & 0.05 & 0.22 \\
+Straight bond & 0.47 & 0.50 & 0.62 & 0.49 & 0.55 & 0.50 & 0.55 & 0.50 \\
+Guaranteed & 0.19 & 0.39 & 0.13 & 0.33 & 0.13 & 0.34 & 0.13 & 0.34 \\
+Sinking fund & 0.08 & 0.28 & 0.02 & 0.14 & 0.04 & 0.18 & 0.04 & 0.18 \\
+Extendible & 0.01 & 0.11 & 0.02 & 0.13 & 0.01 & 0.08 & 0.01 & 0.08 \\
+Zero coupon & 0.01 & 0.07 & 0.00 & 0.07 & 0.00 & 0.06 & 0.00 & 0.06 \\
+\midrule
+\multicolumn{9}{l}{} \\[-6pt]
+ & Min & Mean & Median & \multicolumn{1}{c}{Max} & SD & Skew & Kurt & N \\
+\midrule
+\multicolumn{9}{l}{\textbf{Panel B: Firm-level controls} (firm-quarter observations)} \\[2pt]
+Log assets & -2.20 & -0.33 & -0.41 & \multicolumn{1}{c}{2.59} & 1.03 & 0.33 & -0.25 & 10,873 \\
+Leverage & -2.04 & -0.02 & -0.07 & \multicolumn{1}{c}{2.61} & 1.03 & 0.24 & -0.32 & 10,756 \\
+Return on assets & -2.59 & -0.02 & -0.23 & \multicolumn{1}{c}{4.50} & 0.97 & 1.46 & 4.95 & 10,801 \\
+Leverage volatility & -1.30 & 0.02 & -0.26 & \multicolumn{1}{c}{4.17} & 1.08 & 1.63 & 3.15 & 10,756 \\
+Interest coverage, bottom quintile & 0.00 & 0.22 & 0.00 & \multicolumn{1}{c}{1.00} & 0.41 & 1.36 & -0.14 & 10,657 \\
+\midrule
+\multicolumn{9}{l}{\textbf{Panel C: Country-level controls and GPRC} (country-quarter observations)} \\[2pt]
+Log real GDP per capita & -1.83 & 0.13 & 0.52 & \multicolumn{1}{c}{1.48} & 1.00 & -0.74 & -0.78 & 1,182 \\
+Government debt/GDP & -1.12 & -0.49 & -0.65 & \multicolumn{1}{c}{2.19} & 0.66 & 1.81 & 4.30 & 1,182 \\
+Government expenditure/GDP & -2.17 & 0.05 & 0.20 & \multicolumn{1}{c}{2.23} & 1.29 & -0.20 & -0.97 & 1,182 \\
+Current account/GDP & -1.67 & 0.02 & -0.21 & \multicolumn{1}{c}{3.19} & 1.29 & 0.66 & -0.47 & 1,182 \\
+Term-spread volatility & -1.07 & 0.51 & -0.05 & \multicolumn{1}{c}{6.30} & 1.70 & 2.42 & 5.22 & 1,047 \\
+GPRC index (level) & 0.00 & 0.36 & 0.14 & \multicolumn{1}{c}{6.90} & 0.60 & 3.84 & 20.28 & 1,922 \\
+High-GPRC indicator & 0.00 & 0.45 & 0.00 & \multicolumn{1}{c}{1.00} & 0.50 & 0.21 & -1.96 & 1,922 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Notes: GB and CB refer to green bond sample and conventional bond sample, respectively. \textbf{Panel A} reports bond-level characteristics for the full unmatched universe and for the matched estimation sample, split by bond type. The matched block is built by matching each green bond to a conventional bond of the same credit obligor, with seven covenant flags matched exactly, a $\pm 3$-year issue-year caliper, one-to-one with replacement, on the Mahalanobis distance over four bond features, and yields 908 pairs. Because matching is \emph{with replacement}, the matched block has 908 distinct green bonds but only 633 distinct conventional bonds: one control may serve several pairs, and the most-used serves nine. The matched columns are computed over the 908 pair slots, so a reused control enters once per pair it serves --- the same weighting the pair-level regressions apply. \textbf{Panels B} and \textbf{Panel C} report the ten controls at their native observation level: firm-quarter for the five firm variables, country-quarter for the five macro variables, the GPRC index level, and the high-GPRC indicator (share of country-quarters above the own 10-year moving average). Their columns report the minimum, the mean, the median, the maximum, the standard deviation, the skewness, the excess kurtosis (zero under normality), and the number of non-missing observations.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

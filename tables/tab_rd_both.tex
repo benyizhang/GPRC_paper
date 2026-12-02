@@ -1,0 +1,63 @@
+% Cut verbatim from results_memo/results_memo_single.tex by checks/setup_manuscript.py.
+% Do not edit numbers here; the memo is the sole source.
+\newgeometry{top=1.5cm, bottom=1.5cm, left=0.45cm, right=0.45cm}
+\begin{landscape}
+\begin{table}[htbp]\centering
+\caption{Rating difference: Mahalanobis and Abadie--Imbens bias-corrected}\label{tab:rd_both}
+\begin{threeparttable}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{0.87}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc|ccc|ccc|ccc@{}}
+\toprule
+ & \multicolumn{6}{c}{Mahalanobis} & \multicolumn{6}{c}{Abadie--Imbens bias-corrected} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+ & \multicolumn{3}{c}{Obligor $+$ quarter FE} & \multicolumn{3}{c}{Obligor $+$ sector-quarter FE} & \multicolumn{3}{c}{Obligor $+$ quarter FE} & \multicolumn{3}{c}{Obligor $+$ sector-quarter FE} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) & (11) & (12) \\
+\midrule
+\multicolumn{13}{l}{\textbf{Panel A: Without controls}} \\[2pt]
+GPRC spike$_{t-1}$ & $-0.030$$^{***}$ & $-0.030$$^{***}$ & $-0.030$$^{***}$ & $-0.032$$^{***}$ & $-0.032$$^{***}$ & $-0.032$$^{***}$ & $-0.027$$^{**}$ & $-0.027$$^{**}$ & $-0.027$$^{**}$ & $-0.026$$^{**}$ & $-0.026$$^{**}$ & $-0.026$$^{**}$ \\
+ & (0.009) & (0.010) & (0.010) & (0.009) & (0.011) & (0.010) & (0.011) & (0.013) & (0.012) & (0.010) & (0.013) & (0.011) \\
+Observations & 9,906 & 9,906 & 9,906 & 9,812 & 9,812 & 9,812 & 9,906 & 9,906 & 9,906 & 9,812 & 9,812 & 9,812 \\
+Within $R^2$ & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+\midrule
+\multicolumn{13}{l}{\textbf{Panel B: With firm and macro controls}} \\[2pt]
+GPRC spike$_{t-1}$ & $-0.035$$^{***}$ & $-0.035$$^{***}$ & $-0.035$$^{***}$ & $-0.040$$^{***}$ & $-0.040$$^{***}$ & $-0.040$$^{***}$ & $-0.034$$^{***}$ & $-0.034$$^{***}$ & $-0.034$$^{***}$ & $-0.041$$^{***}$ & $-0.041$$^{***}$ & $-0.041$$^{***}$ \\
+ & (0.011) & (0.011) & (0.011) & (0.010) & (0.013) & (0.011) & (0.012) & (0.012) & (0.012) & (0.011) & (0.013) & (0.012) \\
+Log assets & $-0.067$ & $-0.067$ & $-0.067$ & $-0.104$ & $-0.104$$^{***}$ & $-0.104$$^{**}$ & $0.045$ & $0.045$ & $0.045$ & $0.026$ & $0.026$ & $0.026$ \\
+ & (0.076) & (0.044) & (0.046) & (0.064) & (0.038) & (0.042) & (0.057) & (0.047) & (0.051) & (0.050) & (0.042) & (0.047) \\
+Leverage & $-0.017$ & $-0.017$ & $-0.017$ & $-0.029$ & $-0.029$$^{*}$ & $-0.029$$^{*}$ & $-0.031$ & $-0.031$$^{*}$ & $-0.031$ & $-0.036$ & $-0.036$$^{**}$ & $-0.036$$^{**}$ \\
+ & (0.019) & (0.017) & (0.018) & (0.024) & (0.016) & (0.016) & (0.026) & (0.018) & (0.019) & (0.033) & (0.018) & (0.018) \\
+Return on assets & $-0.010$ & $-0.010$ & $-0.010$ & $-0.007$ & $-0.007$ & $-0.007$ & $-0.023$$^{*}$ & $-0.023$$^{***}$ & $-0.023$$^{***}$ & $-0.023$ & $-0.023$$^{***}$ & $-0.023$$^{***}$ \\
+ & (0.011) & (0.007) & (0.007) & (0.013) & (0.008) & (0.007) & (0.012) & (0.008) & (0.008) & (0.014) & (0.008) & (0.008) \\
+Leverage volatility & $0.009$ & $0.009$ & $0.009$ & $0.009$ & $0.009$ & $0.009$ & $0.003$ & $0.003$ & $0.003$ & $-0.002$ & $-0.002$ & $-0.002$ \\
+ & (0.008) & (0.006) & (0.006) & (0.007) & (0.006) & (0.007) & (0.008) & (0.006) & (0.007) & (0.009) & (0.006) & (0.007) \\
+Interest coverage, bottom quintile & $0.024$$^{**}$ & $0.024$$^{**}$ & $0.024$$^{**}$ & $0.037$$^{***}$ & $0.037$$^{**}$ & $0.037$$^{**}$ & $0.035$$^{***}$ & $0.035$$^{***}$ & $0.035$$^{***}$ & $0.052$$^{***}$ & $0.052$$^{***}$ & $0.052$$^{***}$ \\
+ & (0.008) & (0.012) & (0.012) & (0.011) & (0.015) & (0.016) & (0.010) & (0.013) & (0.013) & (0.012) & (0.016) & (0.017) \\
+Log real GDP per capita & $0.383$ & $0.383$$^{***}$ & $0.383$$^{***}$ & $0.504$$^{*}$ & $0.504$$^{***}$ & $0.504$$^{***}$ & $0.178$ & $0.178$ & $0.178$ & $0.243$$^{*}$ & $0.243$ & $0.243$ \\
+ & (0.256) & (0.115) & (0.112) & (0.276) & (0.145) & (0.145) & (0.118) & (0.121) & (0.129) & (0.132) & (0.151) & (0.157) \\
+Government debt/GDP & $-0.099$$^{*}$ & $-0.099$$^{*}$ & $-0.099$ & $-0.030$ & $-0.030$ & $-0.030$ & $-0.139$$^{**}$ & $-0.139$$^{*}$ & $-0.139$$^{*}$ & $0.002$ & $0.002$ & $0.002$ \\
+ & (0.056) & (0.056) & (0.061) & (0.071) & (0.066) & (0.070) & (0.062) & (0.074) & (0.074) & (0.070) & (0.082) & (0.084) \\
+Government expenditure/GDP & $0.048$ & $0.048$$^{*}$ & $0.048$$^{*}$ & $0.069$$^{**}$ & $0.069$$^{**}$ & $0.069$$^{**}$ & $0.088$$^{*}$ & $0.088$$^{***}$ & $0.088$$^{***}$ & $0.106$$^{**}$ & $0.106$$^{***}$ & $0.106$$^{***}$ \\
+ & (0.028) & (0.027) & (0.027) & (0.027) & (0.029) & (0.027) & (0.045) & (0.031) & (0.030) & (0.046) & (0.033) & (0.031) \\
+Current account/GDP & $0.016$ & $0.016$ & $0.016$$^{*}$ & $0.022$ & $0.022$$^{*}$ & $0.022$$^{**}$ & $0.008$ & $0.008$ & $0.008$ & $0.020$ & $0.020$ & $0.020$ \\
+ & (0.018) & (0.010) & (0.009) & (0.015) & (0.012) & (0.011) & (0.032) & (0.012) & (0.011) & (0.028) & (0.014) & (0.013) \\
+Term-spread volatility & $0.020$ & $0.020$$^{**}$ & $0.020$$^{**}$ & $0.031$$^{**}$ & $0.031$$^{***}$ & $0.031$$^{***}$ & $0.003$ & $0.003$ & $0.003$ & $0.020$ & $0.020$$^{*}$ & $0.020$$^{*}$ \\
+ & (0.018) & (0.009) & (0.009) & (0.013) & (0.011) & (0.011) & (0.024) & (0.010) & (0.010) & (0.013) & (0.012) & (0.012) \\
+Observations & 8,785 & 8,785 & 8,785 & 8,670 & 8,670 & 8,670 & 8,785 & 8,785 & 8,785 & 8,670 & 8,670 & 8,670 \\
+Within $R^2$ & 0.003 & 0.003 & 0.003 & 0.004 & 0.004 & 0.004 & 0.003 & 0.003 & 0.003 & 0.003 & 0.003 & 0.003 \\
+\midrule
+Credit obligor FE & YES & YES & YES & YES & YES & YES & YES & YES & YES & YES & YES & YES \\
+Quarter FE & YES & YES & YES & NO & NO & NO & YES & YES & YES & NO & NO & NO \\
+Sector-quarter FE & NO & NO & NO & YES & YES & YES & NO & NO & NO & YES & YES & YES \\
+Cluster SE & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & Sec$\times$C$\times$Q \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Notes: The dependent variable is the within-pair rating difference, green minus conventional, so a negative coefficient means the gap widens against green bonds when geopolitical risk is elevated. All columns use the Mahalanobis-matched pairs, and columns (7)--(12) apply the Abadie--Imbens bias correction to the dependent variable. All explanatory variables are lagged by one quarter ($t-1$). Standard errors in parentheses are clustered at the sector (Sec), sector-quarter (Sec$\times$Q), or sector-country-quarter (Sec$\times$C$\times$Q) level. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\end{landscape}
+\restoregeometry

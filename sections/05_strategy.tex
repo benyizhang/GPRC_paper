@@ -1,0 +1,247 @@
+% Section 5 — Empirical Strategy.
+% Sources: user's 04_method.tex (L5, L23) for 5.1; user's 04_matching / 04_matching_diagnostics
+% (preserved voice, facts aligned to the memo's Mahalanobis design) for 5.2–5.3; user's 草稿.tex
+% for the Abadie–Imbens paragraphs; results_memo_single.tex for every equation and every number.
+% The weighted standardised Euclidean design is in manuscript/appendix/online_appendix_A_wse.tex.
+% NOTE: the Data section currently carries \label{Section 3: Data} (not sec:data); referenced as such.
+\section{Empirical Strategy}
+\label{sec:strategy}
+
+\subsection{Identification Logic}
+\label{sec:identification}
+
+The identification rests on a within-obligor comparison. Each bond in the panel of \autoref{sec:data} is linked through the look-through procedure to its credit obligor and, in turn, to the obligor's country of primary risk, and the sample is restricted to credit obligors with both bond types outstanding. Within an obligor-quarter, the green bond and the conventional bond therefore face the same country-quarter geopolitical shock and share the same balance sheet, sector classification, business model and firm-level credit-risk profile. Any difference in how their ratings move when the country is in the high-GPRC state must therefore come from the securities themselves, either from contractual and vintage differences, which the matching addresses, or from the way one common shock is incorporated into two claims on the same obligor. The interaction between the high-GPRC state and the green indicator captures this differential incorporation, and it is the coefficient to which we attach our strongest causal language. The identifying assumption is that, conditional on the fixed effects and controls, the within-pair rating gap would not differ between quarters following a high-GPRC quarter and other quarters were it not for the differential incorporation of the shock.
+
+Five threats stand between that comparison and a causal reading, and each is met by an element of the design. First, the two bonds of an obligor differ in contractual terms, maturity, size, coupon and issue price, features that may themselves enter a bond's rating. We remove this source of difference by matching each green bond to a conventional bond of the same obligor on ex ante bond characteristics \citep{abadie_large_2006, abadie_bias-corrected_2011, stuart_matching_2010}. Second, green bonds are of later vintage than the conventional bonds of the same obligor, so the green indicator could proxy for bond age or for market conditions at issue. An issue-year caliper screens the matches. Pseudo pairs built from conventional bonds alone, with the later-issued bond labelled green, test whether vintage can produce the result on its own, and pre-determined bond characteristics serve as placebo outcomes. Third, geopolitical risk co-moves across countries, so a country's high-GPRC state may pick up global episodes rather than the risk to which the obligor is exposed. Randomisation inference that re-assigns the state across countries within each quarter, holding the number of affected countries at its actual value, addresses this directly. Fourth, the two bonds might have been diverging before the country entered the high-GPRC state, and leads of the state interacted with the green indicator test for such divergence. Fifth, the high-GPRC state is not randomly assigned across countries or over time. Credit-obligor, quarter or sector-quarter fixed effects and ten lagged obligor-level and country-level controls absorb the persistent and the common components of that assignment, but they cannot make it random. We therefore calibrate our language. The country-level response of the conventional bond is reported as an association, and the strongest causal claims are reserved for the interaction, which is identified from the within-obligor contrast (\autoref{sec:discussion}).
+
+%=========================
+% Matching (Mahalanobis + Abadie–Imbens); WSE moved to Online Appendix A
+%=========================
+\subsection{Matching Procedure}
+\label{sec:matching}
+
+The common-obligor restriction confines the sample to risk-bearing entities represented by both bond types, but it leaves bond-level differences in issuance terms and contractual characteristics unresolved, and the unmatched universe remains numerically unbalanced, with 1,284 green bonds against 10,770 conventional bonds. We address both problems by pairing each green bond with a conventional counterpart. A conventional bond is eligible as a control only if it is associated with the same credit obligor as the green bond. In contrast to prior green finance studies, which compare green bonds with otherwise comparable conventional bonds issued by the same issuer \citep{zerbib_effect_2019, larcker_wheres_2020, flammer_corporate_2021}, we define the comparison at the credit-obligor level. This definition aligns the matched sample with the risk-bearing entity whose creditworthiness is assessed in the rating data. We select the matched conventional bond on ex ante observable bond characteristics, using one-to-one nearest-neighbour matching with replacement. Bond rating outcomes and GPRC exposure do not enter the pair selection.
+
+Two screens define the eligible pool before we compute any distance. A candidate must agree with the green bond exactly on all seven contractual flags (callability, putability, straight-bond status, guarantee status, sinking-fund provision, extendibility and zero-coupon status), and it must satisfy the issue-year caliper $|\Delta\text{year}|\le 3$. The caliper is an eligibility screen rather than a post-matching trim, so a candidate outside the window is never compared. Among the eligible candidates we select the nearest neighbour on four continuous characteristics, years to maturity, the logarithm of the issuance amount, the coupon rate and the issue price.
+
+Formally, let $\mathcal{G}$ and $\mathcal{C}$ denote the sets of green and conventional bonds. For each green bond $i\in\mathcal{G}$, the matched conventional bond $j^{*}(i)$ is
+\begin{equation}
+\label{eq:matching_selection}
+    j^{*}(i)
+    = \operatorname*{arg\,min}_{j\in\mathcal{J}(i)}
+    d_M(i,j),
+\end{equation}
+where $\mathcal{J}(i)\subseteq\mathcal{C}$ is the set of conventional bonds that pass the common-obligor restriction, the exact agreement on the seven flags and the caliper, and the Mahalanobis distance is
+\begin{equation}
+\label{eq:mahalanobis_distance}
+d_M(i,j)^2
+=
+(\mathbf{x}_i-\mathbf{x}_j)^{\prime}
+\mathbf{S}^{-1}
+(\mathbf{x}_i-\mathbf{x}_j),
+\end{equation}
+where $\mathbf{x}_i$ and $\mathbf{x}_j$ are the vectors of the four continuous characteristics and $\mathbf{S}$ is their $4\times 4$ covariance matrix estimated over the full bond-level matching pool, so that $\mathbf{S}^{-1}$ adjusts pairwise differences for scale and correlation alike. Following \citet{stuart_matching_2010}, who notes that the Mahalanobis distance is designed for continuous variables, we handle the discrete contractual features by exact agreement rather than through the distance. We resolve ties at the minimum distance sequentially, by the absolute differences in issue date, years to maturity and coupon rate. The procedure in \autoref{eq:matching_selection} yields 908 matched pairs. Because we match with replacement, we pair the 908 distinct green bonds with 633 distinct conventional bonds, so one control may serve several pairs, and the most-used serves nine. An alternative design that replaces the Mahalanobis metric with a weighted standardised Euclidean distance under the same screens selects the same control for 96.6\% of green bonds, and Online Appendix~A describes it.
+% Online Appendix A = manuscript/appendix/online_appendix_A_wse.tex (\label{app:wse}); not yet \input, so referenced in words.
+
+The nearest eligible neighbour need not replicate the green bond exactly on the continuous characteristics. To account for these residual within-pair differences, we apply the Abadie-Imbens bias correction to the observed ratings of the matched conventional bonds \citep{abadie_large_2006, abadie_bias-corrected_2011}. Let $Y_{jt}$ denote the numeric rating of conventional bond $j$ in quarter $t$. We estimate the untreated outcome function on the conventional side of the matched sample only,
+\begin{equation}
+\label{eq:ai_outcome_model}
+Y_{jt}
+=
+\mathbf{x}_{j}^{\prime}\boldsymbol{\pi}
++
+\mathbf{B}_{j}^{\prime}\boldsymbol{\kappa}
++
+\lambda_t
++
+\varepsilon_{jt},
+\qquad G_j=0,
+\end{equation}
+where $\mathbf{x}_{j}$ now collects five continuous characteristics (the four that enter the distance and the issue year) and $\mathbf{B}_{j}$ the seven contractual flags, twelve bond characteristics in all, $\lambda_t$ are quarter fixed effects and $G_j$ is the green indicator. Its fitted value is $\widehat{\mu}_0(\cdot)$, the subscript denoting the untreated state. For each matched pair, we evaluate this model at the conventional bond's own covariates and at the green bond's covariates. The difference is the part of the within-pair rating difference attributable to remaining covariate imbalance, and the adjusted conventional-bond rating is
+\begin{equation}
+\label{eq:ai_adjusted_outcome}
+\widetilde{Y}_{j^{*}(i)t}
+=
+Y_{j^{*}(i)t}
++
+\left[
+\widehat{\mu}_0(\mathbf{x}_{i},\mathbf{B}_{i},t)
+-
+\widehat{\mu}_0(\mathbf{x}_{j^{*}(i)},\mathbf{B}_{j^{*}(i)},t)
+\right].
+\end{equation}
+The adjustment leaves the green-bond rating $Y_{it}$ unchanged. It asks how the matched conventional bond would be predicted to rate under the green bond's covariate profile, while remaining in the conventional-bond outcome model. Because it adjusts the outcome and leaves the pair map unchanged, the Mahalanobis sample and the bias-corrected sample share one set of 908 pairs and differ only in the conventional-bond rating of \autoref{eq:ai_adjusted_outcome}. Since the screens already enforce exact agreement on the credit obligor and the seven flags, the correction mainly addresses residual differences in the continuous characteristics and in issue year. Every results table reports the two samples side by side.
+
+%=========================
+% Matching diagnostics
+%=========================
+\subsection{Matching Diagnostics}
+\label{sec:diagnostics}
+
+We evaluate matching quality by covariate balance between the green bonds and the matched conventional bonds over the eleven covariates that enter pair selection, the four continuous characteristics and the seven contractual flags. For each covariate $j$, we define the standardised mean difference as
+\begin{align*}
+    \mathrm{SMD}_j &= \frac{\bar X_{G,j}-\bar X_{C,j}} {\sqrt{(s^2_{G,j}+s^2_{C,j})/2}},
+\end{align*}
+where $\bar X_{G,j}$ and $\bar X_{C,j}$ are the matched-sample means and $s^2_{G,j}$ and $s^2_{C,j}$ the matched-sample variances, computed over the 908 pair slots on each side so that a reused control enters once per pair it serves. We assess balance using $|\mathrm{SMD}_j|$, with the conventional criterion $|\mathrm{SMD}_j|\leq 0.10$ \citep{rubin_using_2001}.
+In \autoref{fig:balance}, where the statistic is written $d$, we hold the denominator at its pre-matching value so that the before and after values share one scale \citep{stuart_matching_2010}. In addition, we require that the two bonds of every pair come from the same credit obligor, so that the same-credit-obligor share equals one,
+\begin{align*}
+    \frac{1}{N}\sum_{i=1}^{N}
+    \mathbf{1}\{\mathrm{Obligor}_{G,i}=\mathrm{Obligor}_{C,i}\} &=1.
+\end{align*}
+The common-obligor screen guarantees this.
+
+Magnitude alone does not settle comparability, so we read balance on two further criteria that run in opposite directions. The second, significance, is a logit of the green indicator on the eleven gated covariates, judged by the likelihood-ratio statistic and McFadden's pseudo-$R^2$, where failure to predict green status is the desired outcome. Its null is ``no difference'', so a larger sample makes imbalance easier to declare and a non-rejection can reflect low power rather than balance, the balance-test fallacy of \citet{imai_misunderstandings_2008}.
+The third, equivalence, inverts that null. For a margin $\delta=0.10$, the two one-sided tests (TOST) procedure tests $H_0:\,|\mathrm{SMD}_j|\ge\delta$ against $H_1:\,|\mathrm{SMD}_j|<\delta$, taking the less favourable of the two one-sided tests,
+\begin{align*}
+    p^{\mathrm{TOST}}_j &= \max\!\left\{
+    \Phi\!\left(\frac{\mathrm{SMD}_j-\delta}{\widehat{\mathrm{se}}_j}\right),\;
+    1-\Phi\!\left(\frac{\mathrm{SMD}_j+\delta}{\widehat{\mathrm{se}}_j}\right)\right\},
+    \qquad
+    \widehat{\mathrm{se}}_j = \sqrt{\tfrac{1}{n_{G}}+\tfrac{1}{n_{C}}},
+\end{align*}
+with $n_{G}=n_{C}=908$. Here rejection is the evidence of balance and a larger sample helps rather than hurts. We certify a covariate as equivalent when its whole 90\% interval lies inside $\pm\delta$ \citep{hartman_equivalence_2018}.
+
+The matched sample passes all three criteria. The largest absolute standardised mean difference across the eleven covariates is 0.0221, well inside the 0.10 threshold. The logit returns a likelihood-ratio statistic of $\chi^2(11)=0.447$ ($p=1.000$) and a McFadden pseudo-$R^2$ of 0.00018, so the covariates carry no information about which bond of a pair is green. The TOST rejects at the worst-balanced covariate ($p=0.0484$), so every gated covariate lies within 0.10 pooled standard deviations of its counterpart at the 5\% level.
+
+Issue year does not enter the distance, and we exclude it from the three summary criteria, but \autoref{fig:balance} displays it. The caliper bounds the within-pair difference to three years, green bonds remain the later-issued member of their pairs and issue year is the one covariate not certified in Panel B. This vintage gap is the obvious candidate source of our result, and the pseudo-pair and placebo-outcome tests of \autoref{sec:results} confront it directly. The bias-corrected sample shares the pair map and is not a separate balance case. Online Appendix~A diagnoses the weighted-Euclidean alternative in the same way.
+
+% Figure block copied from results_memo_single.tex L137–155; only the two \includegraphics paths and the three in-caption citations changed.
+\begin{figure}[H]
+    \centering
+    \caption{Covariate balance and equivalence tests for the matched sample}
+    \label{fig:balance}
+    \begin{minipage}{\linewidth}
+    \footnotesize
+     This figure reports balance diagnostics for the Mahalanobis matched sample, with the two panels side by side. \textbf{Panel A} plots the absolute standardised mean difference (SMD) of each bond covariate before matching (orange, hollow) and after matching (blue, solid). The SMD is $d=(\bar{x}_{G}-\bar{x}_{C})/s_{p}$ with $s_{p}=\sqrt{(s_{G}^{2}+s_{C}^{2})/2}$, and the denominator is held at its pre-matching value on the full pool so that the before and after points share one scale \citep{stuart_matching_2010}. The dashed line marks the conventional $|\mathrm{SMD}|=0.10$ threshold \citep{ap_moller_-_maersk_maersk_2021}. \textbf{Panel B} reports tests of equivalence. Each row gives the mean within-pair standardised difference (point, with the value printed beside it) and its 90$\%$ interval (thick translucent bar); the shaded band is the equivalence region $\pm\delta$ with $\delta=0.10$, bounded by the dashed lines. 
+    \end{minipage}
+    \vspace{2mm}
+    
+   \begin{minipage}[t]{0.49\linewidth}\centering
+    \text{Panel A: Standardised Mean Difference}\\[2pt]
+    \includegraphics[width=\linewidth]{figures/memo/bal_panelA.png}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\linewidth}\centering
+    \text{Panel B: Tests of equivalence }\\[2pt]
+    \includegraphics[width=\linewidth]{figures/memo/bal_panelB.png}
+\end{minipage}
+\end{figure}
+
+%=========================
+% Specifications
+%=========================
+\subsection{Model Specifications}
+\label{sec:model specs}
+
+Throughout our empirical analysis, the treatment variable is the lagged high-GPRC indicator $D_{c,t-1}$, which equals one when the GPRC spike defined in \autoref{sec:data} is positive in quarter $t-1$ (i.e., when country $c$'s quarterly maximum GPRC exceeds its trailing ten-year moving average). Lagging the treatment ensures that geopolitical shocks precede subsequent rating adjustments, reflecting the institutional delay as rating agencies weigh stability against timeliness (\autoref{sec:data}). The dependent variable is the quarterly average S\&P-equivalent rating score, with higher values denoting better credit quality, so a negative coefficient corresponds to a rating downgrade in notches.
+
+\paragraph{Unmatched universe.} No matching is imposed. The split-universe specification is estimated separately on the green and on the conventional side,
+\begin{equation}
+\label{eq:pool_split}
+r_{it} \;=\; \beta\, D_{c(i),t-1} \;+\; \mathbf{X}_{i,t-1}^{\prime}\boldsymbol{\gamma} \;+\; \alpha_{f(i)}
+\;+\; \lambda_{t} \;+\; \varepsilon_{it},
+\end{equation}
+and the pooled interaction specification jointly on both universes,
+\begin{equation}
+\label{eq:pool_int}
+r_{it} \;=\; \beta_1 D_{c(i),t-1} \;+\; \beta_2\, \mathrm{Green}_i
+\;+\; \beta_3 \big(D_{c(i),t-1} \times \mathrm{Green}_i\big)
+\;+\; \mathbf{X}_{i,t-1}^{\prime}\boldsymbol{\gamma} \;+\; \alpha_{f(i)} \;+\; \lambda_{t} \;+\; \varepsilon_{it},
+\end{equation}
+where $r_{it}$ is the rating of bond $i$ in quarter $t$, $c(i)$ and $f(i)$ are its country of primary risk and credit obligor, and $\mathrm{Green}_i$ equals one for green bonds. The vector $\mathbf{X}_{i,t-1}$ collects the ten lagged controls of \autoref{sec:data}, five at the firm level and five at the country level, included in the with-controls panel of each table only. The terms $\alpha_{f}$ are credit-obligor fixed effects, and $\lambda_{t}$ are quarter fixed effects, replaced by sector-quarter fixed effects, $\lambda_{s(i)\times t}$, in the second fixed-effect block of every table. The two universes differ in obligor composition, sector, country and issue year, so these estimates describe associations and are not to be read causally. They establish the pattern that the matched designs then test.
+
+\paragraph{Within-pair rating gap.} The first matched design collapses each pair to one observation per quarter. The within-pair rating gap is
+\begin{equation}
+\label{eq:gapdef}
+\mathrm{gap}_{pt} = r^{G}_{pt} - r^{C}_{pt},
+\end{equation}
+where $r^{G}_{pt}$ and $r^{C}_{pt}$ are the quarterly average ratings of the green and the conventional bond of pair $p$. The sign convention is green minus conventional throughout, so a fall in the gap means that the green bond's rating has moved down relative to its matched counterpart's. The baseline specification is
+\begin{equation}
+\label{eq:rd}
+\mathrm{gap}_{pt} \;=\; \beta\, D_{c(p),t-1} \;+\; \mathbf{X}_{p,t-1}^{\prime}\boldsymbol{\gamma} \;+\; \alpha_{f(p)} \;+\; \lambda_t \;+\; \varepsilon_{pt},
+\end{equation}
+where $c(p)$ and $f(p)$ are the country of primary risk and the credit obligor shared by the two bonds of pair $p$, and the controls and fixed effects are as in \autoref{eq:pool_split}. A negative $\beta$ indicates that, relative to its matched counterpart, the green bond carries a lower rating in the quarter after its country enters the high-GPRC state. Because the dependent variable is a within-pair difference, differencing removes, by construction, additive shocks common to both bonds of a pair, including the shared country-quarter shock itself. What remains is the differential response.
+
+\paragraph{Difference-in-Differences (Matched DiD).} The gap reports the differential but not the two responses that compose it. The matched difference-in-differences is estimated on the individual bond-quarter observations of the matched sample, so the two members of a pair are neither collapsed nor differenced and each pair contributes up to two observations per quarter. The specification is
+\begin{equation}
+\label{eq:did}
+\begin{aligned}
+r_{ipt} = {} & \beta_1 D_{c(p),t-1}
+             + \beta_2\, \mathrm{Green}_i
+             + \beta_3 \big( D_{c(p),t-1} \times \mathrm{Green}_i \big) \\
+           & + \mathbf{X}_{p,t-1}^{\prime}\boldsymbol{\gamma}
+             + \alpha_{f(p)} + \lambda_{t} + \varepsilon_{ipt},
+\end{aligned}
+\end{equation}
+where $r_{ipt}$ is the rating of bond $i$ of pair $p$ in quarter $t$ and $\mathrm{Green}_i$ equals one for the green bond and zero for its matched counterpart. The coefficient $\beta_1$ is the response of the matched conventional bond to the high-GPRC state and $\beta_2$ the conditional rating difference between the two members of a pair outside high-GPRC episodes. The coefficient of interest, $\beta_3$, is the additional response of the green bond, so that the green bond's total response is $\beta_1+\beta_3$. Because both members of a pair share the same credit obligor and country of primary risk, the ten controls $\mathbf{X}_{p,t-1}$ take identical values for the two bonds in a given pair-quarter. They compete with $\beta_1$ for the same variation and leave $\beta_3$, identified from the within-pair contrast, unaffected. Since a bond-quarter is informative on its own, no common-window restriction is imposed and all 908 pairs enter. The specification is estimated on both matched samples, under both fixed-effect structures and the three clustering schemes of \autoref{sec:inference}.
+
+%\paragraph{Leads and lags.} The high-GPRC state is reversible, since a country enters and leaves it repeatedly, so the sample has no single event date on which an event study could be centred. We therefore follow \citet{autor_outsourcing_2003} and enter leads and lags of the state directly, each interacted with the green indicator and added to \autoref{eq:did}, so that the estimating equation becomes
+%\begin{equation}
+%\label{eq:pt}
+%\begin{aligned}
+%r_{ipt} = {} & \underbrace{\sum_{k=2}^{4}\theta_{-k}\big(D_{c,t+k}\times\mathrm{Green}_i\big)}_{\text{leads}}
+%             + \underbrace{\sum_{j=0}^{4}\beta_{j}\big(D_{c,t-j}\times\mathrm{Green}_i\big)}_{\text{lags}} \\
+%           & + \text{(main terms)} + \mathbf{X}_{p,t-1}^{\prime}\boldsymbol{\gamma}
+%             + \alpha_{f(p)} + \lambda_{t} + \varepsilon_{ipt}.
+%\end{aligned}
+%\end{equation}
+%Here $D_{c,t}$ denotes the treatment as it enters \autoref{eq:did}, the high-GPRC state already dated one quarter back, so lag $j=0$ is the interaction of \autoref{eq:did} itself. The main terms are the uninteracted leads and lags and the green indicator, and all displacements are built on the country-quarter grid, so no observation is lost to them. The $\theta_{-k}$ sit before the shock. Since the future cannot cause the present, any explanatory power they carry is evidence of pre-existing divergence between the two bonds of a pair, and the joint test of $\theta_{-4}=\theta_{-3}=\theta_{-2}=0$ is our parallel-trends check. The $\beta_j$ trace the dynamic response, and their sum over $j=0,\dots,4$ is the cumulative differential over five quarters. The leads start at $k=2$ for an arithmetic reason rather than a discretionary one. Because the treatment is itself a one-quarter lag of the raw high-GPRC indicator, $D_{c,t+1}$ is the contemporaneous raw state rather than a future one and would test nothing, so only $k\ge 2$ is strictly future.
+
+\paragraph{Local projections.} The distributed lags report how much further the green bond's rating falls than its counterpart's, but they do not say when each side moves. To recover the timing we follow \citet{jorda_estimation_2005} and estimate one regression per horizon $h=0,\dots,8$, of the form
+\begin{equation}
+\label{eq:lp}
+\begin{aligned}
+y_{u,t+h} - y_{u,t-1} = {} & \delta_h\, D_{c(u),t}
+  \;+\; \sum_{\ell=1}^{L}\psi_{\ell}\, y_{u,t-\ell}
+  \;+\; \sum_{\ell=1}^{L}\varphi_{\ell}\, D_{c(u),t-\ell} \\
+  & +\; \mathbf{X}_{u,t-1}^{\prime}\boldsymbol{\gamma}
+  \;+\; \alpha_{u} \;+\; \lambda_{t} \;+\; \varepsilon_{u,t+h},
+\end{aligned}
+\end{equation}
+where $y_{u,t}$ is the outcome of unit $u$ in country $c$ and $D_{c,t}$ is the treatment dated as in \autoref{eq:pt}. The lag polynomials in $y$ and in $D$ absorb the persistence of the rating series and of the high-GPRC state, $\mathbf{X}_{u,t-1}$ collects the lagged controls, and $\alpha_{u}$ and $\lambda_{t}$ are unit and quarter fixed effects. The dependent variable is the cumulative change from the quarter before the shock to $h$ quarters after it, so $\delta_h$ traces an impulse response directly and a negative value means a downgrade. We estimate the equation three times over, with the green side and with the conventional side of the pair as the outcome, where the unit is the credit obligor and the ten controls enter, and with the within-pair gap of \autoref{eq:gapdef}, where the unit is the matched pair and only the five country controls enter, since the firm controls are identical for the two bonds of a pair and difference out. The object of interest is the shape of the two side paths against each other, namely which one turns down first and where each reaches its trough. We select the lag order by the Akaike criterion on the four-equation system (the gap, the two sides and the risk state) over a common sample of 552 observations. The criterion is minimised at $p=4$. A floor of two lags does not bind, and the one-lag augmentation that the serially correlated residual at $h>0$ would call for is cut off by the cap of four, which binds instead, so the main specification uses $p=4$. \autoref{sec:results} reports the sensitivity of the gap path to $p=2$ and $p=3$. For the pre-shock horizons we use an onset design, in which pairs entering the high-GPRC state are compared with pairs that remain outside it throughout, since the reversible state of the main specification defines no single pre-period.
+
+%=========================
+% Inference
+%=========================
+\subsection{Inference}
+\label{sec:inference}
+
+Standard errors are conventional cluster-robust throughout. Every specification of the unmatched, gap and difference-in-differences designs is reported under three clustering schemes, by sector (22 clusters), by sector$\times$quarter (735 clusters) and by sector$\times$country$\times$quarter (2,484 clusters). Within a fixed-effect block the three columns share one point estimate and differ only in the standard error, so any reading of the tables reduces to a choice among these schemes. We base that choice on the number of clusters each scheme delivers rather than on the significance it produces, a rule fixed before the estimates were read. Since 22 clusters is at or below the range in which cluster-robust asymptotics are commonly regarded as reliable \citep{cameron_bootstrap_2008, cameron_practitioners_2015}, we read the coefficients from the two finer schemes and report sector clustering for completeness.
+
+The rule is not uniformly favourable to our results. The high-GPRC state varies at the country-quarter level, which is nested inside a sector$\times$country$\times$quarter cell, so clustering at that level absorbs part of the variation that identifies $\beta_1$ and raises its standard error, whereas $\mathrm{Green}_i$ and the interaction vary within such a cell and are unaffected. The rule therefore works against the level term and in favour of the differential term, the object the design is built to identify. Two further schemes, two-way sector-plus-quarter clustering (22 and 55 clusters along its two dimensions) and sector$\times$country clustering (96 clusters), are estimated on the same grid and reported in the online appendix. The high-GPRC state is assigned at the country-quarter level and is persistent within country. For the interaction this matters little, because the within-pair contrast is orthogonal to the country-quarter shock common to both bonds, and the randomisation inference of \autoref{sec:results} supplies inference that does not rest on cluster asymptotics. For the level term it matters, and it is a further reason we report $\beta_1$ as an association. The local projections estimate country-level paths and are clustered at the level of assignment, by country (26 clusters), with sector$\times$country alongside. The side paths reach the 1\% level under both, and the gap at $h=1$ and $h=2$ reaches the 5\% level under country and the 10\% level under sector$\times$country clustering. The randomisation inference and placebo tests of \autoref{sec:results} supply inference that does not rest on cluster asymptotics at all.
+
+% ===== NUMBER SOURCE TABLE =====
+% 1,284 green / 10,770 conventional (unmatched universe) | EVIDENCE_LEDGER Table 1 block, "Unmatched universe bonds"; memo Table 1 Panel A header
+% seven covenant flags (callable, putable, straight, guaranteed, sinking fund, extendible, zero coupon) | ledger Table 1 "Matching rule"; memo §1 step 1
+% issue-year caliper |Δyear| ≤ 3, eligibility screen | ledger Table 1 "Matching rule"; memo §1 step 2
+% four continuous features; 4×4 covariance on the full pool | memo eq:maha text (L69)
+% one-to-one with replacement | memo §1 step 4
+% 908 pairs; 908 distinct green; 633 distinct conventional; most-used control serves nine | ledger Table 1 "Matched pairs"; memo Table 1 note
+% 96.6% same control under WSE | ledger Balance block "WSE vs Mahalanobis"; memo appendix §A
+% A&I outcome model: conventional-only, twelve characteristics (4 continuous + issue year + 7 flags) + quarter FE | ledger Balance block "A&I outcome model"; memo eq:ai text (L78)
+% eleven gated covariates | memo §1 (ii) "all eleven gated covariates"; appendix Table A.1
+% n_G = n_C = 908 | ledger Balance block; memo §1 L88
+% |SMD| ≤ 0.10 threshold; δ = 0.10 | ledger Balance block; memo §1 (i), (iii)
+% max |SMD| 0.0221 (Mahalanobis) | ledger Balance block; appendix Table A.1
+% LR χ²(11) = 0.447, p = 1.000 (ledger prints 1.0000; three-decimal p per style sheet) | ledger Balance block; appendix Table A.1
+% McFadden pseudo-R² 0.00018 | ledger Balance block; appendix Table A.1
+% TOST worst-covariate p = 0.0484 | ledger Balance block; appendix Table A.1
+% issue year excluded from distance and from the three criteria; shown in fig:balance (Panel B "not proven"); green bonds later-issued | ledger Balance block; appendix Table A.1 note; memo L701; memo Figure 1 (bal_panelB.png)
+% ten controls, five firm + five country, lagged t−1 | memo eq:did text (L451); memo Table 6 note "all dated t−1"; Table 5 note "ten controls at t−1"
+% all 908 pairs enter DiD; no common-window restriction | memo §5 Estimation panel (L437)
+% leads k = 2..4; lags j = 0..4; leads start at k = 2 because treatment is already a one-quarter lag | memo eq:pt and L603
+% horizons h = 0..8 | memo §7 Specification (L835)
+% LP sides: unit = credit obligor, ten controls; gap: unit = pair, five country controls | memo §7 table (L852–862) and L864
+% lag order p = 4 by system AIC on 552 common observations; floor 2 / +1 augmentation / cap 4 | ledger LP block "Lag order"; memo L868–883
+% clusters: sector 22; sector×quarter 735; sector×country×quarter 2,484 | ledger DiD-reading block "Clusters"; memo L459
+% appendix schemes: two-way sector+quarter 22 & 55; sector×country 96 | ledger DiD-reading block "Clusters"; memo L459
+% LP clustered by country, sector×country alongside | memo L848
+% ===== CITATION TABLE =====
+% abadie_large_2006 | matching estimators; Abadie–Imbens bias correction | title (no abstract in bib): "Large Sample Properties of Matching Estimators for Average Treatment Effects", Econometrica
+% abadie_bias-corrected_2011 | bias-corrected matching | title (no abstract in bib): "Bias-Corrected Matching Estimators for Average Treatment Effects", JBES
+% stuart_matching_2010 | matching-methods review; Mahalanobis designed for continuous variables (preserved user sentence); love-plot denominator held at pre-matching SD | title (no abstract in bib): "Matching Methods for Causal Inference: A Review and a Look Forward"; the two specific claims are the user's and the memo's attributions — not verifiable from the bib entry
+% zerbib_effect_2019, larcker_wheres_2020, flammer_corporate_2021 | prior green-finance studies compare green bonds with conventional bonds of the same issuer | PRESERVED USER SENTENCE. larcker_wheres_2020 abstract supports ("securities issued ... by the same issuers on the same day"); zerbib (no abstract) and flammer (abstract silent on matching) rest on the user's reading — please confirm
+% rubin_using_2001 | |SMD| ≤ 0.10 threshold | pending (pending_refs.bib; title only) — attribution taken from the memo
+% imai_misunderstandings_2008 | balance-test fallacy | pending (pending_refs.bib; title "Misunderstandings Between Experimentalists and Observationalists about Causal Inference") — attribution taken from the memo
+% hartman_equivalence_2018 | TOST equivalence approach to balance | pending (pending_refs.bib; title "An Equivalence Approach to Balance and Placebo Tests")
+% autor_outsourcing_2003 | leads and lags of a state entered directly | pending (pending_refs.bib; title) — attribution taken from the memo
+% jorda_estimation_2005 | local projections, one regression per horizon | pending (pending_refs.bib; title "Estimation and Inference of Impulse Responses by Local Projections")

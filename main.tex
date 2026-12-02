@@ -1,0 +1,92 @@
+% ===================================================================
+% Geopolitical Risk and Corporate Bond Credit Ratings:
+% Why Do Green Bonds Adjust Faster?
+% Colak, Janda, Zhang — local build (MiKTeX). Not synced to Overleaf.
+% ===================================================================
+\documentclass[12pt, a4paper]{article}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.2cm, right=2.2cm]{geometry}
+\usepackage{setspace}
+\linespread{1.2}
+\setlength{\footnotesep}{12pt}
+\setlength{\skip\footins}{10pt}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[flushleft]{threeparttable}
+\usepackage{adjustbox}
+\usepackage{caption}
+\usepackage{graphicx}
+\graphicspath{{figures/}{figures/memo/}{figures/user/}}
+\usepackage{authblk}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{natbib}
+
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{array}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\definecolor{darkblue}{rgb}{0.0, 0.0, 0.5}
+\definecolor{clhl}{RGB}{0,84,159}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}   % \redsout draft marker used in the preserved Data section
+\newcommand{\redsout}[1]{\protect\bgroup\markoverwith{\textcolor{red}{\rule[0.5ex]{2pt}{0.4pt}}}\ULon{#1}}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\renewcommand{\sectionautorefname}{Section}
+\renewcommand{\subsectionautorefname}{Section}
+\renewcommand{\equationautorefname}{Eq.}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+% ---------------- title ----------------
+\title{Geopolitical Risk and Corporate Bond Credit Ratings:\\ Why Do Green Bonds Adjust Faster?}
+\author[1,2]{Gonul Colak}
+\author[3,4]{Karel Janda}
+\author[3,*]{Binyi Zhang}
+\affil[1]{\small Department of Accounting and Finance, University of Sussex, 9SL, Jubilee Building, Falmer, Brighton, BN1 9SL, United Kingdom}
+\affil[2]{\small Department of Finance and Economics, Hanken School of Economics Helsinki, Arkadiankatu 22, 00100 Helsinki, Finland}
+\affil[3]{\small Institute of Economic Studies, Charles University, Opletalova 26, 110 00 Prague, Czech Republic}
+\affil[4]{\small Department of Banking and Insurance, Faculty of Finance and Accounting, Prague University of Economics and Business, Namesti Winstona Churchilla 4, 130 67 Prague, Czech Republic}
+\date{\today}
+
+\begin{document}
+\maketitle
+\newcommand\blfootnote[1]{\begingroup\renewcommand\thefootnote{}\footnote{#1}\addtocounter{footnote}{-1}\endgroup}
+\blfootnote{\small * Corresponding author.}
+\blfootnote{\small E-mail addresses: g.colak@sussex.ac.uk (G.~Colak), Karel-Janda@seznam.cz (K.~Janda), binyizhang@outlook.com (B.~Zhang).}
+
+\begin{abstract}
+\noindent This paper examines how geopolitical risk affects the credit ratings of green and conventional corporate bonds with the same credit obligor. Using the country-specific geopolitical risk (GPRC) index and bond-quarter observations from 908 within-obligor matched bond pairs, we document three main findings. First, both green and conventional bond ratings respond negatively to GPRC shocks, with a similar downgrade pathway. Second, a temporary rating gap emerges shortly after the shock, as green bond ratings decline more than those of matched conventional bonds. Third, the temporary rating gap narrows as shock-related information accumulates at the obligor level. Consistent with the subsequent rating gap narrowing, green bond ratings are found to reach their trough about one quarter before conventional bond ratings. We interpret this pattern as reflecting earlier incorporation of shock-related information into green bond ratings, potentially facilitated by the additional disclosures associated with the green bond label.
+
+\end{abstract}
+\noindent\textbf{Keywords:} Geopolitical risk; Corporate bonds; Credit ratings; Green bonds.\\
+\noindent\textbf{JEL codes:} G12; G24; G32; G38; Q56.
+
+\input{sections/01_introduction}
+\input{sections/02_literature}
+\input{sections/03_model}
+\input{sections/04_data}
+\input{sections/05_strategy}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+
+\clearpage
+\bibliographystyle{apalike}
+\bibliography{references.bib}
+
+\clearpage
+\begin{appendices}
+\input{appendix/A_proofs}
+\end{appendices}
+\end{document}

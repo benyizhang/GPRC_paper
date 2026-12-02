@@ -1,0 +1,308 @@
+\section{Empirical Results}
+\label{sec:results}
+
+We report the results in the order in which the designs tighten. We begin with the unmatched bond universe (\autoref{sec:res_unmatched}) and the within-pair rating gap (\autoref{sec:res_rd}), then turn to the matched difference-in-differences estimates that are our main result (\autoref{sec:res_did}) and their validity (\autoref{sec:res_validity}), the timing of the response on each side of a pair (\autoref{sec:res_dynamics}) and the reading of the estimates against H1 to H3 (\autoref{sec:res_model}). Throughout, the treatment is the lagged high-GPRC state $D_{c,t-1}$, the indicator that the GPRC overhang of \autoref{sec:data} was positive in the previous quarter, which the tables label GPRC overhang$_{t-1}$. A coefficient on it compares quarters that follow a high-GPRC quarter with all other quarters, and is not the effect of entering the state. Ratings are measured in notches, with higher values denoting better credit quality, and the within-pair gap is green minus conventional.
+%------------------------------
+% Regression results
+%------------------------------
+\input{tables/tab_subsample}
+\input{tables/tab_rd_both}
+\input{tables/tab_did_both}
+
+\subsection{Unmatched Evidence}
+\label{sec:res_unmatched}
+
+Before any matching is imposed, the two bond universes move in opposite directions in high-GPRC quarters. The estimates in this subsection are associations and are not to be read causally. The two universes differ in obligor composition, sector, country and issue year, so any contrast between them mixes the response to geopolitical risk with everything else that distinguishes obligors that issue green bonds from other firms. \autoref{tab:subsample} estimates \autoref{eq:pool_split} separately on the green side (18,065 bond-quarters without controls, in the quarter-FE columns) and the conventional side (244,878) of the estimation universe, under two fixed-effect structures and three clustering schemes. In the green-bond universe the coefficient is negative, at $-0.113$ (SE 0.020) without controls in column (1) of Panel A and $-0.076$ (SE 0.014) with the ten obligor-level and country-level controls in column (1) of Panel B, so that a green bond's conditional rating is about a tenth of a notch lower in quarters that follow a high-GPRC quarter without controls and about 0.08 notches lower with them. Both are statistically different from zero at the 1\% level. All six green-universe cells of Panel A retain the 1\% level and all six of Panel B at least the 10\% level. The conventional-bond universe returns a positive coefficient, $+0.082$ (SE 0.054) and $+0.065$ (SE 0.047) in column (7) of the two panels, which is not statistically different from zero under one-way sector clustering and does not reach the 5\% level in any Panel B column.
+
+The pooled specification \autoref{eq:pool_int} expresses the contrast in one coefficient. The interaction is $-0.159$ without controls and $-0.124$ with controls, both significant at the 1\% level in the pooled regression reported in the online appendix.
+
+The contrast between $-0.076$ and $+0.065$ therefore says that green bonds and the firms that issue them differ from the rest of the universe in high-GPRC quarters, but it does not say why. The unmatched evidence motivates the design that follows, because only a comparison within the credit obligor can tell whether the contrast reflects the bonds or the firms.
+
+\subsection{Within-Pair Rating Gap}
+\label{sec:res_rd}
+
+Within matched pairs of the same credit obligor, the green-minus-conventional rating gap is lower in quarters that follow a high-GPRC quarter. \autoref{tab:rd_both} estimates \autoref{eq:rd} for the 908 Mahalanobis pairs, on the raw gap in the left block and on the Abadie-Imbens bias-corrected gap in the right. The two blocks share one pair map and differ in the dependent variable only. Each block crosses the two fixed-effect structures with the three clustering schemes, twelve cells per panel. The coefficient is negative in all twenty-four cells, ranging from $-0.026$ to $-0.032$ without controls (Panel A) and from $-0.034$ to $-0.041$ with the ten controls (Panel B), and attains at least the 5\% significance level in every one of them. The tightness of the range says that the relative response depends neither on the fixed-effect structure nor on the bias correction.
+
+We take $-0.035$ (SE 0.011), the estimate under credit-obligor and quarter fixed effects in column (3) of Panel B, whose standard error is the same under all three clustering schemes, as the headline reading. In the quarter after country-specific GPRC exceeds its own ten-year moving average, the conditional green-minus-conventional rating gap is about 0.035 notches lower than in other quarters. The coefficient is an average shift in the gap rather than a downgrade of 0.035 of a notch for every green bond, and three rating dynamics are consistent with it, namely (i) the green bond's rating falls while the conventional bond's is unchanged, (ii) the green bond's rating is unchanged while the conventional bond's improves or (iii) both fall and the green bond's falls by more. The gap specification cannot tell these apart, because differencing removes the level. The same differencing necessarily removes any additive shock common to both bonds of a pair, including the country-quarter shock itself.
+
+Two features of the table bear on what follows. The two panels are not estimated on the same observations, because rows missing any control are deleted listwise. The sector-quarter block has 9,812 pair-quarters in Panel A and 8,670 in Panel B, the quarter block 9,906 and 8,785. And the bias correction leaves the pair map untouched and shifts the outcome only, which is why the Abadie-Imbens estimates sit within six thousandths of the Mahalanobis ones ($-0.034$ against $-0.035$ in column (9) against column (3) of Panel B). To recover the two level responses that the gap collapses into one number, we turn to the difference-in-differences specification.
+
+\subsection{Matched Difference-in-Differences}
+\label{sec:res_did}
+
+Our main result is that, within a matched pair of the same credit obligor, the green bond's rating responds to the high-GPRC state by more than the conventional bond's. The validity checks that license a causal reading of this differential follow in \autoref{sec:res_validity}. \autoref{tab:did_both} estimates \autoref{eq:did} on individual bond-quarters of the matched sample, so that it returns the response of the conventional bond ($\beta_1$), the conditional rating difference between the two bonds outside high-GPRC episodes ($\beta_2$) and the additional response of the green bond ($\beta_3$). All 908 pairs enter, and the sample is 27,503 bond-quarters in Panel A and 24,014 in Panel B once control availability is imposed (27,414 and 23,928 in the sector-quarter columns). Following the reading rule of \autoref{sec:inference}, we read the coefficients from the sector$\times$quarter columns (735 clusters) and the sector$\times$country$\times$quarter columns (2,484 clusters), which the table prints in colour, and report one-way sector clustering (22 clusters) for completeness.
+
+The interaction is $-0.068$ notches, with a standard error of 0.017 and a $t$-statistic of $-3.92$, in column (3) of Panel B, and it is statistically different from zero at the 1\% level in every sector$\times$quarter and sector$\times$country$\times$quarter cell of Panel B in both blocks, the largest $p$-value being 0.009. Its sign is invariant across all twenty-four cells and its magnitude tightly bounded, from $-0.073$ to $-0.035$ in Panel A and from $-0.068$ to $-0.053$ in Panel B. Within each fixed-effect block the three columns carry an identical point estimate and differ only in the standard error, so the columns of a block differ only in the clustering assumption.
+
+The level response of the conventional bond is negative throughout and imprecisely estimated once the controls are added. In Panel A, $\beta_1$ is $-0.070$ under quarter fixed effects and $-0.067$ under sector-quarter fixed effects in the Mahalanobis block, about 0.07 notches, and attains at least the 10\% level in every cell of that panel. In Panel B the point estimate is $-0.044$, significant at the 10\% level in column (3), the baseline specification under sector$\times$country$\times$quarter clustering ($p = 0.098$), and in the three other sector$\times$country$\times$quarter columns, but in none of the sector$\times$quarter columns. The loss of precision has two design sources, both anticipated in \autoref{sec:strategy}, and neither suggests that conventional bonds are unaffected. The controls are identical within a pair-quarter and compete with $\beta_1$ for the same variation, and the finest clustering absorbs the country-quarter variation that identifies the level. In the baseline specification the standard error on $\beta_1$ rises from 0.019 under one-way sector clustering to 0.027 under sector$\times$country$\times$quarter clustering, while that on the interaction falls from 0.028 to 0.017. The level is estimated imprecisely in Panel B, whereas the differential is not.
+
+The economic reading follows from adding the two. In column (3) of Panel B the conventional bond responds by $\beta_1 = -0.044$ and the green bond by $\beta_1 + \beta_3 = -0.112$ at the point estimates. Thus, in the quarter after country-specific GPRC exceeds its own ten-year moving average, the conditional rating of a matched conventional bond is lower by about 0.044 notches and that of the green bond of the same credit obligor by about 0.112 notches, roughly two and a half times as much. At the point estimates both ratings are lower in quarters that follow a high-GPRC quarter and the green bond's is lower by more. The level term is an imprecisely estimated association, the differential is not, and the interaction captures only the additional deterioration.
+
+Outside high-GPRC episodes, $\beta_2$ is small without controls in the Mahalanobis block, $-0.008$ and insignificant under quarter fixed effects and $-0.022$ and marginal under sector-quarter fixed effects, but with the controls it runs from $-0.031$ (SE 0.011) to $-0.038$ across the sector$\times$quarter and sector$\times$country$\times$quarter cells of that block and is significant at the 1\% level in every such cell of both blocks. Green bonds thus carry a lower conditional rating than their matched conventional counterparts to begin with, and the differential in high-GPRC quarters adds to a gap that already exists. The $\beta_2$ row is not comparable across the two blocks, because the bias correction shifts the conventional side only and is collinear with $\mathrm{Green}_i$ by construction, which is why the coefficient is about twice as large in the Abadie-Imbens block.
+
+The ten controls carry the signs the rating-determinants literature of \autoref{sec:lit} predicts, and each retains its sign in every cell of the table. Ratings are higher for larger firms (log assets, $+0.32$ to $+0.39$), more profitable firms (return on assets, $+0.14$ to $+0.15$), firms in richer countries (log real GDP per capita, $+1.02$ to $+1.13$) and in countries running current-account surpluses ($+0.05$ to $+0.06$). They are lower with leverage ($-0.11$ to $-0.16$), leverage volatility (about $-0.05$), membership of the bottom interest-coverage quantile ($-0.10$ to $-0.11$), government debt ($-0.88$ to $-1.13$) and term-spread volatility (about $-0.05$). Government expenditure relative to GDP enters positively, and with an ambiguous prior we count it neither for nor against the specification. Dropping loss frequency from the control set, for the reason given in \autoref{sec:controls}, moves the interaction from $-0.0678$ to $-0.0677$.
+
+\subsection{Validity of the Differential}
+\label{sec:res_validity}
+Building on the interaction estimate in \autoref{sec:res_did}, we apply a set of diagnostic analyses, including a parallel trends analysis, placebo tests, and randomisation inference, to evaluate the validity of this estimate. \autoref{tab:did_fw_robust} collects the results, all estimated on the matched full sample with the ten control variables.
+
+The parallel trends analysis assesses the presence of pre-shock rating divergence within matched bond pairs. A causal reading of the estimated DiD treatment effect $\beta_3$ in Eq.~\eqref{eq:did} would be invalid if the two bonds are found to diverge before the shock, as the estimate would then confound the treatment effect with unobserved pre-existing factors. Given that countries repeatedly enter and exit the high-GPRC state over our sample period, there is no single event date that can serve as an anchor for a standard event study. 
+Following \cite{autor_outsourcing_2003}, we therefore date each quarter relative to the treated quarters, where a quarter is treated if the treatment in \autoref{eq:did} equals one, that is, if it follows a high-GPRC quarter. For each treated quarter $s$ of country $c$, the indicator $\mathrm{Before}^{k}_{c,t}$ equals one in quarter $s-k$ for $k=2,3,4$, and the indicator $\mathrm{After}^{j}_{c,t}$ equals one in quarter $s+j$ for $j=0,\dots,4$, with $j=0$ denoting the treated quarter itself. Interacting these indicators with the green indicator and adding them to \autoref{eq:did} yields
+\begin{equation}
+\label{eq:pt}
+\begin{aligned}
+r_{ipt} = {} & \sum_{k=2}^{4}\theta_{k}\big(\mathrm{Before}^{k}_{c,t}\times\mathrm{Green}_i\big)
+ + \sum_{j=0}^{4}\beta_{j}\big(\mathrm{After}^{j}_{c,t}\times\mathrm{Green}_i\big) \\
+ & + \text{(main terms)} + \mathbf{X}_{p,t-1}^{\prime}\boldsymbol{\gamma}
+ + \alpha_{f(p)} + \lambda_{t} + \varepsilon_{ipt},
+\end{aligned}
+\end{equation}
+
+%The interaction is the object the design is built to identify, so the validity checks are run on it. \autoref{tab:did_fw_robust} collects four, all estimated on the matched full sample with the ten controls at $t-1$, and \autoref{fig:event} to \autoref{fig:placout} display them. Three of the four pass when they fail to reject, whereas the randomisation inference passes when it rejects.
+
+%First, we perform parallel trends analysis. If the two bonds of a pair were already diverging before the country entered the high-GPRC state, the interaction would be capturing that divergence rather than the shock. 
+\newpage
+We estimate the lead-and-lag specification \autoref{eq:pt} with the Panel B controls, and the check passes if the three lead interactions, which sit strictly before the shock, are jointly indistinguishable from zero. The individual leads are $-0.034$ (SE 0.019), $-0.018$ (0.018) and $0.011$ (0.018) under sector$\times$country$\times$quarter clustering, the first alone marginally significant at the 10\% level. The joint $p$-values are 0.165, 0.144 and 0.161 under obligor and quarter fixed effects and 0.106, 0.268 and 0.298 under obligor and sector-quarter fixed effects, one for each clustering scheme of the main tables (Panel A). All six fail to reject, the minimum being 0.106. The lead nearest to treatment, $k=2$, is negative and marginally significant. Because the contemporaneous raw state $D_{c,t+1}$ is not in the regression and the state is persistent, part of any within-quarter response can load onto this lead, so we do not read it as anticipation, but we note it. \autoref{fig:event} plots the path, and \autoref{fig:joint} extends the joint test to both matched samples and five clustering schemes, twenty specifications in all. Eighteen pass. The two that do not are both in the bias-corrected sample, under sector$\times$country clustering with quarter fixed effects ($p = 0.096$) and under one-way sector clustering with sector-quarter fixed effects ($p = 0.038$).
+
+\textcolor{red}{
+We use $D_{c,t+1}$ as the contemporaneous raw geopolitical risk state.
+However, the treatment is defined as $D_{c,t-1}$. Therefore, the contemporaneous raw risk state may be $D_{c,t}$, not $D_{c,t+1}$.
+Check this and correct in both the main text and the description of Figure 11.
+}
+
+\input{tables/tab_did_fw_robust}
+
+\begin{figure}[htbp!]
+\centering
+\caption{Parallel analysis}
+\label{fig:event}
+ \begin{minipage}{0.95\textwidth}
+        \footnotesize
+          This figure reports the parallel analysis. Each cell is one regression, and each is the same equation \eqref{eq:pt} that produces Panels A and B of Table~\ref{tab:did_fw_robust}. Horizons $-4$ to $-2$ are the leads that test parallel trends and should sit on zero, and horizons $0$ to $+4$ trace the dynamic response. There is no horizon $-1$ because the treatment is already dated one quarter back, so $D_{c,t+1}$ would be the contemporaneous raw risk state rather than a lead. This is a feature of the dating rather than a missing estimate. Bands are $90\%$ (dark) and $95\%$ (light). The joint $p$ of the three leads is printed in each cell. Lead-and-lag path of the interaction, for the two matched samples (columns) and the two fixed-effect structures (rows), under sector$\times$country$\times$quarter clustering.
+    \end{minipage}
+\includegraphics[width=0.8\linewidth]{figures/memo/fig_pt_quiet.pdf}
+\end{figure}
+
+\begin{figure}[htbp!]
+\centering
+\caption{Joint test of the lead interactions in all 20 specifications}
+ \begin{minipage}{0.95\textwidth}
+    \footnotesize
+    This figure reports the joint test of the lead interactions in all 20 model specifications, including two matched samples, two fixed-effect structures and five clustering schemes. Failing to reject (a point outside the shaded region) is the desired outcome.
+\end{minipage}
+\label{fig:joint}
+\includegraphics[width=0.9\linewidth]{figures/memo/fig_leadlag_joint.pdf}
+\end{figure}
+
+Second, we ask whether the matching machinery, or the systematic issue-year gap between green bonds and their matches, can manufacture the interaction on its own. Green bonds are issued later than their matched conventional bonds, with a standardised issue-year difference of about 0.43, the one structural asymmetry a sceptic would nominate. We re-run the matching algorithm on a universe containing no green bonds at all, pairing conventional bonds with conventional bonds of the same credit obligor under the same rule, and label the later-issued bond of each pair pseudo-green, in the spirit of the same-issuer pair design of \citet{larcker_wheres_2020}. This yields 4,609 pseudo pairs and 89,039 bond-quarters under quarter fixed effects (89,028 under sector-quarter), so the placebo is better powered than the estimate it checks. The check passes if the pseudo-green interaction is indistinguishable from zero, and it is, at $-0.003$ and $-0.008$ under the two fixed-effect structures, with $p$-values from 0.490 to 0.793, against $-0.068$ and $-0.062$ for the actual green interaction (Panel C.1). The largest pseudo coefficient in absolute value is 0.0075, roughly one eighth of the smallest actual estimate. In \autoref{fig:pairs} the actual intervals lie entirely to the left of zero and the pseudo intervals all straddle it.
+
+\begin{figure}[htbp]
+\centering
+\caption{Pseudo pairs. The interaction coefficient with $95\%$ confidence intervals, actual green bonds against pseudo-green bonds built from conventional bonds only by the same matching algorithm, with the later-issued bond of each pair labelled pseudo-green.}
+\label{fig:pairs}
+\includegraphics[width=\linewidth]{figures/memo/fig_pseudopairs_p.png}
+\end{figure}
+
+Third, we ask whether the interaction could come from global co-movement in geopolitical risk rather than from the risk of the country to which the bond is exposed. Within each quarter we permute the high-GPRC state across the sample countries, holding the number of countries in the state at its actual value and randomising only their identity, re-estimate the full model and repeat the exercise 5,000 times under a fixed seed.
+% TODO: user to supply Fan (2026) --- the memo (Table 5 note, C.2) cites it for the within-quarter permutation of the high-GPRC state across countries; no entry exists in references.bib or pending_refs.bib.
+The null is the sharp null of \citet{fisher_design_1935}
+and \citet{imbens_causal_2015}, namely that
+geopolitical risk affects the rating of no bond in any quarter, so that the assignment can be redrawn to trace out the exact distribution of the statistic. The check passes if it rejects. The $p$-value is the share of draws whose statistic is at least as extreme in absolute value as the actual one, ties counted as extreme and the actual assignment not added to the reference set \citep{hess_randomization_2017}.
+The studentised statistic is primary, following \citet{mackinnon_randomization_2020}
+and \citet{young_channeling_2019},
+with the coefficient-based statistic of \citet{conley_inference_2011}
+alongside. Because every draw carries the true timing of the global episodes, the design preserves 98\% of the cross-country co-movement and 77\% of the serial persistence of the actual treatment, so the null it confronts is a demanding one. The studentised $p$-values are 0.005 and 0.003 under quarter fixed effects and 0.010 and 0.007 under sector-quarter fixed effects, the coefficient-based $p$-values 0.003 and 0.007 (Panel C.2). The largest across the Mahalanobis cells is 0.010, and the same design rejects in every cell of the bias-corrected sample, where the largest is 0.031. In \autoref{fig:ri} the null distribution of the cluster $t$-statistic is centred near zero, and the actual statistic of $-3.92$ lies well outside its left tail.
+
+\begin{figure}[htbp]
+\centering
+\caption{Randomisation inference on which countries are at risk}
+\begin{minipage}{0.95\textwidth}
+    \footnotesize
+    This figure reports the randomisation inference on which countries are at risk. Null distribution of the cluster-$t$ of the interaction over $5,000$ draws in which the number of countries under elevated risk in each quarter is held at its actual value and only their identity is randomised. The vertical line is the actual statistic, and $p$ is the share of draws at least as extreme in absolute value. A small $p$ is the desired outcome.
+\end{minipage}
+\label{fig:ri}
+    \includegraphics[width=0.8\linewidth]{figures/memo/fig_ri_null_scq.png}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\caption{Placebo outcomes}
+\begin{minipage}{0.95\textwidth}
+    \footnotesize
+    This figure reports the placebo outcomes sorted by $p$-value. Each pre-determined characteristic is taken in turn as the dependent variable, with the specification, fixed effects and clustering unchanged. Points outside the shaded region are insignificant at the $10\%$ level, which is the desired outcome for the eleven placebo outcomes. The rating itself, in the upper facet, is a positive control and must fall inside it.
+\end{minipage}
+\label{fig:placout}
+\includegraphics[width=0.8\linewidth]{figures/memo/fig_panelD_balance.pdf}
+\end{figure}
+
+Fourth, we place on the left-hand side variables that cannot respond to geopolitical risk. The pairs are balanced on issue year only within the three-year caliper and green bonds are systematically younger. If that imbalance, or any other pre-existing difference within a pair, drove the interaction, the same specification would find an effect on a characteristic fixed at issuance. This is the diagnostic of \citet{pei_poorly_2019}, namely that
+a suspected confounder is more useful as an outcome than as a control. Each of the eleven pre-determined characteristics listed in Panel D is taken in turn as the dependent variable, with everything else exactly as in the main specification. The check passes if every placebo interaction is indistinguishable from zero and, as a check that the machinery has power, the rating itself rejects. Both hold. All twenty-two cells (eleven outcomes under two clustering schemes) are insignificant, the smallest $p$-value being 0.111, against roughly two false rejections expected at the 10\% level, while the same machinery with the rating on the left-hand side returns $p = 0.000$ (Panel D and \autoref{fig:placout}).
+
+Taken together, the four checks address the alternatives the matched design leaves open, pre-existing divergence, vintage, global co-movement and sample composition, and none of them finds support. From here on we describe the interaction in causal terms. The high-GPRC state lowers the rating of the green bond relative to the conventional bond of the same credit obligor.
+
+\subsection{Dynamics and the Timing Differential}
+\label{sec:res_dynamics}
+
+The single interaction coefficient reports an average per high-GPRC quarter and is silent on timing and accumulation. The lag terms of the lead-and-lag specification supply both. The differential builds after the shock, peaks over the first three quarters and fades by the fourth. Panel B of \autoref{tab:did_fw_robust} gives the path under sector$\times$country$\times$quarter clustering. The contemporaneous term is $-0.024$ ($p = 0.211$), lags one to three are $-0.040$, $-0.037$ and $-0.042$, each significant at the 5\% level ($p \le 0.035$), and the fourth lag is $-0.028$ ($p = 0.118$). The cumulative effect over lags zero to four, with a delta-method standard error, is $-0.171$ (SE 0.028). Across the four sample-by-fixed-effect combinations in \autoref{fig:cum} the five-quarter total runs from $-0.166$ to $-0.176$ and its confidence band never touches zero. Hence, over five consecutive quarters of elevated geopolitical risk, the high-GPRC state lowers a green bond's rating by roughly 0.17 of a notch relative to its matched conventional counterpart. The cumulative figure is the economically relevant magnitude, because the adjustment takes about a year, and the per-quarter interaction of $-0.068$ averages over quarters in which it is incomplete.
+
+%\begin{figure}[htbp]
+%\centering
+%\caption{Cumulative response.}
+%\begin{minipage}{0.95\textwidth}
+%    \footnotesize
+%    The value at horizon $h$ is the running total of the lag interactions from $0$ through $h$, so it reads as the rating gap opened up by $h$ quarters into a spell of elevated geopolitical risk, for the two matched samples and the two fixed-effect structures. Bands are $90\%$ (dark) and $95\%$ (light) with delta-method standard errors. The five-quarter total runs from $-0.166$ to $-0.176$ across the four cells, is negative in every one of them and its band never touches zero.
+%\end{minipage}
+%\label{fig:cum}
+%\includegraphics[width=0.8\linewidth]{figures/memo/fig_leadlag_cumpath_scq.pdf}
+%\end{figure}
+
+The distributed lags describe the differential but not the two paths that produce it. To see when each side moves, we estimate the local projections of \autoref{eq:lp} \citep{jorda_estimation_2005}
+separately for the green side, the conventional side and the within-pair gap, one regression per horizon $h = 0, \dots, 8$, with the cumulative rating change from the quarter before the shock to $h$ quarters after it as the outcome, with four lags of the outcome and of the state and with standard errors clustered by country (26 clusters) and by sector$\times$country alongside. The two sides are estimated at the credit-obligor-quarter level, with 3,312 observations per side at $h = 0$, and carry the ten controls. The gap is estimated at the pair-quarter level, with 6,228 observations at $h = 0$ falling to 1,873 at $h = 8$, and carries the five country controls only. \autoref{tab:lp_sides} reports the two sides and \autoref{tab:lp_gap} the gap, and \autoref{fig:lp} draws the side paths on one axis with the gap beneath them.
+
+\input{tables/tab_lp}
+
+Both sides fall, and on impact they fall together. At $h = 0$ the responses are $-0.0436$ for the green side and $-0.0437$ for the conventional side, both significant at the 1\% level. From the first quarter onwards the green side falls faster, $-0.0704$ against $-0.0572$ at $h = 1$, $-0.1083$ against $-0.0808$ at $h = 2$ and $-0.1229$ against $-0.1007$ at $h = 3$. The gap regression estimates the vertical distance between the two lines in \autoref{fig:lp} and returns $\delta_1 = -0.0176$ and $\delta_2 = -0.0229$, both rejecting at the 5\% level under country clustering ($p = 0.029$ at each horizon) and at the 10\% level under sector$\times$country clustering. Within the informative window, which the next paragraph defines as $h = 0$ to $h = 3$, the green path reaches its trough at $h = 3$, at $-0.1229$, while the conventional path is still deepening ($-0.1007$ at $h = 3$). At $h = 4$, the first horizon at which the comparison group begins to thin, the conventional path reaches $-0.1077$, a similar depth, and the green path has already turned, so the paths cross and the gap changes sign ($+0.0207$). We read the one-quarter offset as the direction of the timing difference rather than as a precise dating, because its second half sits at the edge of the window.
+
+The differential is therefore a matter of timing. Within the window we observe, a high-GPRC quarter is reflected in the ratings of both bonds of a pair to a similar depth, roughly a tenth of a notch, and the green bond gets there about one quarter sooner. The difference-in-differences interaction averages that head start over high-GPRC quarters, and the cumulative lag sum measures its full extent. The gap opens while the green side has been marked down and the conventional side has not yet caught up, and narrows as the conventional side catches up.
+
+% --------------------------
+% Local projection figures
+% Two sides downgrade + rd 
+% --------------------------
+\begin{figure}[htbp]
+    \centering
+    \caption{Local projections esti}
+    \label{fig:lp}
+    \begin{minipage}{\linewidth}
+    \footnotesize
+     This figure reports how bond ratings respond to a high-GPRC quarter, estimated by local projections on the Mahalanobis matched sample (left) and on the Abadie-Imbens bias-corrected sample (right). Each point is the coefficient on GPRC spike$_{t-1}$ from a regression of the cumulative change in the outcome from $t-1$ to $t+h$, with three lags of the outcome and of GPRC spike, the ten controls and quarter fixed effects. \textbf{Panel A} plots the rating paths of the green bonds (green, solid) and of the conventional bonds (brown, dashed) of a credit obligor, estimated in separate regressions with credit obligor fixed effects. The circles mark the trough of each path. \textbf{Panel B} plots the path of the rating difference between a green bond and its matched conventional bond, estimated with pair fixed effects. The orange band is the 90$\%$ confidence interval, with standard errors clustered by sector$\times$country$\times$quarter. The grey area marks the horizons beyond the informative window of $h=0$ to $h=3$. The left and right paths in Panel B coincide because the Abadie-Imbens correction is constant within a pair and the pair fixed effects absorb it.
+     % TODO: verify [the grey area starts at h = 4 as in the paper's Figure lpgap, taken from the ledger of the paper's design with four lags; not recomputed for this specification]
+    \end{minipage}
+    \vspace{2mm}
+
+    \begin{minipage}[t]{\linewidth}\centering
+    \text{Panel A: Green bonds and conventional bonds}\\[2pt]
+    \includegraphics[width=\linewidth]{figures/memo/fig_lp_gbcb.pdf}
+    \end{minipage}
+    \vspace{2mm}
+
+    \begin{minipage}[t]{\linewidth}\centering
+    \text{Panel B: Rating difference between green and conventional bonds}\\[2pt]
+    \includegraphics[width=\linewidth]{figures/memo/fig_lp_rd.pdf}
+    \end{minipage}
+\end{figure}
+
+
+
+
+This reading requires that the gap was flat going into the high-GPRC quarter, and \autoref{fig:lpgap} supplies the check. The hollow points to the left of the divider are the pre-shock horizons, $+0.049$ at $h = -4$, $-0.008$ at $h = -3$ and $+0.009$ at $h = -2$. All three sit on zero and none rejects at the 10\% level, the closest being the four-quarter lead at $p = 0.101$. They come from the onset design of \autoref{sec:strategy}.
+
+The same figure governs how far out the paths can be read. The shaded band marks the horizons at which the never-treated comparison group is exhausted. The number of never-treated comparison pairs falls from 584 at $h = 3$ to 310 at $h = 4$, 108 at $h = 5$ and 14 at $h = 6$. Estimates there mix pairs still in the high-GPRC state with pairs that have since left it, so the rise in both paths after $h = 4$ and the positive gap that accompanies it are the arithmetic of a closing gap in a thinning sample rather than evidence of recovery. The informative window is $h = 0$ to $h = 3$.
+
+Three remarks fix what the figures can and cannot show. The third panel of \autoref{fig:lpgap} coincides with the first point for point, because the Abadie-Imbens correction is constant within a pair and cancels in the change of the gap, so the panels are two independent designs and one identity. The gap at $h = 1$ and $h = 2$ does not depend on the lag order, at $-0.021$, $-0.019$ and $-0.018$ and at $-0.023$, $-0.024$ and $-0.023$ under two, three and four lags, rejecting at the 5\% level under every order, whereas the shoulder horizons are less stable and carry no weight in our reading. And the gap is estimated in its own regression rather than by subtracting the side estimates, so the curves need not net out. At $h = 3$ the difference of the side estimates is $-0.022$ while the gap regression returns $-0.007$. The panels are placed together to compare shapes, and the shapes agree.
+
+\subsection{Reading the Results Through the Model}
+\label{sec:res_model}
+
+The three hypotheses of \autoref{sec:model} concern the sign and the timing of the rating response, and \autoref{tab:h_verdicts} maps each to its empirical counterpart. H1, common deterioration, predicts that both bonds' ratings fall in the high-GPRC state. In the data, $\beta_1$ is negative in all twenty-four cells of \autoref{tab:did_both}, at least at the 10\% level throughout Panel A and weakly ($p = 0.098$) in column (3) of Panel B, $\beta_1 + \beta_3 = -0.112$ at the point estimates (no test of the sum is reported), and both local-projection sides fall at the 1\% level on impact. These level quantities are country-level associations, so H1 is consistent with the evidence rather than established by it. H2, differential incorporation, predicts that the green bond's rating responds by more. 
+
+In the data, $\beta_3 = -0.068$ at the 1\% level and the within-pair gap coefficient of $-0.035$ carry the predicted sign in every cell of their tables. H3, the temporary differential, predicts that the gap opens after the shock and closes as the conventional side catches up. 
+
+In the data, the gap opens at $h=1$ and $h=2$, narrows substantially at $h=3$, and is no longer statistically distinguishable from zero at that horizon. The distributed-lag interaction is largest over lags one to three and fades by the fourth. Both patterns are consistent with the convergence mechanism predicted by the model.
+ The sign change at $h = 4$ lies outside the informative window and is not a prediction of the model, whose gap converges to zero from below. The model dates the differential to the quarter in which the signals arrive, whereas in the data the two sides are indistinguishable at $h = 0$ and the differential appears at $h = 1$ and $h = 2$. We read this as the discreteness of rating actions, which the continuous partial-adjustment rule does not capture, rather than as evidence against the mechanism, since the ordering the model predicts, green first and then convergence, is what the paths show. A finite window can show the gap shrinking but not its limit, so the support for H3 is support within the observable window.
+
+\begin{table}[htbp]\centering
+\caption{Hypotheses, model objects and empirical counterparts}
+\label{tab:h_verdicts}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}R{2.5cm}R{3.4cm}R{6.0cm}R{3.0cm}@{}}
+\toprule
+ & Model object & Empirical counterpart & Verdict \\
+\midrule
+H1: Common deterioration & Both ratings fall in the shock (Proposition~\ref{prop:common}) & $\beta_1 < 0$ in all 24 cells, $p = 0.098$ in Panel B, column (3). $\beta_1 + \beta_3 = -0.112$ (point estimate). LP sides $-0.0436$ and $-0.0437$ at $h = 0$, both 1\% & Consistent (associations, with $\beta_1$ imprecise in Panel B) \\[3pt]
+H2:  Differential incorporation & Green rating falls by more (Proposition~\ref{prop:diff}) & $\beta_3 = -0.068$ (SE 0.017), 1\%. Gap coefficient $-0.035$ (SE 0.011), 1\% & Supported \\[3pt]
+H3: Temporary differential & Gap opens, then converges to zero (Proposition~\ref{prop:rating convergence}) & LP gap $-0.0176$ ($h = 1$), $-0.0229$ ($h = 2$), $-0.0070$ ($h = 3$). $+0.0207$ at $h = 4$ lies outside the window. Lags one to three significant, lag 4 fades & Supported within $h = 0$ to $3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+What the evidence does not separate is the channel behind H2. The model derives the differential from the precision of the bond-specific signal, and the estimates are consistent with that mechanism. They are also consistent with the incremental-exposure channel, which the model admits as an extension, and with a refinancing or investor-clientele channel. All three predict a negative interaction and differ in what they predict for the cumulative path and the cross-section of pairs. Two caveats, both noted in \autoref{sec:theor predict}, apply. First, the model's predictions are local comparative statics in a continuous shock, whereas the treatment is a lagged binary state, so the comparison concerns signs and ordering rather than magnitudes. Second, the model has a permanent shock and no recovery, so it is silent on the rise of both paths beyond the informative window. We take up the channels, and the tests that would tell them apart, in \autoref{sec:discussion}.
+
+% ===== NUMBER SOURCE TABLE =====
+% --- 6.1 Unmatched evidence ---
+% 18,065 | Table 2 Panel A col (1) Observations (ledger L25)
+% 244,878 | Table 2 Panel A col (7) Observations (ledger L31)
+% -0.113 (SE 0.020) | Table 2 Panel A col (1) GPRC overhang (ledger L13)
+% -0.076 (SE 0.014) | Table 2 Panel B col (1) GPRC overhang (ledger L49)
+% "all six green cells Panel A 1%; Panel B at least 10%" | Table 2 Panel A cols (1)-(6) all ***; Panel B cols (1)-(6) ***,***,***,***,*,** (ledger L13-18, L49-54)
+% +0.082 (SE 0.054) | Table 2 Panel A col (7) (ledger L19)
+% +0.065 (SE 0.047) | Table 2 Panel B col (7) (ledger L55)
+% "no Panel B conventional column reaches 5%" | Table 2 Panel B cols (7)-(12): —,*,*,—,—,* (ledger L55-60)
+% -0.159 / -0.124 | Unmatched pooled interaction, memo lines 242-254 / Table A.3 (ledger L697)
+% "at least 5% in every pooled specification" | memo line 246 ("Across the sixteen specifications ... at least at the 5% level")
+% "differ in obligor composition, sector, country and issue year" | ledger L699 (Table A.3 note)
+% --- 6.2 Within-pair gap ---
+% 908 pairs | Table 1 note (ledger L657)
+% -0.026 to -0.032 | RD Panel A range (ledger L705; cells L212-223)
+% -0.034 to -0.041 | RD Panel B range (ledger L706; cells L248-259)
+% "all 24 cells at least 5%" | Table 3 Panel A: Maha ***, A&I **; Panel B all *** (ledger L212-223, L248-259)
+% -0.035 (SE 0.011) | Table 3 Panel B col (1) (ledger L248, L707)
+% -0.034 | Table 3 Panel B col (7) A&I (ledger L254)
+% 9,812 / 8,670 (sector-quarter block); 9,906 / 8,785 (quarter block) | Table 3 Observations (ledger L227, L383, L224, L380; L708)
+% --- 6.3 Matched DiD ---
+% 27,503 -> 24,014 | Table 4 Observations Panel A col (1) / Panel B col (1) (ledger L447, L627; L725)
+% 735 / 2,484 / 22 clusters | ledger L716
+% -0.068 (SE 0.017), t = -3.92 | Table 4 Panel B col (3) interaction (ledger L497; L721)
+% largest p 0.009 | ledger L721
+% Panel A interaction -0.073 to -0.035; Panel B -0.068 to -0.053 | ledger L714
+% beta1 = -0.070, at least 10% in every Panel A cell | Table 4 Panel A row GPRC overhang (ledger L411-422; L718)
+% beta1 = -0.044, p = 0.098 baseline | Table 4 Panel B col (3) (ledger L473; L719)
+% SE beta1 0.019 -> 0.027; interaction SE 0.028 -> 0.017 | Table 4 Panel B cols (1) and (3) (ledger L471, L473, L495, L497; L717)
+% beta1 + beta3 = -0.112; "two and a half times" | ledger L722
+% beta2 -0.031 (SE 0.011) to -0.038, 1% in every coloured cell | Table 4 Panel B Green row (ledger L484-494; L720)
+% "about twice as large in A&I block" | memo line 467 (-0.073/-0.080 vs -0.031/-0.038, ledger L489-494)
+% control ranges: log assets +0.32..+0.39; ROA +0.14..+0.15; log GDPpc +1.02..+1.13; CA +0.05..+0.06; leverage -0.11..-0.15; lev vol ~ -0.05; ICOV bottom quintile -0.10..-0.11; gov debt -0.88..-1.13; term-spread vol ~ -0.05; gov exp positive | ledger L724 (memo line 475)
+% -0.0678 -> -0.0677 | ledger L723 (memo line 473)
+% --- 6.4 Validity ---
+% leads -0.034 (0.019), -0.018 (0.018), 0.011 (0.018); k=2 starred at 10% | Table 5 Panel A (ledger L732)
+% joint p 0.165 / 0.144 / 0.161; 0.106 / 0.268 / 0.298; min 0.106 | Table 5 Panel A (ledger L733-734)
+% 20-cell grid, 18 pass; fails A&I/oq Sector x C p = 0.096; A&I/osq Sector p = 0.038 | ledger L735
+% issue-year SMD about 0.43 | ledger L739
+% 4,609 pseudo pairs; 89,039 / 89,028 | Table 5 Panel C.1 (ledger L738)
+% pseudo -0.003 / -0.008; p 0.490-0.793; actual -0.068 / -0.062; largest |pseudo| 0.0075 | Table 5 Panel C.1 (ledger L738)
+% 5,000 draws | Table 5 Panel C.2 (ledger L740)
+% stud. p 0.005 / 0.003 (oq), 0.010 / 0.007 (osq); coef p 0.003 / 0.007; largest 0.010 (Maha), 0.031 (A&I) | Table 5 Panel C.2 (ledger L740)
+% 98% co-movement, 77% serial persistence | ledger L740 (Table 5 note)
+% actual t -3.92 | Table 5 Panel C.2 (ledger L740)
+% 11 outcomes, 22 cells, smallest p 0.111; positive control p = 0.000 | Table 5 Panel D (ledger L741)
+% "roughly two false rejections expected at 10%" | Table 5 note (memo line 815)
+% --- 6.5 Dynamics ---
+% lags -0.024 (p 0.211); -0.040, -0.037, -0.042 (p <= 0.035); -0.028 (p 0.118) | Table 5 Panel B (ledger L736)
+% cumulative -0.171 (SE 0.028); four cells -0.166 to -0.176 | Table 5 Panel B; fig:cum note (ledger L737)
+% "roughly 0.17 of a notch" | memo line 672
+% lag order p = 4 by system AIC | ledger L759
+% 26 country clusters; 3,312 per side at h=0; 6,228 -> 1,873 | ledger L761
+% LP sides h=0..4: -0.0436/-0.0437; -0.0704/-0.0572; -0.1083/-0.0808; -0.1229/-0.1007; -0.1063/-0.1077 | Table 6 (ledger L747-751)
+% LP gap -0.0176 (p 0.029 / 0.098); -0.0229 (p 0.029 / 0.093); -0.0070; +0.0207 | Table 7 (ledger L748-751)
+% troughs green h=3 (-0.1229), conventional h=4 (-0.1077) | ledger L764
+% pre-shock +0.049, -0.008, +0.009; closest p 0.101 | ledger L762
+% clean controls 584 -> 310 -> 108 -> 14; informative window h=0-3 | ledger L763
+% A&I gap panel coincides point for point | ledger L765
+% lag-order robustness h=1 -0.021/-0.019/-0.018; h=2 -0.023/-0.024/-0.023 | ledger L760
+% side-minus-side -0.022 vs gap -0.007 at h=3 | ledger L766
+% --- 6.6 Model reading ---
+% all numbers repeated from the entries above (Table 4 col (3) Panel B; Table 3 col (1) Panel B; Tables 6-7)
+% "permanent shock, no recovery"; "local derivative vs lagged binary state" | THEORY_MODEL_VERIFICATION.md section 三 bridging notes
+% ===== CITATION TABLE =====
+% (autor_outsourcing_2003 is cited for the lead-lag design in 05_strategy.tex at eq:pt; not re-cited here)
+% larcker_wheres_2020 | same-issuer pair design used as the template for the pseudo-pair placebo | references.bib abstract ("Comparing green securities to nearly identical securities issued ... by the same issuers")
+% fisher_design_1935 | sharp null of no effect for any unit; randomisation inference | pending_refs.bib, title
+% imbens_causal_2015 | sharp null / Fisher exact p-values (Ch. 5) | pending_refs.bib, title
+% hess_randomization_2017 | p-value convention: ties extreme, actual assignment not added to reference set | pending_refs.bib, title ("Randomization Inference with Stata")
+% mackinnon_randomization_2020 | studentised statistic preferred in randomisation inference for DiD | pending_refs.bib, title
+% young_channeling_2019 | randomisation tests, studentised statistic | pending_refs.bib, title
+% conley_inference_2011 | coefficient-based statistic with few policy changes | pending_refs.bib, title
+% pei_poorly_2019 | suspected confounder tested as an outcome (left-hand side) | pending_refs.bib, title ("Poorly Measured Confounders are More Useful on the Left than on the Right")
+% jorda_estimation_2005 | local projections, one regression per horizon | pending_refs.bib, title
+% Fan (2026) | within-quarter permutation of the high-GPRC state across countries | NOT CITED — % TODO left in text; no entry exists
