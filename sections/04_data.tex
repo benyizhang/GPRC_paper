@@ -21,10 +21,6 @@ We construct a bond-quarter rating panel of corporate green and conventional bon
 
 Following \cite{coppola_redrawing_2021}, we develop a bond-level look-through mapping procedure to identify the ultimate credit obligor for each green bond in our sample. The procedure draws on bond characteristics and information on the issuer’s organisational structure. Depending on the available bond and firm-level information, the identified credit obligor may be the legal issuer, a debt guarantor, or the issuer’s parent company. \autoref{fig:sample_construction} summarises the step-by-step process of our sample construction procedure and reports the number of bonds retained at each stage.
 
-
-\subsection{Bond Sample Construction and Rating Panel Formation}
-Our sample selection begins with the universe of corporate green bonds listed in the LSEG Workspace fixed-income dataset. The initial retrieval yields 11,942 green bonds issued by 2,911 legal issuers recorded in the database. Following common bond cleaning practices in the green bond literature (e.g. \citealp{zerbib_effect_2019, larcker_wheres_2020, flammer_corporate_2021, janda_estimation_2023}), we keep bonds with non-missing information on the issue date, maturity date, coupon rate, issue price and issuance amount, and restrict the bond sample to those with positive issuance amounts. We exclude perpetual, annuity, convertible, warrant-attached, Sukuk-type bonds, as well as other non-standard bond instruments. After applying these filters, our raw green bond sample ends with 9,546 bonds issued by 2,463 legal issuers (See GB stage 02 in \autoref{fig:sample_construction}). The cleaned green bond sample is subsequently subjected to the credit obligor look-through procedure, which maps the 9,546 green bonds to 2,400 credit obligors (see Stage 03 in \autoref{fig:sample_construction} and \autoref{fig:issuer_mapping} for the detailed mapping procedure). Based on the TRBC economic sector classification of the mapped credit obligors, we exclude bonds linked to entities in the banking and investment services, insurance, investment holding, real estate, government or education sectors. Bonds with unresolved SPV or issuer-status mappings or with a missing sector classification are also excluded from the sample.  Following these exclusions, the green bond sample comprises 3,848 bonds issued by 1,302 legal issuers and linked to 1,275 credit obligors (See Stage 04 in \autoref{fig:sample_construction}). We next define the relevant entity universe based on the credit obligors and legal issuers identified in the green bond sample and retrieve the corresponding set of conventional corporate bonds. The conventional bond sample is processed using the same filters and preprocessing rules as the green bond sample. Starting from a raw dataset of 161,059 conventional bonds, we obtain a cleaned sample of 31,902 bonds issued by 1,090 legal issuers and linked to 1,042 credit obligors after applying these filters and preprocessing procedures (see Stages 07--08 of the conventional bond track in \autoref{fig:sample_construction}).
-
 % ====================================
 % Issuer Mapping process
 % ====================================
@@ -40,20 +36,21 @@ Our sample selection begins with the universe of corporate green bonds listed in
     \includegraphics[width=\textwidth, keepaspectratio]{figures/04_data/issuer_mapping.pdf}
 \end{figure}
 
+\subsection{Bond Sample Construction and Rating Panel Formation}
+Our sample selection begins with the universe of corporate green bonds listed in the LSEG Workspace fixed-income dataset. The initial retrieval yields 11,942 green bonds issued by 2,911 legal issuers recorded in the database. Following common bond cleaning practices in the green bond literature (e.g. \citealp{zerbib_effect_2019, larcker_wheres_2020, flammer_corporate_2021, janda_estimation_2023}), we keep bonds with non-missing information on the issue date, maturity date, coupon rate, issue price and issuance amount, and restrict the bond sample to those with positive issuance amounts. We exclude perpetual, annuity, convertible, warrant-attached, Sukuk-type bonds, as well as other non-standard bond instruments. After applying these filters, our raw green bond sample ends with 9,546 bonds issued by 2,463 legal issuers (See GB stage 02 in \autoref{fig:sample_construction}). The cleaned green bond sample is subsequently subjected to the credit obligor look-through procedure, which maps the 9,546 green bonds to 2,400 credit obligors (see Stage 03 in \autoref{fig:sample_construction} and \autoref{fig:issuer_mapping} for the detailed mapping procedure). 
+
+Based on the TRBC economic sector classification of the mapped credit obligors, bonds linked to entities in sectors related to the banking and investment services, insurance, investment holding, real estate, government, or education sectors are excluded from our sample. In addition, bonds with unresolved SPV or issuer-status mappings or a missing sector classification are also excluded. Following these exclusions, the green bond sample comprises 3,848 bonds issued by 1,302 legal issuers and linked to 1,275 credit obligors (See Stage 04 in \autoref{fig:sample_construction}). We next define the relevant entity universe based on the credit obligors and legal issuers identified in the green bond sample and retrieve the corresponding set of conventional corporate bonds. The conventional bond sample is processed using the same filters and preprocessing rules as the green bond sample. Starting from a raw dataset of 161,059 conventional bonds, we obtain a cleaned sample of 31,902 bonds issued by 1,090 legal issuers and linked to 1,042 credit obligors after applying these filters and preprocessing procedures (see Stages 07--08 of the conventional bond track in \autoref{fig:sample_construction}).
+
 Rating histories for the remaining green and conventional bonds are retrieved using the LSEG harmonised S\&P-equivalent rating measure, which maps ratings from available rating sources, such as Moody's, Fitch, Morningstar DBRS and other major rating agencies, onto a common S\&P-comparable rating scale. The retrieved rating should, therefore, be interpreted as a harmonised cross-agency rating outcome rather than as a direct S\&P rating. For empirical comparison, each retrieved S\&P-equivalent letter rating is converted into an ordinal numeric score, with higher values indicating better credit quality. The numeric scale assigns 22 to AAA, 21 to AA+, and continues downwards to 1 for D. Since a bond may receive multiple rating results from various rating agencies within the same quarter, we aggregate ratings at the bond-quarter level by averaging the corresponding numeric rating scores. Rating observations coded as ``NR'' and ``WR'' are not treated as valid rating observations and are therefore excluded from the quarterly rating average calculation. Bonds without sufficient valid rating histories are also excluded from the rating panel.
 
 Credit rating histories are observed at the rating-action level rather than at regular reporting intervals. Accordingly, our raw rating history data do not naturally yield a complete quarterly panel. The gaps in the observed rating history, however, do not necessarily indicate that a bond is unrated during those quarters. Instead, the most recent valid rating remains in effect until it is superseded by a subsequent valid rating assessment \citep{agarwal_information_2016, jiang_information_2024}. Prior research treats corporate credit ratings as informative assessments of default risk and documents that ratings are highly persistent, reflecting fundamental changes in the credit risk profile rather than temporary fluctuations \citep{dehaan_financial_2017, gredil_information_2022}, and rating agencies place weight on stability when determining whether changes in the credit risk profile warrant a rating adjustment \citep{altman_how_2004}. We therefore construct our quarterly bond-rating panel by carrying forward the most recent rating result from earlier quarters until a subsequent rating outcome is observed. For each bond, the panel window starts in the quarter of its first valid rating observation and ends in the quarter of its last available rating observation, subject to the bond's issue and maturity dates. Within this window, quarters without a rating action carry the most recent rating from earlier quarters, and no later rating is used to fill an earlier quarter.
 
-For the green bond branch, the rating retrieval step produces 8,151 rating observations for 2,344 distinct green bonds. For the conventional bond branch, the corresponding rating retrieval step produces 105,696 rating observations for 18,546 distinct conventional bonds, issued by 879 legal issuers and linked to 848 credit obligors. After constructing separate quarterly rating panels for green and conventional bonds, we impose a common-obligor restriction by retaining only credit obligors that appear in both panels. The resulting combined sample contains 1,296 green bonds and 11,472 conventional bonds, corresponding to 18,274 and 267,040 bond quarter panel observations, respectively. Following the matching designs used in the green bond literature \citep{zerbib_effect_2019, janda_estimation_2023}, each green bond is later paired with a conventional bond of the same credit obligor issued within a limited window of years around its own issue date (\autoref{sec:strategy}), so that the two bonds of a pair are issued under broadly comparable market conditions. Since the green bond market emerged in 2007, conventional bonds issued before 2002 fall outside any such window and are therefore excluded from the panel. Overall, our bond-rating quarterly panel comprises 12,259 distinct bonds, including 1,296 green bonds and 10,963 conventional bonds linked to 526 common credit obligors, covering 22 sectors and 29 countries of primary risk. The estimation universe applies two further structural filters, common to both branches. 
+For the green bond branch, the rating retrieval step produces 8,151 bond-quarter observations for 2,344 distinct green bonds. For the conventional bond branch, the corresponding rating retrieval step produces 105,696 observations for 18,546 distinct conventional bonds, issued by 879 legal issuers and linked to 848 credit obligors. After constructing separate quarterly rating panels for green and conventional bonds, we impose a common-obligor restriction by retaining only credit obligors that appear in both panels. The resulting combined sample contains 1,296 green bonds and 11,472 conventional bonds, corresponding to 18,274 and 267,040 bond quarter panel observations, respectively. Following the matching designs used in the green bond literature \citep{zerbib_effect_2019, janda_estimation_2023}, each green bond is later paired with a conventional bond of the same credit obligor issued within a three-year window around its own issue date, so that the two bonds of a pair are issued under broadly comparable market conditions. Since the green bond market emerged in 2007, we exclude conventional bonds that were issued before 2004. The resulting bond-quarter panel comprises 11,934 distinct bonds (1,296 green bonds and 10,638 conventional bonds) linked to 526 common credit obligors. The sample spans from 2007Q1 to 2025Q4 and covers 22 sectors across 29 countries of primary risk.
 
-Bonds issued in 2002 itself are also excluded, so that the issue-year floor of the unmatched regressions coincides with the one used to build the matching pool, and bond-quarters without a valid rating or without a defined geopolitical-risk measure are dropped. The resulting unmatched universe contains 262,944 bond-quarters on 12,054 bonds, 1,284 green and 10,770 conventional bonds, issued by 520 credit obligors in 22 sectors and 29 countries of primary risk, with rating quarters running from 2007Q1 to 2025Q4. 
-
-
-\subsection{Descriptive Evidence on the Timing of Green-Bond Downgrades}
 % ===========================================
-%  GB downgrade figures 
+%  GB downgrade quarter 
 % ===========================================
-\begin{figure}[htbp!]
+\begin{figure}[htbp]
     \centering
     \caption{Relative Timing of Green-Bond and Conventional-Bond Downgrades (Annual)}
     \label{fig:gb_downgrade_annual}
@@ -64,8 +61,13 @@ Bonds issued in 2002 itself are also excluded, so that the issue-year floor of t
     \vspace{1mm}
     \includegraphics[width=0.8\linewidth]{figures/04_data/gb_downgrade_annual.pdf}
 \end{figure}
- 
+
+% ===========================================
+%  GB downgrade figures 
+% ===========================================
 \autoref{fig:gb_downgrade_annual} presents the annual distribution of green bond downgrade events in our rating sample from 2015 to 2025. The black line represents the annual total number of green bond downgrade events, while the stacked bars decompose these events into four mutually exclusive timing categories relative to conventional bond downgrades linked to the same credit obligor, namely (i) green bond first, (ii) same-day downgrade, (iii) conventional bond first and (iv) no later conventional bond downgrade observed within the sample period. In total, our sample contains 585 green bond downgrade events, with 243 cases (41.5\% of the total) indicating that green bonds are downgraded before conventional bonds, and 285 cases (48.7\% of the total) involving green and conventional bonds being downgraded on the same day. Altogether, 528 green-bond downgrade events, or 90.3\% of the sample, occurred either before or on the same day as conventional bond downgrades. This pattern suggests that, when credit conditions deteriorate, green bond downgrades tend to occur no later than comparable conventional bond downgrades within the same credit obligor group. 
+
+\autoref{fig:gb_downgrade_quarter} presents the same downgrade sample at the quarterly frequency, showing that green bond downgrades are highly episodic, with several spikes around recent major geopolitical shocks. The most pronounced spikes occur in 2022 Q3, 2023 Q4, 2024 Q3, and 2025 Q1, which coincide respectively with the escalation of the Russia-Ukraine conflict and the European energy shock, the outbreak of the Israel-Gaza conflict, the Israel-Hezbollah escalation in Lebanon, and renewed U.S. tariff uncertainty. The quarterly evidence, therefore, suggests that green-bond downgrades are concentrated around periods of heightened global risk rather than being smoothly distributed across the sample period.
 
 % ===========================================
 %  GB downgrade quartery distribution figure:  
@@ -84,24 +86,16 @@ Bonds issued in 2002 itself are also excluded, so that the issue-year floor of t
 
 
 % ===========================================
-%  GB downgrade quarter 
-% ===========================================
-\autoref{fig:gb_downgrade_quarter} presents the same downgrade sample at the quarterly frequency, showing that green bond downgrades are highly episodic, with several spikes around recent major geopolitical shocks. The most pronounced spikes occur in 2022 Q3, 2023 Q4, 2024 Q3, and 2025 Q1, which coincide respectively with the escalation of the Russia-Ukraine conflict and the European energy shock, the outbreak of the Israel-Gaza conflict, the Israel-Hezbollah escalation in Lebanon, and renewed U.S. tariff uncertainty. The quarterly evidence, therefore, suggests that green-bond downgrades are concentrated around periods of heightened global risk rather than being smoothly distributed across the sample period.
-
-
-% ===========================================
 %  GPRC moving average sereies: 10 years
 % ===========================================
  
 \subsection{Country-Specific Geopolitical Risk Overhang (GPRC Overhang)}
-We use the country-specific geopolitical risk (GPRC) index developed by \cite{caldara_measuring_2022} to capture idiosyncratic geopolitical shocks at the country level. \cite{caldara_measuring_2022} construct the aggregate global geopolitical risk (GPR) index as the monthly share of articles from 10 leading English-language newspapers that match a predefined dictionary of geopolitical threats, acts, and escalations. The GPRC index further extends the GPR index to the country level by assigning GPR-related articles to individual countries when those articles mention the country name, its capital city, or major cities. Using \citeauthor{caldara_measuring_2022}'s (\citeyear{caldara_measuring_2022}) GPRC index allows us to measure the geopolitical uncertainty faced by credit obligors in their respective countries of primary risk. Since our bond-rating panel is constructed at a quarterly frequency, we aggregate the monthly GPRC index into a quarterly series by taking the maximum monthly GPRC value within each quarter. This aggregation allows the quarterly measure to capture short-lived but salient geopolitical shocks within the quarter, such as terrorist attacks, military escalations, or sudden diplomatic crises \citep{caldara_measuring_2022}. The quarterly maximum GPRC is calculated as
+We use the country-specific geopolitical risk (GPRC) index developed by \cite{caldara_measuring_2022} to capture idiosyncratic geopolitical shocks at the country level. \cite{caldara_measuring_2022} construct the aggregate global geopolitical risk (GPR) index as the monthly share of articles from 10 leading English-language newspapers that match a predefined dictionary of geopolitical threats, acts, and escalations. The GPRC index further extends the GPR index to the country level by assigning GPR-related articles to individual countries when those articles mention the country name, its capital city, or major cities. Using the GPRC index allows us to measure the geopolitical uncertainty faced by credit obligors in their respective countries of primary risk. Since our bond-rating panel is constructed at a quarterly frequency, we aggregate the monthly GPRC index into a quarterly series by taking the maximum monthly GPRC value within each quarter. This aggregation allows the quarterly measure to capture short-lived but salient geopolitical shocks within the quarter, such as terrorist attacks, military escalations, or sudden diplomatic crises. The quarterly maximum GPRC is calculated as
 \begin{align}
     \text{GPRC}_{c,t} = \max_{m \in t} \text{GPRC}_{c,m},
 \end{align}
 where $\text{GPRC}_{c,m}$ denotes the monthly, country-specific geopolitical risk index for country $c$ in month $m$, and $\text{GPRC}_{c,t}$ denotes the corresponding quarterly maximum GPRC measure for quarter $t$. Given that current-quarter geopolitical risk may be affected by short-lived spikes arising from unexpected geopolitical events, we measure each country's long-run geopolitical risk profile by constructing a 10-year moving average (MA) of the quarterly maximum GPRC index. The use of a rolling historical benchmark follows a common empirical practice in finance literature, where moving averages are used to smooth short-run fluctuations and capture lower-frequency cyclical or market structural conditions \citep{yung_cycles_2008, colak_strategic_2011}. The 10-year country-specific geopolitical risk profile is defined as
 
-\sount{I AM CONFUSED WITH $\text{GPRC}_{c,t}$ AND $\text{GPRC}^{max}$IN EQUATIONS 19, 20, 21. I THINK THEY ARE THE SAME, THAT WE JUST HAVE AN INCONSISTENT NOTATION.
-}
 \begin{align}
     \text{MA}_{c,t}^{10 \text{yr}} 
     = \frac{1}{40} \sum_{s=0}^{39} \text{GPRC}_{c,t-s}.
@@ -119,10 +113,9 @@ where a positive overhang indicates that current geopolitical risk is elevated r
 % ==================================
 \begin{figure}[htbp!]
     \centering
-    \caption{$\text{GPRC}_{max}$ Risk Overhang, top 10 Green-Bond Issuer Country}
+    \caption{GPRC Risk Overhang, top 10 Green-Bond Issuer Country}
     \label{fig:gprc_max_exposure}
-    \vspace{3pt}
-    
+    \vspace{1pt}
     \begin{minipage}{0.95\textwidth}
     \footnotesize
     This figure plots max-based country-specific geopolitical risk exposure for the ten countries with the largest number of green bonds in the sample. Countries are ranked by the number of distinct green bond instruments, identified by ISIN codes and LSEG RICs. The quarterly $\text{GPRC}_{max}$ series is constructed as the within-quarter maximum of monthly country-specific GPRC values from \citet{caldara_measuring_2022}. GPRC overhang is defined as current-quarter max GPRC minus the ten-year moving average, $\text{GPRC}^{max}_{c,t}-\text{MA}^{10yr}_{c,t}$.
@@ -137,7 +130,7 @@ where a positive overhang indicates that current geopolitical risk is elevated r
 
 Building on this country-level time-series illustration, \autoref{fig:gprc_country_exposure_ma10} extends the overhang classification to all countries in our empirical sample through a country-quarter heatmap, where red blocks indicate quarters with positive GPRC overhang. The heatmap reveals a clear cluster of positive overhang around 2003, broadly aligning with the geopolitical tensions surrounding the 2003 Iraq War. From 2016 onwards, positive overhang episodes became more frequent and persistent across sample countries, suggesting that country-specific geopolitical risk remained elevated relative to historical baselines during a period of repeated global disruptions, including Brexit-related uncertainty, the Russia-Ukraine war, renewed instability in the Middle East and escalating global trade-policy uncertainty associated with the first and second Trump administrations. Most of the sample countries do not show a comparable GPRC overhang episode around the 2008 global financial crisis, which indicates that the measure is capturing geopolitical uncertainty rather than general macroeconomic stress. 
 
-The middle panel summarises the duration of continuous GPRC overhang episodes by country, with blue bars and orange dots showing the mean and median duration, respectively. Rather than simply marking the occurrence of GPRC overhang, the middle panel narrows the focus to how long the overhang persists once it emerges. The United States stands out with the longest average overhang duration at 5.2 quarters per episode. In our overhang episode sample, the United States records a total of 10 GPRC overhang episodes, with 4 lasting for only one quarter and the remaining 6 persisting for at least five quarters. By comparison, countries such as China and Finland experience more frequent overhang episodes, but a larger share of these episodes lasts only one or two quarters (see \autoref{fig:GPRC_China_USA_Finland}). The US overhang episode-duration evidence, therefore, suggests that overhang is better characterised as a sustained state rather than a sequence of transitory spikes. The distinction is consistent with \cite{jurado_measuring_2015}, who show that quantitatively important uncertainty episodes occur less frequently than common uncertainty proxies imply, but are larger, more persistent, and more closely related to real activity when they do occur.
+The middle panel summarises the duration of continuous GPRC overhang episodes by country, with blue bars and orange dots showing the mean and median duration, respectively. Rather than simply marking the occurrence of GPRC overhang, the middle panel narrows the focus to how long the overhang persists once it emerges. The United States stands out with the longest average overhang duration at 5.2 quarters per episode. In our overhang episode sample, the United States records a total of 10 GPRC overhang episodes, with 4 lasting for only one quarter and the remaining 6 persisting for at least five quarters. By comparison, countries such as China and Finland experience more frequent overhang episodes, but a larger share of these episodes lasts only one or two quarters. The US overhang episode-duration evidence, therefore, suggests that overhang is better characterised as a sustained state rather than a sequence of transitory spikes. The distinction is consistent with \cite{jurado_measuring_2015}, who show that quantitatively important uncertainty episodes occur less frequently than common uncertainty proxies imply, but are larger, more persistent, and more closely related to real activity when they do occur.
 
 % ==============================================
 % 10 gprc risk exposure individual 
@@ -158,22 +151,21 @@ The middle panel summarises the duration of continuous GPRC overhang episodes by
     
 \end{figure}
 \end{landscape}
-% \restoregeometry
 
 % ==============================================
 % 11 gprc risk exposure episode comparison 
 % ==============================================
 
-\begin{figure}[htbp]
-    \centering
-    \caption{GPRC Overhang Episode Duration Comparison for China, USA and Finland}
-    \label{fig:GPRC_China_USA_Finland}
-    \begin{minipage}{0.95\linewidth}
-    \footnotesize
-    This figure plots the frequency distribution of country-specific geopolitical risk overhang episode durations for China, the United States and Finland. The horizontal axis reports the duration of one overhang episode in quarters, and the vertical axis reports the number of episodes with that duration. A geopolitical risk overhang episode is defined as a consecutive sequence of quarters in which country-specific $\text{GPRC}_{c,t}$ exceeds its trailing 10-year moving average, $\text{MA}^{10yr}_{c,t}$. Red circles denote China, blue triangles denote the United States and green diamonds denote Finland. Numbers above the points report the frequency at each duration. Dashed vertical lines indicate country-specific mean episode duration, and the right-hand panel reports the corresponding mean duration and number of episodes.
-    \end{minipage}
-    \includegraphics[width=\linewidth]{figures/04_data/gprc_episode_duration_china_usa_finland.pdf}
-\end{figure}
+%\begin{figure}[htbp]
+%    \centering
+%    \caption{GPRC Overhang Episode Duration Comparison for China, USA and Finland}
+%    \label{fig:GPRC_China_USA_Finland}
+%    \begin{minipage}{0.95\linewidth}
+%    \footnotesize
+%    This figure plots the frequency distribution of country-specific geopolitical risk overhang episode durations for China, the United States and Finland. The %horizontal axis reports the duration of one overhang episode in quarters, and the vertical axis reports the number of episodes with that duration. A %geopolitical risk overhang episode is defined as a consecutive sequence of quarters in which country-specific $\text{GPRC}_{c,t}$ exceeds its trailing 10-year %moving average, $\text{MA}^{10yr}_{c,t}$. Red circles denote China, blue triangles denote the United States and green diamonds denote Finland. Numbers above %the points report the frequency at each duration. Dashed vertical lines indicate country-specific mean episode duration, and the right-hand panel reports the %corresponding mean duration and number of episodes.
+%    \end{minipage}
+%    \includegraphics[width=\linewidth]{figures/04_data/gprc_episode_duration_china_usa_finland.pdf}
+%\end{figure}
 
 
 
@@ -185,6 +177,13 @@ The middle panel summarises the duration of continuous GPRC overhang episodes by
 \label{sec:controls}
 Our controlled specifications include ten variables, five measured at the level of the credit obligor and five at the level of its country of primary risk, all dated one quarter before the rating outcome. The obligor-level controls are the logarithm of total assets, leverage, return on assets, the volatility of leverage and an indicator for the bottom quantile of interest coverage. The country-level controls are the logarithm of real GDP per capita, government debt to GDP, government expenditure to GDP, the current-account balance to GDP and the volatility of the term spread. The obligor-level variables are the inputs that the rating-determinants literature identifies as the anchor of an issuer rating, with larger, more profitable and less levered obligors receiving higher ratings \citep{kaplan_statistical_1979, blume_declining_1998, alp_structural_2013}. The choice of country-level variables follows prior studies across the related strands of the literature on uncertainty, green finance and credit risk \citep{livingston_are_2018, kaviani_policy_2020, zerbib_effect_2019, flammer_corporate_2021, colak_political_2024}. The continuous controls are winsorised at the 1st and 99th percentiles and standardised before entering the regressions, and the interest-coverage indicator is a 0/1 variable. 
 
+\textcolor{red}{
+About Firm Level controls (it will be similar for Country Level controls and maybe for some bond characteristics as well). 
+It is written at the end of section 4.4 that controls are winsorised and standardised (so the numbers are now non-intutitive, hard to understand, as it is usually in econometrics)
+1. Why does standardized log assets have a mean of −0.33, rather than approximately zero? What is the reference sample used for standardization?
+2. How exactly is leverage volatility calculated, and over what historical window?
+3. How is the bottom quantile of interest coverage defined, and why does it contain 22\% rather than 20\% of the reported observations?
+Maybe we could report  in Online Appendix unstandardised means and standard deviations for the four continuous controls (I am tallking about panel B in Table Summary Statistics), so that we would have somewhere some intuitively understandable numbers somewhere in Online Appendix? These would be substantially more informative economically. For example, knowing that average standardized leverage is −0.02 tells the reader almost nothing about how indebted the firms actually are, whereas average debt-to-assets leverage of 40\% or 60\% would have a clear economic interpretation.}
 
 % ===========================================
 %  Summary statistics: memo Table 1 (tab_sumstats), verbatim
