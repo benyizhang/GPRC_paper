@@ -58,9 +58,9 @@ After constructing separate quarterly rating panels for green and conventional b
     \label{fig:gb_downgrade_annual}
     \begin{minipage}{0.95\textwidth}
     \footnotesize
-    This figure plots annual green bond downgrade events in the sample. Each bar decomposes green-bond downgrades into four mutually exclusive timing categories relative to conventional-bond downgrades linked to the same credit obligor, namely (i) green bond first and conventional bond later, (ii) same-day downgrade, (iii) conventional bond first and (iv) no later conventional-bond downgrade observed. The black line reports the annual total number of green-bond downgrade events, with labels showing annual counts. Timing categories are defined at the event level and are descriptive rather than causal.
+    This figure plots cumulative downgrades of green bonds and conventional bonds of the same credit obligor. The left panel shows the share of bonds that have been downgraded at least once since the month of the first rating of the green bond. The right panel compares each green bond with every conventional bond of the same obligor. For the comparisons in which one bond is downgraded before the other, the bar shows the share with the green bond first and the share with the conventional bond first.
     \end{minipage}
-    \vspace{1mm}
+    \vspace{1pt}
     \includegraphics[width=\linewidth]{figures/04_data/V_6_line_and_split.pdf}
 \end{figure}
 
@@ -68,7 +68,8 @@ After constructing separate quarterly rating panels for green and conventional b
 %  GB downgrade figures 
 % ===========================================
 \textcolor{red}{
-THIS PART NEEDS CHANGE !
+THIS PART NEEDS CHANGE 
+
 \autoref{fig:gb_downgrade_annual} presents the annual distribution of green bond downgrade events in our rating sample from 2015 to 2025. The black line represents the annual total number of green bond downgrade events, while the stacked bars decompose these events into four mutually exclusive timing categories relative to conventional bond downgrades linked to the same credit obligor, namely (i) green bond first, (ii) same-day downgrade, (iii) conventional bond first and (iv) no later conventional bond downgrade observed within the sample period. In total, our sample contains 585 green bond downgrade events, with 243 cases (41.5\% of the total) indicating that green bonds are downgraded before conventional bonds, and 285 cases (48.7\% of the total) involving green and conventional bonds being downgraded on the same day. Altogether, 528 green-bond downgrade events, or 90.3\% of the sample, occurred either before or on the same day as conventional bond downgrades. This pattern suggests that, when credit conditions deteriorate, green bond downgrades tend to occur no later than comparable conventional bond downgrades within the same credit obligor group.} 
 
 \autoref{fig:gb_downgrade_quarter} presents the same downgrade sample at the quarterly frequency, showing that green bond downgrades are highly episodic, with several spikes around recent major geopolitical shocks. The most pronounced spikes occur in 2022 Q3, 2023 Q4, 2024 Q3, and 2025 Q1, which coincide respectively with the escalation of the Russia-Ukraine conflict and the European energy shock, the outbreak of the Israel-Gaza conflict, the Israel-Hezbollah escalation in Lebanon, and renewed U.S. tariff uncertainty. The quarterly evidence, therefore, suggests that green-bond downgrades are concentrated around periods of heightened global risk rather than being smoothly distributed across the sample period.
@@ -85,7 +86,7 @@ THIS PART NEEDS CHANGE !
         This figure plots quarterly green bond downgrade events from the bond quarter rating panel. The dark line represents all green bond downgrade events observed in each quarter. The teal area represents the subset of green bond downgrade events for which the green bond is downgraded either before or on the same day as a conventional bond linked to the same final credit obligor. Marker size is proportional to the quarterly number of events. Brown vertical dashed lines indicate selected geopolitical event anchors and are included as visual reference points only.
     \end{minipage}
     \centering
-    \includegraphics[width=0.8\linewidth]{figures/04_data/gb_downgrade_quarter.pdf}
+    \includegraphics[width=\linewidth]{figures/04_data/gb_downgrade_quarter.pdf}
 \end{figure}
 
 
@@ -183,7 +184,7 @@ Our controlled specifications include ten variables, five measured at the level 
 
 \textcolor{red}{
 About Firm Level controls (it will be similar for Country Level controls and maybe for some bond characteristics as well). 
-It is written at the end of section 4.4 that controls are winsorised and standardised (so the numbers are now non-intutitive, hard to understand, as it is usually in econometrics)
+It is written at the end of section 4.4 that controls are winsorised and standardised (so the numbers are now non-intuitive, hard to understand, as it is usually in econometrics)
 1. Why does standardized log assets have a mean of −0.33, rather than approximately zero? What is the reference sample used for standardization?
 2. How exactly is leverage volatility calculated, and over what historical window?
 3. How is the bottom quantile of interest coverage defined, and why does it contain 22\% rather than 20\% of the reported observations?
