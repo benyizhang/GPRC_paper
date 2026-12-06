@@ -71,4 +71,76 @@ This figure plots the number of GPRC overhang episodes by episode duration for C
 \vspace{1pt}
 \includegraphics[width=\linewidth]{figures/_unused/china_usa_finland_risk_overhang_duration_frequency_scatter.png}
 \end{figure}
+
+% =============================================================================
+% Table 2: definitions of the control variables
+% =============================================================================
+Table~\ref{tab:variable_definitions} defines the ten control variables of the paper and lists their sources. Five controls describe the credit obligor and five describe its country of primary risk. All controls are measured one quarter before the rating quarter.
+
+\begin{table}[htbp]\centering
+\caption{Definitions and sources of the control variables}\label{tab:variable_definitions}
+\begin{threeparttable}
+\footnotesize
+\begin{tabular}{@{}lp{8.2cm}l@{}}
+\toprule
+Variable & Definition & Source \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Firm-level controls}} \\[2pt]
+Log assets & Natural logarithm of total assets in US dollars. & LSEG \\[2pt]
+Leverage & Total debt divided by total assets. & LSEG \\[2pt]
+Return on assets & Net income divided by total assets. & LSEG \\[2pt]
+Leverage volatility & Standard deviation of leverage over the current quarter and the previous seven quarters, computed for each obligor from at least three quarterly values. & LSEG \\[2pt]
+Interest coverage, bottom quintile & Indicator equal to one if EBITDA divided by interest expense is below 1.82, the 20th percentile of all obligor-quarters with financial data, and zero otherwise. & LSEG \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Country-level controls}} \\[2pt]
+Log real GDP per capita & Natural logarithm of real GDP per capita in US dollars. & GMD \\[2pt]
+Government debt/GDP & Government debt as a percentage of GDP. & GMD \\[2pt]
+Government expenditure/GDP & Government expenditure as a percentage of GDP. & GMD \\[2pt]
+Current account/GDP & Current account balance as a percentage of GDP. & GMD \\[2pt]
+Term-spread volatility & Standard deviation of the term spread over the current quarter and the previous 19 quarters, computed for each country from at least 12 quarterly values. The term spread is the long-term interest rate minus the short-term interest rate. & GMD, LSEG \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item LSEG denotes LSEG Workspace and GMD denotes the Global Macro Database. The obligor-level variables are computed from quarterly financial statements and, where these are not available, from annual financial statements, including official filings for some obligors. The Global Macro Database is annual, and each annual value is assigned to the quarters of the year. The long-term interest rate of China from 2006 to 2014 comes from LSEG.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% =============================================================================
+% Table 3: control variables before standardisation
+% =============================================================================
+The regressions use the continuous controls in standardised form. We winsorise each control at the 1st and 99th percentiles, subtract its mean, and divide by its standard deviation. The percentiles, the mean, and the standard deviation are computed over bond-quarter observations with complete controls, so an obligor-quarter enters once for every bond of the obligor in that quarter. The summary statistics table in the paper counts each obligor-quarter once. Obligors with more bonds tend to be larger, and the mean of log assets is 23.82 across the bond-quarter observations and 23.40 across the obligor-quarters. This difference explains why the standardised mean of log assets in the paper is $-0.33$ rather than zero. The standardised means of the country-level controls differ from zero for the same reason, because countries with more bonds receive more weight in the bond-quarter observations.
+
+Table~\ref{tab:controls_unstandardised} reports Panels B and C of the summary statistics table in the paper before standardisation, with the same observations, rows, and columns. On average across obligor-quarters, total debt equals 36.1\% of total assets and net income equals 2.5\% of total assets. The mean of log assets corresponds to total assets of about 14.6 billion US dollars. The share of obligor-quarters with an interest coverage indicator of one is 21.8\% rather than 20\%, because the cut-off of 1.82 is the 20th percentile of all obligor-quarters with financial data, and these include obligor-quarters outside the sample of the table.
+
+\begin{table}[htbp]\centering
+\caption{Summary statistics of the control variables before standardisation}\label{tab:controls_unstandardised}
+\begin{threeparttable}
+\footnotesize
+\begin{tabular}{lcccccccc}
+\toprule
+ & Min & Mean & Median & Max & SD & Skew & Kurt & N \\
+\midrule
+\multicolumn{9}{l}{\textbf{Panel B: Firm-level controls} (firm-quarter observations)} \\[2pt]
+Log assets & 21.02 & 23.40 & 23.30 & 27.10 & 1.31 & 0.33 & $-$0.25 & 10,873 \\
+Leverage & 8.48 & 36.14 & 35.44 & 72.29 & 14.10 & 0.24 & $-$0.32 & 10,756 \\
+Return on assets & $-$6.17 & 2.48 & 1.79 & 17.73 & 3.28 & 1.46 & 4.95 & 10,801 \\
+Leverage volatility & 0.00 & 2.17 & 1.71 & 9.06 & 1.79 & 1.63 & 3.15 & 10,756 \\
+Interest coverage, bottom quintile & 0.00 & 0.22 & 0.00 & 1.00 & 0.41 & 1.36 & $-$0.14 & 10,657 \\
+\midrule
+\multicolumn{9}{l}{\textbf{Panel C: Country-level controls} (country-quarter observations)} \\[2pt]
+Log real GDP per capita & 8.75 & 10.24 & 10.54 & 11.26 & 0.76 & $-$0.74 & $-$0.78 & 1,182 \\
+Government debt/GDP & 32.96 & 76.11 & 64.81 & 258.37 & 44.94 & 1.81 & 4.30 & 1,182 \\
+Government expenditure/GDP & 22.97 & 40.83 & 42.10 & 58.45 & 10.38 & $-$0.20 & $-$0.97 & 1,182 \\
+Current account/GDP & $-$3.93 & 1.50 & 0.77 & 11.66 & 4.12 & 0.66 & $-$0.47 & 1,182 \\
+Term-spread volatility & 0.10 & 0.56 & 0.39 & 2.25 & 0.50 & 2.42 & 5.22 & 1,047 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item This table reports the control variables of Panels B and C of the summary statistics table in the paper before standardisation. The observations, the rows, and the columns are the same as in the paper. The continuous variables are winsorised at the 1st and 99th percentiles. Leverage and return on assets are in per cent, and leverage volatility and term-spread volatility are in percentage points. Government debt, government expenditure, and the current account are in per cent of GDP. Skewness, excess kurtosis, and the number of observations do not depend on the standardisation and equal the values in the paper. Table~\ref{tab:variable_definitions} defines the variables.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
 \end{document}
