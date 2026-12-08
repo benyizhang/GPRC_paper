@@ -1,0 +1,31 @@
+\begin{table}[htbp!]
+    \centering    
+    \caption{Definitions and sources of the control variables}
+    \label{tab:variable_definitions}
+    \begin{threeparttable}
+        \footnotesize
+        \begin{tabular}{@{}lp{8.2cm}l@{}}
+            \toprule
+            Variable & Definition & Source \\
+            \midrule
+            \multicolumn{3}{@{}l}{\textbf{Firm-level controls}} \\[2pt]
+            Log assets & Natural logarithm of total assets in US dollars. & LSEG \\[2pt]
+            Leverage & Total debt divided by total assets. & LSEG \\[2pt]
+            Return on assets & Net income divided by total assets. & LSEG \\[2pt]
+            Leverage volatility & Standard deviation of leverage over the current quarter and the previous seven quarters, computed for each obligor from at least three quarterly values. & LSEG \\[2pt]
+            Interest coverage, bottom quintile & Indicator equal to one if interest coverage, the ratio of EBITDA to interest expense, is below 1.82 and zero otherwise. The value 1.82 is the 20th percentile of interest coverage across all obligor-quarters with financial data. & LSEG \\
+            \midrule
+            \multicolumn{3}{@{}l}{\textbf{Country-level controls}} \\[2pt]
+Log real GDP per capita & Natural logarithm of real GDP per capita in US dollars. & GMD \\[2pt]
+Government debt/GDP & Government debt as a percentage of GDP. & GMD \\[2pt]
+Government expenditure/GDP & Government expenditure as a percentage of GDP. & GMD \\[2pt]
+Current account/GDP & Current account balance as a percentage of GDP. & GMD \\[2pt]
+Term-spread volatility & Standard deviation of the term spread over the current quarter and the previous 19 quarters, computed for each country from at least 12 quarterly values. The term spread is the long-term interest rate minus the short-term interest rate. & GMD, LSEG \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item LSEG denotes LSEG Workspace and GMD denotes the Global Macro Database \citep{muller_global_2025}. The obligor-level variables are computed from quarterly financial statements and, where these are not available, from annual financial statements, including official filings for some obligors. The Global Macro Database is annual, and each annual value is assigned to the quarters of the year. The long-term interest rate of China from 2006 to 2014 comes from LSEG.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
