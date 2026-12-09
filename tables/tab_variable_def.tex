@@ -4,28 +4,31 @@
     \label{tab:variable_definitions}
     \begin{threeparttable}
         \footnotesize
-        \begin{tabular}{@{}lp{8.2cm}l@{}}
+        \begin{tabularx}{\textwidth}{@{}l X >{\raggedright\arraybackslash}p{2.7cm}@{}}
             \toprule
-            Variable & Definition & Source \\
+            Variable & Definition & Source \\ \midrule
+            \multicolumn{3}{@{}l}{\textbf{Main variables of interest}} \\[2pt]
+            S\&P equivalent rating & Bond rating mapped by LSEG from Moody's, Fitch, and other major agencies onto the S\&P scale. Letter ratings are converted into a numeric score (22 for AAA down to 1 for D) and averaged for each bond within the quarter. & LSEG \\[2pt]
+            GPRC overhang & GPRC overhang equals one if the quarterly GPRC index of the country is above the 10-year moving average, and zero otherwise. & \cite{caldara_measuring_2022} \\
             \midrule
-            \multicolumn{3}{@{}l}{\textbf{Firm-level controls}} \\[2pt]
+            \multicolumn{3}{@{}l}{\textbf{Obligor-level control variables}} \\[2pt]
             Log assets & Natural logarithm of total assets in US dollars. & LSEG \\[2pt]
-            Leverage & Total debt divided by total assets. & LSEG \\[2pt]
+            Leverage ratio & Total debt divided by total assets. & LSEG \\[2pt]
             Return on assets & Net income divided by total assets. & LSEG \\[2pt]
-            Leverage volatility & Standard deviation of leverage over the current quarter and the previous seven quarters, computed for each obligor from at least three quarterly values. & LSEG \\[2pt]
-            Interest coverage, bottom quintile & Indicator equal to one if interest coverage, the ratio of EBITDA to interest expense, is below 1.82 and zero otherwise. The value 1.82 is the 20th percentile of interest coverage across all obligor-quarters with financial data. & LSEG \\
+            Leverage volatility & 8-quarter rolling standard deviation of the leverage ratio, measured from quarter $t-7$ to quarter $t$. & LSEG \\[2pt]
+            Interest coverage D1 & Interest coverage is defined as EBITDA divided by interest expense. D1 equals one if an obligor's interest coverage is below the 20th percentile across all obligor-quarters with financial data, and zero otherwise. & LSEG \\
             \midrule
-            \multicolumn{3}{@{}l}{\textbf{Country-level controls}} \\[2pt]
-Log real GDP per capita & Natural logarithm of real GDP per capita in US dollars. & GMD \\[2pt]
-Government debt/GDP & Government debt as a percentage of GDP. & GMD \\[2pt]
-Government expenditure/GDP & Government expenditure as a percentage of GDP. & GMD \\[2pt]
-Current account/GDP & Current account balance as a percentage of GDP. & GMD \\[2pt]
-Term-spread volatility & Standard deviation of the term spread over the current quarter and the previous 19 quarters, computed for each country from at least 12 quarterly values. The term spread is the long-term interest rate minus the short-term interest rate. & GMD, LSEG \\
+            \multicolumn{3}{@{}l}{\textbf{Country-level control variables}} \\[2pt]
+            Log real GDP per capita & Natural logarithm of real GDP per capita in US dollars. & GMD \\[2pt]
+            Government debt/GDP & Government debt as a percentage of GDP. & GMD \\[2pt]
+            Government expenditure/GDP & Government expenditure as a percentage of GDP. & GMD \\[2pt]
+            Current account/GDP & Current account balance as a percentage of GDP. & GMD \\[2pt]
+            Term-spread volatility & 20-quarter rolling standard deviation of the term spread, defined as the difference between the long-term interest rate and the short-term interest rate. & GMD, LSEG\\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item LSEG denotes LSEG Workspace and GMD denotes the Global Macro Database \citep{muller_global_2025}. The obligor-level variables are computed from quarterly financial statements and, where these are not available, from annual financial statements, including official filings for some obligors. The Global Macro Database is annual, and each annual value is assigned to the quarters of the year. The long-term interest rate of China from 2006 to 2014 comes from LSEG.
+\item LSEG denotes LSEG Workspace and GMD denotes the Global Macro Database \citep{muller_global_2025}. The rolling standard deviations require at least 3 quarterly values for leverage volatility and at least 12 quarterly values for term-spread volatility. The long-term interest rate of China from 2006 to 2014 comes from LSEG.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
