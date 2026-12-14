@@ -178,19 +178,17 @@ To account for obligor fundamentals and country-level macroeconomic conditions t
 \input{tables/tab_variable_def}
 At the obligor level, we control for log assets, the leverage ratio, return on assets, leverage volatility, and low interest coverage. In particular, log assets, the leverage ratio, and return on assets measure firm size, leverage, and profitability. These fundamentals are standard determinants of credit ratings \citep{kaplan_statistical_1979, blume_declining_1998, alp_structural_2013}. Obligors with larger firm size and higher profitability are therefore more creditworthy and receive higher ratings. Conversely, a higher leverage ratio implies higher default risk and a lower rating. Leverage volatility measures how stable the capital structure of the obligor is. Low interest coverage is a dummy variable that equals one if the interest coverage of the obligor is below the 20th percentile and zero otherwise. We use a dummy variable instead of the continuous ratio because credit ratings respond to interest coverage mainly at low levels \citep{blume_declining_1998, kaviani_policy_2020}.
 
-Give that obligor-level credit risk is closely related to country-level conditions \citep{10_1016_j_jbankfin_2013_07_006}, we incorporate five macroeconomic indicators as control variables in our model specifications. The five country-level controls we include are log real GDP per capita, government debt to GDP, government expenditure to GDP, the current account balance to GDP, and term-spread volatility. Note that, the Global Macro Database reports these indicators only at annual frequency. We follow XXX, XXX and XXX to assign the annual value of the year to the four quarters of that year. 
+Given that obligor-level credit risk is closely related to country-level conditions \citep{10_1016_j_jbankfin_2013_07_006}, we incorporate five macroeconomic indicators as control variables in our model specifications. The five country-level controls we include are log real GDP per capita, government debt to GDP, government expenditure to GDP, the current account balance to GDP, and term-spread volatility. 
 
+Note that, the Global Macro Database reports these indicators only at annual frequency. Since our bond-rating panel is constructed on the quarter base, we follow XXX, XXX and XXX to assign the annual value of the year to the four quarters of that year.  
 
+For purpose of robustness, follow XXX to convert annual data into quarterly data by smooth within year.
 
 
 Sovereign ratings also constrain the credit ratings of obligors \citep{10_1016_j_jbankfin_2013_07_006, almeida_real_2017}, but we do not specifically control for sovereign ratings for two reasons. First, sovereign ratings adjust infrequently and exhibit limited time variation. Second, they largely reflect underlying macroeconomic conditions and time-invariant cross-country differences that are already captured by our macroeconomic control variables and absorbed by the fixed effects. Moreover, in our matched-pair analysis, the green bond and the conventional bond of each pair belong to the same obligor and therefore face the same sovereign rating in every quarter.
 
 
 Log real GDP per capita and the current account balance to GDP correlate with sovereign ratings, and obligors in countries with larger current account deficits receive lower ratings \citep{10_1016_j_jbankfin_2013_07_006}. Government debt to GDP and government expenditure to GDP describe the fiscal position of the country, and term-spread volatility measures how much the term spread of the country varies over time. The Global Macro Database reports annual values, and we assign the annual value of a year to the four quarters of the following year.
-
-
-
-
 
 % ===========================================
 %  Summary statistics: memo Table 1 (tab_sumstats), verbatim
