@@ -183,7 +183,7 @@ Government debt/GDP & 8.84 & 75.28 & 65.70 & 258.89 & 47.04 & 1.55 & 3.61 & 1,18
 % =============================================================================
 This section repeats the regressions of the paper with the quarterly smoothed country-level control variables in Table~\ref{tab:controls_quarterly}. The obligor-level control variables, the observations, the fixed effects, and the clustering of standard errors are the same as in the paper.
 
-The conclusions of the paper are unchanged. All coefficients on GPRC spike and on its interaction with Green keep the sign and the significance level reported in the paper. In the unmatched sample, the coefficient on GPRC spike is $-0.078$ for green bonds and $0.073$ for conventional bonds (Table~\ref{tab:oa_subsample}, Panel~B, columns (3) and (9)). In the matched sample, the coefficient on GPRC spike is $-0.034$ in the rating difference regressions (Table~\ref{tab:oa_rd}, Panel~B, column (3)), and the interaction between GPRC spike and Green is $-0.071$ in the difference-in-differences regressions (Table~\ref{tab:oa_did}, Panel~B, column (3)). Both estimates are statistically significant at the 1\% level. The local projections show that the rating difference falls by 0.017 notches at $h=1$ and by 0.020 notches at $h=2$ (Table~\ref{tab:oa_lp}, column (3)), and both estimates are significant at the 10\% level.
+The conclusions of the paper are unchanged. All coefficients on GPRC spike and on its interaction with Green keep the sign and the significance level reported in the paper. In the unmatched sample, the coefficient on GPRC spike is $-0.078$ for green bonds and $0.073$ for conventional bonds (Table~\ref{tab:oa_subsample}, Panel~B, columns (3) and (9)). In the matched sample, the coefficient on GPRC spike is $-0.034$ in the rating difference regressions (Table~\ref{tab:oa_rd}, Panel~B, column (3)), and the interaction between GPRC spike and Green is $-0.071$ in the difference-in-differences regressions (Table~\ref{tab:oa_did}, Panel~B, column (3)). Both estimates are statistically significant at the 1\% level. The local projections show that the rating gap falls by 0.017 notches at $h=1$ and by 0.020 notches at $h=2$ (Table~\ref{tab:oa_lp}, column (3)), and both estimates are significant at the 10\% level.
 
 % =============================================================================
 % Table 4: subsample regressions (Table 3 in the paper)
@@ -413,7 +413,7 @@ Cluster SE & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & S
  & \multicolumn{3}{c}{Mahalanobis} & \multicolumn{3}{c}{Abadie--Imbens bias-corrected} \\
 \cmidrule(r{1em}){2-4}\cmidrule(l{1em}){5-7}
  & Green & Conventional & Rating & Green & Conventional & Rating \\
- & bonds & bonds & difference & bonds & bonds & difference \\
+ & bonds & bonds & gap & bonds & bonds & gap \\
  & (1) & (2) & (3) & (4) & (5) & (6) \\
 \midrule
 $h=0$ & $-0.037^{**}$ & $-0.032^{**}$ & $-0.007^{}$ & $-0.037^{**}$ & $-0.034^{**}$ & $-0.007^{}$ \\
@@ -444,7 +444,7 @@ Cluster SE & Sec$\times$C$\times$Q & Sec$\times$C$\times$Q & Sec$\times$C$\times
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item This table repeats Table~7 in the paper with the quarterly smoothed country-level controls. The dependent variable is the cumulative change from $t-1$ to $t+h$ in the rating of green bonds in columns (1) and (4), in the rating of conventional bonds in columns (2) and (5), and in the rating difference within a matched pair, green minus conventional, in columns (3) and (6). Each row reports the coefficient on GPRC spike$_{t-1}$ at horizon $h$. Standard errors clustered at the sector-country-quarter (Sec$\times$C$\times$Q) level are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
+\item This table repeats Table~7 in the paper with the quarterly smoothed country-level controls. The dependent variable is the cumulative change from $t-1$ to $t+h$ in the rating of green bonds in columns (1) and (4), in the rating of conventional bonds in columns (2) and (5), and in the rating gap within a matched pair, green minus conventional, in columns (3) and (6). Each row reports the coefficient on GPRC spike$_{t-1}$ at horizon $h$. Standard errors clustered at the sector-country-quarter (Sec$\times$C$\times$Q) level are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

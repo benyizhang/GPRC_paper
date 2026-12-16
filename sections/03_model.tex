@@ -165,10 +165,10 @@ In Appendix~\ref{app:B.2}, we  extend Eq.~\eqref{eq:diff} to the alternative cas
 The rating divergence induced by a geopolitical shock via the information precision channel is temporary. In the baseline model ($k_b = 0$), as information about the obligor's post-shock repayment capacity accumulates, the gap between the two rating responses converges to zero, with both ratings settling at the same long-run response,
 \begin{equation}
 \label{eq:limits}
-\lim_{h\to\infty} D(h)=0, \qquad
+\lim_{h\to\infty} \mathrm{Gap}(h)=0, \qquad
 \lim_{h\to\infty}\frac{\partial R^{G}(h)}{\partial z}=\lim_{h\to\infty}\frac{\partial R^{C}(h)}{\partial z}=-\alpha,
 \end{equation}
-where $D(h)$ denotes the horizon-$h$ gap between the rating responses of the green and conventional bonds following the shock.
+where $\mathrm{Gap}(h)$ denotes the horizon-$h$ gap between the rating responses of the green and conventional bonds following the shock.
 \end{proposition}
 
 While Propositions~\ref{prop:common} and~\ref{prop:diff} establish the contemporaneous rating responses at the onset of a geopolitical shock, Proposition~\ref{prop:rating convergence} traces their post-shock trajectory as common obligor-level information accumulates over horizon $h$. Consider a hypothetical scenario with a one-time permanent increase in geopolitical stress $z$ in quarter $h=0$. Let horizon $h$ count the number of quarters elapsed after the shock, with $h=-1$ denoting the last pre-shock quarter. The rating and the credit judgement described in Eqs.~\eqref{eq:partial_adjustment} and~\eqref{eq:bayes_weights} accordingly become functions of $h$, denoted by $R^b(h)$ and $M^b(h)$. 
@@ -207,18 +207,18 @@ The interaction between rating inertia and the accumulation of common obligor-le
 
 \begin{equation}
 \label{eq:Dh}
-D(h)= \rho D(h-1)-(1-\rho) \frac{\alpha p_0 (p_G-p_C)}{\left[p_0+p_F(h)+p_G\right] \left[p_0+p_F(h)+p_C\right]}.    
+\mathrm{Gap}(h)= \rho \mathrm{Gap}(h-1)-(1-\rho) \frac{\alpha p_0 (p_G-p_C)}{\left[p_0+p_F(h)+p_G\right] \left[p_0+p_F(h)+p_C\right]}.    
 \end{equation}
 
-Consequently, the rating response gap continues to widen at horizon $h\geq1$, i.e., $D(h)<D(h-1)$, if and only if
+Consequently, the rating response gap continues to widen at horizon $h\geq1$, i.e., $\mathrm{Gap}(h)<\mathrm{Gap}(h-1)$, if and only if
 \begin{equation}
 \label{eq:Dh_widen}
-D(h-1)> -\frac{\alpha p_0(p_G-p_C)} {\left[p_0+p_F(h)+p_G\right] \left[p_0+p_F(h)+p_C\right]}.    
+\mathrm{Gap}(h-1)> -\frac{\alpha p_0(p_G-p_C)} {\left[p_0+p_F(h)+p_G\right] \left[p_0+p_F(h)+p_C\right]}.    
 \end{equation}
 
 Since $p_F(h)$ increases strictly monotonically, the right-hand side of Eq.~\eqref{eq:Dh_widen} increases strictly monotonically towards zero. Given the weighted-average structure of Eq.~\eqref{eq:Dh}, once the rating response gap starts narrowing, it continues to narrow at all subsequent horizons. Together with the convergence result established in Proposition 3, this implies that the rating response gap exhibits a single trough at a finite horizon, possibly with two adjacent horizons sharing the minimum.
 
-In particular, given $D(-1)=0$ and the evolution of common information precision specified in Eq.~\eqref{eq:pFh}, the rating response gap widens between horizons zero and one, $D(1)<D(0)$, if and only if
+In particular, given $\mathrm{Gap}(-1)=0$ and the evolution of common information precision specified in Eq.~\eqref{eq:pFh}, the rating response gap widens between horizons zero and one, $\mathrm{Gap}(1)<\mathrm{Gap}(0)$, if and only if
 \begin{equation}
 \label{eq:rho_threshold}
 \rho> 1- \frac{(p_0+p_F+p_G)(p_0+p_F+p_C)}{(p_0+p_F+p_G+\eta)(p_0+p_F+p_C+\eta)}.
@@ -226,7 +226,7 @@ In particular, given $D(-1)=0$ and the evolution of common information precision
 
 Hence, when rating inertia is sufficiently strong relative to the speed of common information accumulation, the rating response gap reaches its trough strictly after the impact quarter. The information precision channel can therefore generate an initial widening of the rating response gap followed by its gradual convergence to zero.
 
-In Appendix~\ref{app:B.3}, we provide the detailed derivations of both the judgement and rating responses and extend them to the alternative case with incremental risk exposure ($k_G>k_C>0$). Note that incorporating the additional risk exposure channel in Eq.~\eqref{eq:Mh} would shift the long-run response of bond $b$ in Eq.~\eqref{eq:limits} from $-\alpha$ to $-(\alpha+k_b)$. Consequently, rather than vanishing as in Proposition~\ref{prop:rating convergence}, the rating gap becomes persistent, with $D(h)$ converging to $-(k_G-k_C)$. Thus, while no long-run difference exists in the baseline model, a permanent rating gap emerges, driven by bond-specific risk exposure to geopolitical shocks. While a further investigation of the impact of geopolitical risk on credit ratings via risk exposure is beyond the scope of this paper, it remains an open avenue for future research.
+In Appendix~\ref{app:B.3}, we provide the detailed derivations of both the judgement and rating responses and extend them to the alternative case with incremental risk exposure ($k_G>k_C>0$). Note that incorporating the additional risk exposure channel in Eq.~\eqref{eq:Mh} would shift the long-run response of bond $b$ in Eq.~\eqref{eq:limits} from $-\alpha$ to $-(\alpha+k_b)$. Consequently, rather than vanishing as in Proposition~\ref{prop:rating convergence}, the rating gap becomes persistent, with $\mathrm{Gap}(h)$ converging to $-(k_G-k_C)$. Thus, while no long-run difference exists in the baseline model, a permanent rating gap emerges, driven by bond-specific risk exposure to geopolitical shocks. While a further investigation of the impact of geopolitical risk on credit ratings via risk exposure is beyond the scope of this paper, it remains an open avenue for future research.
 
 % --------------------------------
 % Figure 1: Proposation proof
@@ -238,7 +238,7 @@ In Appendix~\ref{app:B.3}, we provide the detailed derivations of both the judge
 \label{fig:model_paths}
 \begin{minipage}{0.95\linewidth}
 \footnotesize
-This figure plots the model's rating paths after a permanent unit increase in geopolitical stress $z$ at $h=0$, computed from Eqs.~\eqref{eq:bayes_weights}, \eqref{eq:partial_adjustment}, \eqref{eq:pFh} and~\eqref{eq:Rh} with the illustrative parameters $p_F(h)=1+h$, $p_G=3$, $p_C=p_0=1$, $\alpha=1$, $\rho=0.6$ and $k_G=k_C=0$. \textbf{Panel~A} shows the change in each rating relative to its pre-shock level, and the dotted line is the common long-run response $-\alpha$. \textbf{Panel~B} shows the green-minus-conventional gap $D(h)$, which is widest at $h=1$ and converges towards zero. Parameter values are chosen for exposition and are not calibrated to the data. The figure illustrates Propositions~\ref{prop:common} to~\ref{prop:rating convergence} and is not an estimate.
+This figure plots the model's rating paths after a permanent unit increase in geopolitical stress $z$ at $h=0$, computed from Eqs.~\eqref{eq:bayes_weights}, \eqref{eq:partial_adjustment}, \eqref{eq:pFh} and~\eqref{eq:Rh} with the illustrative parameters $p_F(h)=1+h$, $p_G=3$, $p_C=p_0=1$, $\alpha=1$, $\rho=0.6$ and $k_G=k_C=0$. \textbf{Panel~A} shows the change in each rating relative to its pre-shock level, and the dotted line is the common long-run response $-\alpha$. \textbf{Panel~B} shows the green-minus-conventional gap $\mathrm{Gap}(h)$, which is widest at $h=1$ and converges towards zero. Parameter values are chosen for exposition and are not calibrated to the data. The figure illustrates Propositions~\ref{prop:common} to~\ref{prop:rating convergence} and is not an estimate.
 \end{minipage}
 \vspace{2mm}
 
@@ -255,7 +255,7 @@ Figure~\ref{fig:model_paths} illustrates the three propositions with a numerical
 
 \item[H2 (\emph{Divergent rating responses}).] Green bonds experience steeper rating downgrades than matched conventional bonds following GPRC overhang (Proposition~\ref{prop:diff}). This differential effect implies a negative interaction between GPRC overhang and the green indicator in Eq.~\ref{eq:did} ($\beta_3<0$), as well as a negative GPRC overhang coefficient in the within-pair rating gap specification in Eq.~\ref{eq:rd} ($\beta<0$).
 
-\item[H3 (\emph{Temporary rating divergence}).] The GPRC overhang-driven rating gap between green and matched conventional bonds is temporary under the information precision channel (Proposition~\ref{prop:rating convergence}). In the dynamic model specifications, the green-minus-conventional rating gap, $D(h)$, widens initially, reaches a trough, and then narrows as common obligor-level information accumulates, while both rating responses converge towards the same long-run level (Eqs.~\ref{eq:Dh} to \ref{eq:rho_threshold}).
+\item[H3 (\emph{Temporary rating divergence}).] The GPRC overhang-driven rating gap between green and matched conventional bonds is temporary under the information precision channel (Proposition~\ref{prop:rating convergence}). In the dynamic model specifications, the green-minus-conventional rating gap, $\mathrm{Gap}(h)$, widens initially, reaches a trough, and then narrows as common obligor-level information accumulates, while both rating responses converge towards the same long-run level (Eqs.~\ref{eq:Dh} to \ref{eq:rho_threshold}).
 \end{description}
 
 The hypotheses are not equally informative about the underlying mechanism. H1 and H2 are implied by the information precision channel, but a negative interaction on its own can also arise under an incremental risk exposure channel. H3 is the discriminating prediction, since only the information precision channel predicts a gap that closes as post-shock obligor-level information accumulates (Proposition~\ref{prop:rating convergence}). By contrast, when the incremental risk exposure channel ($k_G > k_C$) is included, the gap persists and converges to $-(k_G - k_C)$, as shown in Appendix~\ref{app:B.3}. Rather than exhaustively investigating all possible channels, our empirical analysis focuses primarily on testing the predictions of the information precision channel. Section~\ref{sec:results} reports the main results on the rating responses of the two bonds and the post-shock time profile of the gap, while Section~\ref{sec:discussion} sets out the cross-sectional tests that would further discriminate among competing channels.

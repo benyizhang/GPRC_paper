@@ -269,11 +269,11 @@ Taking the limit of Eq.~\eqref{appC:func13}, we obtain
 \end{equation}
 as stated in Eq.~\eqref{eq:dRh}.
 
-Subtracting the rating response of the conventional bond from that of the green bond in Eq.~\eqref{appC:func13}, we derive the horizon-$h$ gap $D(h)$ in Proposition~\ref{prop:rating convergence},
+Subtracting the rating response of the conventional bond from that of the green bond in Eq.~\eqref{appC:func13}, we derive the horizon-$h$ gap $\mathrm{Gap}(h)$ in Proposition~\ref{prop:rating convergence},
 \begin{equation}
 \label{appC:func15}
 \begin{split}
-D(h)
+\mathrm{Gap}(h)
 & = \frac{\partial R^G(h)}{\partial z} - \frac{\partial R^C(h)}{\partial z} \\[2mm]
 & = \bigg[ -\alpha (1 - \rho^{h+1}) + (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0}{p_0 + p_F(j) + p_G} \bigg] \\[2mm]
 & \quad - \bigg[ -\alpha (1 - \rho^{h+1}) + (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0}{p_0 + p_F(j) + p_C} \bigg] \\[2mm]
@@ -284,7 +284,7 @@ D(h)
 At the onset of the shock, with $h=0$ and $p_F(0)=p_F$, the gap coincides with the contemporaneous gap in Eq.~\eqref{eq:diff}. Given the assumption that $p_G>p_C$, Eq.~\eqref{appC:func15} implies that the green bond rating response is more negative than the conventional bond rating response at every finite horizon. The gap nonetheless closes in the limit, because both rating responses converge to $-\alpha$ in Eq.~\eqref{appC:func14},
 \begin{equation}
 \label{appC:func16}
-\lim_{h\to\infty} D(h) = \lim_{h\to\infty} \frac{\partial R^G(h)}{\partial z} - \lim_{h\to\infty} \frac{\partial R^C(h)}{\partial z} = -\alpha - (-\alpha) = 0.
+\lim_{h\to\infty} \mathrm{Gap}(h) = \lim_{h\to\infty} \frac{\partial R^G(h)}{\partial z} - \lim_{h\to\infty} \frac{\partial R^C(h)}{\partial z} = -\alpha - (-\alpha) = 0.
 \end{equation}
 The rating divergence induced by the information precision channel is therefore temporary, as stated in Eq.~\eqref{eq:limits}.
 \vspace{3mm}
@@ -341,7 +341,7 @@ Subtracting the rating response of the conventional bond from that of the green 
 \begin{equation}
 \label{appC:func22}
 \begin{split}
-D(h)
+\mathrm{Gap}(h)
 & = \frac{\partial R^G(h)}{\partial z} - \frac{\partial R^C(h)}{\partial z} \\[2mm]
 & = \bigg[ -(\alpha + k_G) (1 - \rho^{h+1}) + (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0}{p_0 + p_F(j) + p_G} \bigg] \\[2mm]
 & \quad - \bigg[ -(\alpha + k_C) (1 - \rho^{h+1}) + (1-\rho) \sum_{j=0}^{h} \rho^{h-j} \frac{\alpha p_0}{p_0 + p_F(j) + p_C} \bigg] \\[2mm]
@@ -354,7 +354,7 @@ D(h)
 The second term is the baseline gap in Eq.~\eqref{appC:func15}, which closes in the limit as shown in Eq.~\eqref{appC:func16}. The first term stems from the incremental risk exposure and persists. With the long-run responses in Eq.~\eqref{appC:func21}, the limit of the gap is
 \begin{equation}
 \label{appC:func23}
-\lim_{h\to\infty} D(h) = \lim_{h\to\infty} \frac{\partial R^G(h)}{\partial z} - \lim_{h\to\infty} \frac{\partial R^C(h)}{\partial z} = -(\alpha + k_G) + (\alpha + k_C) = -(k_G - k_C).
+\lim_{h\to\infty} \mathrm{Gap}(h) = \lim_{h\to\infty} \frac{\partial R^G(h)}{\partial z} - \lim_{h\to\infty} \frac{\partial R^C(h)}{\partial z} = -(\alpha + k_G) + (\alpha + k_C) = -(k_G - k_C).
 \end{equation}
 The rating divergence induced by the information precision channel is therefore temporary in both cases, whereas the difference in incremental risk exposure leaves a persistent rating gap.
 

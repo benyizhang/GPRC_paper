@@ -12,7 +12,7 @@
  & \multicolumn{3}{c}{Mahalanobis} & \multicolumn{3}{c}{Abadie-Imbens bias-corrected} \\
 \cmidrule(r{1em}){2-4}\cmidrule(l{1em}){5-7}
  & Green & Conventional & Rating & Green & Conventional & Rating \\
- & bonds & bonds & difference & bonds & bonds & difference \\
+ & bonds & bonds & gap & bonds & bonds & gap \\
  & (1) & (2) & (3) & (4) & (5) & (6) \\
 \midrule
 $h=0$ & $-0.040^{**}$ & $-0.034^{*}$ & $-0.012^{}$ & $-0.040^{**}$ & $-0.034^{*}$ & $-0.012^{}$ \\
@@ -43,7 +43,7 @@ Cluster SE & Sec$\times$C$\times$Q & Sec$\times$C$\times$Q & Sec$\times$C$\times
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item Notes: GB and CB refer to green bond sample and conventional bond sample, respectively. The dependent variable is the cumulative change from $t-1$ to $t+h$ in the rating of the green bonds of a credit obligor in columns (1) and (4), in the rating of its conventional bonds in columns (2) and (5), and in the rating difference, green minus conventional, of a matched pair in columns (3) and (6). Each row reports the coefficient on GPRC spike$_{t-1}$ at horizon $h$. All columns include three lags of the dependent variable and of GPRC spike. The Abadie-Imbens bias correction adds a constant within each pair to the conventional bond rating, so columns (1) and (4) are identical and, with pair fixed effects, so are columns (3) and (6). Standard errors clustered by sector$\times$country$\times$quarter (Sec$\times$C$\times$Q) are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
+\item Notes: GB and CB refer to green bond sample and conventional bond sample, respectively. The dependent variable is the cumulative change from $t-1$ to $t+h$ in the rating of the green bonds of a credit obligor in columns (1) and (4), in the rating of its conventional bonds in columns (2) and (5), and in the rating gap, green minus conventional, of a matched pair in columns (3) and (6). Each row reports the coefficient on GPRC spike$_{t-1}$ at horizon $h$. All columns include three lags of the dependent variable and of GPRC spike. The Abadie-Imbens bias correction adds a constant within each pair to the conventional bond rating, so columns (1) and (4) are identical and, with pair fixed effects, so are columns (3) and (6). Standard errors clustered by sector$\times$country$\times$quarter (Sec$\times$C$\times$Q) are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
