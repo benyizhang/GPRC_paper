@@ -9,6 +9,8 @@
 \usepackage{graphicx}
 \graphicspath{{../}} % figure paths are written from the repository root, as in the paper
 \usepackage{natbib}
+\usepackage{caption} % same spacing between captions and tables as in the paper
+\usepackage{pdflscape} % landscape pages for the regression tables
 
 % Sections are lettered A, B, C. Tables and figures are numbered within sections, for example Table A.1.
 \renewcommand{\thesection}{OA.\arabic{section}}
@@ -81,52 +83,373 @@ Figure~\ref{fig:overhang_duration} supplements the discussion of GPRC overhang e
 
 \subsection*{Summary statistics}
 % =============================================================================
-% Table 2: control variables before standardisation
+% Table 2: Table 2 of the paper before standardisation
 % =============================================================================
-Table~\ref{tab:controls_unstandardised} reports summary statistics of the control variables before standardisation. Panel~A covers the matched sample and Panel~B covers the full sample, with the same observations as Panels B and C of the summary statistics table in the paper. Both panels count each obligor-quarter and each country-quarter once. In the full sample, total debt equals 36.1\% of total assets and net income equals 2.5\% of total assets on average. The mean of log assets corresponds to total assets of about 14.6 billion US dollars. The share of obligor-quarters with low interest coverage is 16.5\% in the matched sample and 21.8\% in the full sample. Neither share equals 20\%, because the 20th percentile is computed across all obligor-quarters with financial data and not within either sample.
+Table~\ref{tab:controls_unstandardised} in this online appendix reports the same summary statistics as Table~2 in the paper, with the control variables before standardisation. Panels~B and~C count each obligor-quarter and each country-quarter once. On average, total debt including lease liabilities equals 36.2\% of total assets and EBITDA equals 17.3\% of revenue. The mean of log assets corresponds to total assets of about 14.6 billion US dollars. The share of obligor-quarters with low interest coverage is 55.4\%.
 
-\begin{table}[htbp]\centering
-\caption{Summary statistics of the control variables before standardisation}\label{tab:controls_unstandardised}
+\begin{table}[htbp]
+\centering
+\caption{Summary statistics before standardisation}\label{tab:controls_unstandardised}
 \begin{threeparttable}
 \footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccc|cccc}
+\toprule
+ & \multicolumn{4}{c}{Unmatched universe} & \multicolumn{4}{c}{Matched: Mahalanobis} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & \multicolumn{2}{c}{GB} & \multicolumn{2}{c}{CB} & \multicolumn{2}{c}{GB} & \multicolumn{2}{c}{CB} \\
+ & Mean & SD & Mean & SD & Mean & SD & Mean & SD \\
+\midrule
+\multicolumn{9}{l}{\textbf{Panel A: Bond characteristics} (unmatched 1,284 / 10,572 bonds)} \\[2pt]
+Years to maturity & 9.21 & 8.61 & 10.91 & 9.89 & 9.34 & 8.45 & 9.25 & 8.27 \\
+Log amount issued (USD) & 19.23 & 1.11 & 18.69 & 1.85 & 19.27 & 1.13 & 19.29 & 1.08 \\
+Coupon (\%) & 3.14 & 3.01 & 3.03 & 2.41 & 2.85 & 3.32 & 2.82 & 3.82 \\
+Issue price & 99.82 & 0.52 & 99.88 & 1.55 & 99.80 & 0.58 & 99.80 & 0.38 \\
+Callable & 0.37 & 0.48 & 0.29 & 0.45 & 0.36 & 0.48 & 0.36 & 0.48 \\
+Putable & 0.10 & 0.29 & 0.04 & 0.20 & 0.05 & 0.22 & 0.05 & 0.22 \\
+Straight bond & 0.47 & 0.50 & 0.61 & 0.49 & 0.55 & 0.50 & 0.55 & 0.50 \\
+Guaranteed & 0.19 & 0.39 & 0.13 & 0.33 & 0.13 & 0.34 & 0.13 & 0.34 \\
+Sinking fund & 0.08 & 0.28 & 0.02 & 0.14 & 0.04 & 0.18 & 0.04 & 0.18 \\
+Extendible & 0.01 & 0.11 & 0.02 & 0.13 & 0.01 & 0.08 & 0.01 & 0.08 \\
+Zero coupon & 0.01 & 0.07 & 0.00 & 0.07 & 0.00 & 0.06 & 0.00 & 0.06 \\
+\midrule
+\multicolumn{9}{l}{} \\[-6pt]
+ & Min & Mean & Median & \multicolumn{1}{c}{Max} & SD & Skew & Kurt & N \\
+\midrule
+\multicolumn{9}{l}{\textbf{Panel B: Obligor-level controls} (obligor-quarter observations)} \\[2pt]
+Log assets & 21.00 & 23.40 & 23.30 & \multicolumn{1}{c}{27.12} & 1.31 & 0.33 & -0.25 & 10,873 \\
+EBITDA margin & -121.70 & 17.28 & 14.74 & \multicolumn{1}{c}{77.87} & 24.52 & -1.39 & 9.16 & 10,614 \\
+Asset turnover & 1.28 & 40.91 & 29.88 & \multicolumn{1}{c}{159.16} & 36.49 & 1.13 & 0.81 & 10,844 \\
+Leverage ratio & 9.20 & 36.19 & 35.87 & \multicolumn{1}{c}{70.87} & 13.61 & 0.16 & -0.42 & 10,526 \\
+Leverage volatility & 0.00 & 2.17 & 1.71 & \multicolumn{1}{c}{9.06} & 1.79 & 1.63 & 3.15 & 10,756 \\
+Interest burden & 0.00 & 0.91 & 0.75 & \multicolumn{1}{c}{3.58} & 0.78 & 1.14 & 1.17 & 10,708 \\
+Low interest coverage & 0.00 & 0.55 & 1.00 & \multicolumn{1}{c}{1.00} & 0.50 & -0.22 & -1.95 & 10,748 \\
+\midrule
+\multicolumn{9}{l}{\textbf{Panel C: Country-level controls and GPRC} (country-quarter observations)} \\[2pt]
+Log real GDP per capita & 9.87 & 11.69 & 10.96 & \multicolumn{1}{c}{17.53} & 1.86 & 1.60 & 1.93 & 1,182 \\
+Inflation volatility & 0.31 & 1.42 & 1.03 & \multicolumn{1}{c}{3.55} & 0.96 & 1.04 & -0.21 & 1,182 \\
+Central bank policy rate & -0.60 & 2.29 & 1.25 & \multicolumn{1}{c}{10.00} & 2.95 & 1.27 & 0.93 & 1,182 \\
+Fiscal balance/GDP & -14.98 & -2.71 & -2.70 & \multicolumn{1}{c}{10.30} & 3.94 & 0.25 & 1.38 & 1,182 \\
+Government debt/GDP & 9.18 & 75.30 & 65.36 & \multicolumn{1}{c}{258.37} & 46.99 & 1.55 & 3.64 & 1,182 \\
+GPRC index (level) & 0.00 & 0.36 & 0.14 & \multicolumn{1}{c}{6.90} & 0.61 & 3.84 & 20.27 & 1,920 \\
+GPRC overhang & 0.00 & 0.45 & 0.00 & \multicolumn{1}{c}{1.00} & 0.50 & 0.21 & -1.96 & 1,920 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Notes: GB and CB refer to the green bond sample and the conventional bond sample, respectively. The observations are the same as in Table~2 in the paper, and the control variables in \textbf{Panel B} and \textbf{Panel C} are reported before standardisation. The continuous control variables are winsorised at the 1st and 99th percentiles. The EBITDA margin, asset turnover, the leverage ratio, and the interest burden are in per cent, and leverage volatility and inflation volatility are in percentage points. The central bank policy rate is in per cent, and the fiscal balance and government debt are in per cent of GDP. The central bank policy rate includes negative values because several central banks set negative policy rates between 2012 and 2023. Table~1 in the paper defines the variables.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% =============================================================================
+% Table 3: quarterly smoothed country-level controls, standardised and unstandardised
+% =============================================================================
+Table~\ref{tab:controls_quarterly} reports the summary statistics of the quarterly smoothed country-level control variables, with the standardised values in Panel~A and the unstandardised values in Panel~B. We use the benchmarking method of \cite{denton_adjustment_1971} and \cite{dagum_benchmarking_2006} to convert the annual data into smooth quarterly series. For each country and each variable, the method minimises the sum of squared changes between consecutive quarters, subject to the constraint that the four quarterly values of each year average to the reported annual value. We smooth real GDP per capita before taking logarithms, and we compute inflation volatility from the smoothed quarterly inflation rates. The obligor-level control variables are the same as in Table~\ref{tab:controls_unstandardised} and are not repeated here.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary statistics of the quarterly smoothed country-level controls}\label{tab:controls_quarterly}
+\begin{threeparttable}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{lcccccccc}
 \toprule
- & Min & Mean & Median & Max & SD & Skew & Kurt & N \\
+% the box widths are the column widths of Table 2
+\makebox[114.0pt]{} & \makebox[31.1pt]{Min} & \makebox[24.2pt]{Mean} & \makebox[32.5pt]{Median} & \makebox[27.8pt]{Max} & \makebox[24.2pt]{SD} & \makebox[22.2pt]{Skew} & \makebox[24.2pt]{Kurt} & \makebox[27.8pt]{N} \\
 \midrule
-\multicolumn{9}{l}{\textbf{Panel A: Matched sample}} \\[2pt]
-\multicolumn{9}{l}{\textit{Firm-level controls (firm-quarter observations)}} \\
-Log assets & 21.02 & 23.67 & 23.65 & 27.10 & 1.26 & 0.23 & $-$0.21 & 7,758 \\
-Leverage & 8.48 & 36.48 & 35.47 & 72.29 & 13.89 & 0.28 & $-$0.24 & 7,679 \\
-Return on assets & $-$6.17 & 2.69 & 2.33 & 17.73 & 3.37 & 1.39 & 4.64 & 7,718 \\
-Leverage volatility & 0.00 & 2.08 & 1.64 & 9.06 & 1.72 & 1.71 & 3.67 & 7,679 \\
-Interest coverage, bottom quintile & 0.00 & 0.16 & 0.00 & 1.00 & 0.37 & 1.81 & 1.26 & 7,589 \\[2pt]
-\multicolumn{9}{l}{\textit{Country-level controls (country-quarter observations)}} \\
-Log real GDP per capita & 8.75 & 10.31 & 10.52 & 11.26 & 0.68 & $-$0.89 & $-$0.38 & 901 \\
-Government debt/GDP & 32.96 & 83.47 & 77.08 & 258.37 & 47.43 & 1.65 & 3.45 & 901 \\
-Government expenditure/GDP & 22.97 & 42.02 & 42.49 & 58.45 & 9.72 & $-$0.24 & $-$0.75 & 901 \\
-Current account/GDP & $-$3.93 & 1.56 & 0.89 & 11.66 & 3.95 & 0.63 & $-$0.37 & 901 \\
-Term-spread volatility & 0.10 & 0.59 & 0.41 & 2.25 & 0.53 & 2.17 & 3.83 & 840 \\
+\multicolumn{9}{l}{\textbf{Panel A: Standardised values} (country-quarter observations)} \\[2pt]
+Log real GDP per capita & -1.12 & -0.18 & -0.56 & 2.85 & 0.96 & 1.60 & 1.93 & 1,182 \\
+Inflation volatility & -1.10 & 0.17 & -0.27 & 2.62 & 1.12 & 1.03 & -0.24 & 1,182 \\
+Central bank policy rate & -1.42 & -0.03 & -0.48 & 3.82 & 1.44 & 1.33 & 1.15 & 1,182 \\
+Fiscal balance/GDP & -2.86 & 0.53 & 0.54 & 3.76 & 1.09 & 0.07 & 0.92 & 1,182 \\
+Government debt/GDP & -1.48 & -0.50 & -0.64 & 2.18 & 0.69 & 1.55 & 3.61 & 1,182 \\
 \midrule
-\multicolumn{9}{l}{\textbf{Panel B: Full sample}} \\[2pt]
-\multicolumn{9}{l}{\textit{Firm-level controls (firm-quarter observations)}} \\
-Log assets & 21.02 & 23.40 & 23.30 & 27.10 & 1.31 & 0.33 & $-$0.25 & 10,873 \\
-Leverage & 8.48 & 36.14 & 35.44 & 72.29 & 14.10 & 0.24 & $-$0.32 & 10,756 \\
-Return on assets & $-$6.17 & 2.48 & 1.79 & 17.73 & 3.28 & 1.46 & 4.95 & 10,801 \\
-Leverage volatility & 0.00 & 2.17 & 1.71 & 9.06 & 1.79 & 1.63 & 3.15 & 10,756 \\
-Interest coverage, bottom quintile & 0.00 & 0.22 & 0.00 & 1.00 & 0.41 & 1.36 & $-$0.14 & 10,657 \\[2pt]
-\multicolumn{9}{l}{\textit{Country-level controls (country-quarter observations)}} \\
-Log real GDP per capita & 8.75 & 10.24 & 10.54 & 11.26 & 0.76 & $-$0.74 & $-$0.78 & 1,182 \\
-Government debt/GDP & 32.96 & 76.11 & 64.81 & 258.37 & 44.94 & 1.81 & 4.30 & 1,182 \\
-Government expenditure/GDP & 22.97 & 40.83 & 42.10 & 58.45 & 10.38 & $-$0.20 & $-$0.97 & 1,182 \\
-Current account/GDP & $-$3.93 & 1.50 & 0.77 & 11.66 & 4.12 & 0.66 & $-$0.47 & 1,182 \\
-Term-spread volatility & 0.10 & 0.56 & 0.39 & 2.25 & 0.50 & 2.42 & 5.22 & 1,047 \\
+\multicolumn{9}{l}{\textbf{Panel B: Unstandardised values} (country-quarter observations)} \\[2pt]
+Log real GDP per capita & 9.87 & 11.69 & 10.96 & 17.53 & 1.86 & 1.60 & 1.93 & 1,182 \\
+Inflation volatility & 0.34 & 1.49 & 1.09 & 3.70 & 1.01 & 1.03 & -0.24 & 1,182 \\
+Central bank policy rate & -0.64 & 2.30 & 1.36 & 10.41 & 3.03 & 1.33 & 1.15 & 1,182 \\
+Fiscal balance/GDP & -14.99 & -2.73 & -2.69 & 8.94 & 3.92 & 0.07 & 0.92 & 1,182 \\
+Government debt/GDP & 8.84 & 75.28 & 65.70 & 258.89 & 47.04 & 1.55 & 3.61 & 1,182 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Notes: The country-quarters are the same as for the country-level controls in Table~2 in the paper. The annual data are converted into smooth quarterly series with the benchmarking method of \cite{denton_adjustment_1971} and \cite{dagum_benchmarking_2006}. The variables are winsorised at the 1st and 99th percentiles. In Panel~B, inflation volatility is in percentage points, the central bank policy rate is in per cent, and the fiscal balance and government debt are in per cent of GDP. Table~1 in the paper defines the variables.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% =============================================================================
+\section{Regression Results with Quarterly Smoothed Country-Level Controls}
+% =============================================================================
+This section repeats the regressions of the paper with the quarterly smoothed country-level control variables in Table~\ref{tab:controls_quarterly}. The obligor-level control variables, the observations, the fixed effects, and the clustering of standard errors are the same as in the paper.
+
+The conclusions of the paper are unchanged. All coefficients on GPRC spike and on its interaction with Green keep the sign and the significance level reported in the paper. In the unmatched sample, the coefficient on GPRC spike is $-0.078$ for green bonds and $0.073$ for conventional bonds (Table~\ref{tab:oa_subsample}, Panel~B, columns (3) and (9)). In the matched sample, the coefficient on GPRC spike is $-0.034$ in the rating difference regressions (Table~\ref{tab:oa_rd}, Panel~B, column (3)), and the interaction between GPRC spike and Green is $-0.071$ in the difference-in-differences regressions (Table~\ref{tab:oa_did}, Panel~B, column (3)). Both estimates are statistically significant at the 1\% level. The local projections show that the rating difference falls by 0.017 notches at $h=1$ and by 0.020 notches at $h=2$ (Table~\ref{tab:oa_lp}, column (3)), and both estimates are significant at the 10\% level.
+
+% =============================================================================
+% Table 4: subsample regressions (Table 3 in the paper)
+% =============================================================================
+\newgeometry{top=1.5cm, bottom=1.5cm, left=0.45cm, right=0.45cm}
+\begin{landscape}
+\begin{table}[htbp]\centering
+\caption{Subsample regressions by bond type with quarterly smoothed country-level controls}\label{tab:oa_subsample}
+\begin{threeparttable}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.87}
+\begin{tabular}{lccc|ccc|ccc|ccc}
+\toprule
+ & \multicolumn{6}{c}{Green bonds (GB)} & \multicolumn{6}{c}{Conventional bonds (CB)} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) & (11) & (12) \\
+\midrule
+\multicolumn{13}{l}{\textbf{Panel A: Without controls}} \\[2pt]
+GPRC spike$_{t-1}$ & $-0.113$$^{***}$ & $-0.113$$^{***}$ & $-0.113$$^{***}$ & $-0.100$$^{***}$ & $-0.100$$^{***}$ & $-0.100$$^{***}$ & $0.075$ & $0.075$$^{*}$ & $0.075$$^{**}$ & $0.073$$^{*}$ & $0.073$ & $0.073$$^{*}$ \\
+ & (0.020) & (0.030) & (0.028) & (0.018) & (0.033) & (0.032) & (0.051) & (0.042) & (0.036) & (0.041) & (0.051) & (0.037) \\
+Observations & 18,065 & 18,065 & 18,065 & 17,948 & 17,948 & 17,948 & 239,041 & 239,041 & 239,041 & 238,955 & 238,955 & 238,955 \\
+Within $R^2$ & 0.004 & 0.004 & 0.004 & 0.002 & 0.002 & 0.002 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 \\
+\midrule
+\multicolumn{13}{l}{\textbf{Panel B: With firm and macro controls}} \\[2pt]
+GPRC spike$_{t-1}$ & $-0.078$$^{***}$ & $-0.078$$^{***}$ & $-0.078$$^{***}$ & $-0.070$$^{***}$ & $-0.070$$^{***}$ & $-0.070$$^{***}$ & $0.073$ & $0.073$$^{**}$ & $0.073$$^{**}$ & $0.067$ & $0.067$$^{*}$ & $0.067$$^{**}$ \\
+ & (0.012) & (0.023) & (0.022) & (0.010) & (0.026) & (0.024) & (0.048) & (0.032) & (0.030) & (0.053) & (0.036) & (0.028) \\
+Log assets & $0.062$ & $0.062$ & $0.062$ & $0.089$ & $0.089$ & $0.089$ & $0.346$ & $0.346$$^{***}$ & $0.346$$^{***}$ & $0.429$$^{*}$ & $0.429$$^{***}$ & $0.429$$^{***}$ \\
+ & (0.094) & (0.069) & (0.067) & (0.117) & (0.074) & (0.069) & (0.301) & (0.068) & (0.067) & (0.208) & (0.049) & (0.048) \\
+EBITDA margin & $0.074$$^{*}$ & $0.074$$^{**}$ & $0.074$$^{*}$ & $0.092$$^{*}$ & $0.092$$^{**}$ & $0.092$$^{*}$ & $0.322$$^{***}$ & $0.322$$^{***}$ & $0.322$$^{***}$ & $0.286$$^{***}$ & $0.286$$^{***}$ & $0.286$$^{***}$ \\
+ & (0.039) & (0.035) & (0.045) & (0.050) & (0.040) & (0.049) & (0.084) & (0.032) & (0.032) & (0.067) & (0.026) & (0.022) \\
+Asset turnover & $-0.000$ & $-0.000$ & $-0.000$ & $-0.015$ & $-0.015$ & $-0.015$ & $0.011$ & $0.011$ & $0.011$ & $0.049$ & $0.049$ & $0.049$ \\
+ & (0.059) & (0.035) & (0.036) & (0.065) & (0.038) & (0.037) & (0.104) & (0.036) & (0.035) & (0.090) & (0.035) & (0.031) \\
+Leverage ratio & $-0.204$$^{**}$ & $-0.204$$^{***}$ & $-0.204$$^{***}$ & $-0.239$$^{**}$ & $-0.239$$^{***}$ & $-0.239$$^{***}$ & $-0.319$$^{***}$ & $-0.319$$^{***}$ & $-0.319$$^{***}$ & $-0.205$$^{***}$ & $-0.205$$^{***}$ & $-0.205$$^{***}$ \\
+ & (0.095) & (0.035) & (0.028) & (0.099) & (0.038) & (0.031) & (0.051) & (0.018) & (0.019) & (0.058) & (0.017) & (0.018) \\
+Leverage volatility & $-0.020$$^{*}$ & $-0.020$$^{**}$ & $-0.020$$^{*}$ & $-0.020$$^{*}$ & $-0.020$$^{*}$ & $-0.020$$^{*}$ & $0.009$ & $0.009$ & $0.009$ & $0.005$ & $0.005$ & $0.005$ \\
+ & (0.010) & (0.010) & (0.011) & (0.010) & (0.011) & (0.012) & (0.019) & (0.008) & (0.008) & (0.015) & (0.008) & (0.008) \\
+Interest burden & $-0.143$$^{***}$ & $-0.143$$^{***}$ & $-0.143$$^{***}$ & $-0.107$$^{*}$ & $-0.107$$^{***}$ & $-0.107$$^{***}$ & $-0.135$$^{***}$ & $-0.135$$^{***}$ & $-0.135$$^{***}$ & $-0.201$$^{***}$ & $-0.201$$^{***}$ & $-0.201$$^{***}$ \\
+ & (0.050) & (0.026) & (0.024) & (0.059) & (0.029) & (0.026) & (0.046) & (0.017) & (0.016) & (0.050) & (0.019) & (0.017) \\
+Low interest coverage & $-0.061$ & $-0.061$$^{**}$ & $-0.061$$^{**}$ & $-0.083$$^{*}$ & $-0.083$$^{***}$ & $-0.083$$^{**}$ & $-0.054$ & $-0.054$$^{*}$ & $-0.054$ & $-0.113$$^{***}$ & $-0.113$$^{***}$ & $-0.113$$^{***}$ \\
+ & (0.052) & (0.029) & (0.030) & (0.045) & (0.032) & (0.033) & (0.050) & (0.032) & (0.033) & (0.031) & (0.027) & (0.026) \\
+Log real GDP per capita & $1.132$ & $1.132$$^{*}$ & $1.132$$^{*}$ & $0.947$ & $0.947$ & $0.947$ & $1.376$ & $1.376$$^{***}$ & $1.376$$^{***}$ & $0.436$ & $0.436$ & $0.436$ \\
+ & (0.875) & (0.639) & (0.641) & (0.826) & (0.776) & (0.751) & (1.201) & (0.336) & (0.349) & (0.948) & (0.337) & (0.322) \\
+Inflation volatility & $-0.032$ & $-0.032$ & $-0.032$ & $-0.036$ & $-0.036$ & $-0.036$ & $-0.169$ & $-0.169$$^{***}$ & $-0.169$$^{***}$ & $-0.189$ & $-0.189$$^{***}$ & $-0.189$$^{***}$ \\
+ & (0.038) & (0.020) & (0.020) & (0.050) & (0.025) & (0.024) & (0.109) & (0.027) & (0.024) & (0.122) & (0.029) & (0.023) \\
+Central bank policy rate & $-0.058$$^{**}$ & $-0.058$$^{***}$ & $-0.058$$^{***}$ & $-0.059$$^{***}$ & $-0.059$$^{***}$ & $-0.059$$^{**}$ & $0.030$ & $0.030$ & $0.030$ & $0.016$ & $0.016$ & $0.016$ \\
+ & (0.025) & (0.016) & (0.021) & (0.017) & (0.019) & (0.024) & (0.099) & (0.030) & (0.029) & (0.060) & (0.032) & (0.026) \\
+Fiscal balance/GDP & $0.017$ & $0.017$ & $0.017$ & $0.011$ & $0.011$ & $0.011$ & $0.084$$^{**}$ & $0.084$$^{***}$ & $0.084$$^{***}$ & $0.091$$^{**}$ & $0.091$$^{***}$ & $0.091$$^{***}$ \\
+ & (0.030) & (0.019) & (0.022) & (0.027) & (0.021) & (0.024) & (0.032) & (0.021) & (0.022) & (0.035) & (0.023) & (0.022) \\
+Government debt/GDP & $-0.435$$^{**}$ & $-0.435$$^{**}$ & $-0.435$$^{**}$ & $-0.729$$^{***}$ & $-0.729$$^{***}$ & $-0.729$$^{***}$ & $-0.915$$^{**}$ & $-0.915$$^{***}$ & $-0.915$$^{***}$ & $-1.007$$^{***}$ & $-1.007$$^{***}$ & $-1.007$$^{***}$ \\
+ & (0.173) & (0.192) & (0.177) & (0.228) & (0.245) & (0.210) & (0.382) & (0.129) & (0.139) & (0.309) & (0.143) & (0.129) \\
+Observations & 15,676 & 15,676 & 15,676 & 15,550 & 15,550 & 15,550 & 219,784 & 219,784 & 219,784 & 219,687 & 219,687 & 219,687 \\
+Within $R^2$ & 0.032 & 0.032 & 0.032 & 0.030 & 0.030 & 0.030 & 0.076 & 0.076 & 0.076 & 0.067 & 0.067 & 0.067 \\
+\midrule
+Credit obligor FE & YES & YES & YES & YES & YES & YES & YES & YES & YES & YES & YES & YES \\
+Quarter FE & YES & YES & YES & NO & NO & NO & YES & YES & YES & NO & NO & NO \\
+Sector-quarter FE & NO & NO & NO & YES & YES & YES & NO & NO & NO & YES & YES & YES \\
+Cluster SE & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & Sec$\times$C$\times$Q \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item This table repeats Table~3 in the paper with the quarterly smoothed country-level controls. The dependent variable is the numeric rating. All explanatory variables are lagged by one quarter ($t-1$). Standard errors clustered at the sector (Sec), sector-quarter (Sec$\times$Q), or sector-country-quarter (Sec$\times$C$\times$Q) level are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\end{landscape}
+\restoregeometry
+
+% =============================================================================
+% Table 5: rating difference regressions (Table 4 in the paper)
+% =============================================================================
+\newgeometry{top=1.5cm, bottom=1.5cm, left=0.45cm, right=0.45cm}
+\begin{landscape}
+\begin{table}[htbp]\centering
+\caption{Rating difference regressions with quarterly smoothed country-level controls}\label{tab:oa_rd}
+\begin{threeparttable}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{0.87}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc|ccc|ccc|ccc@{}}
+\toprule
+ & \multicolumn{6}{c}{Mahalanobis} & \multicolumn{6}{c}{Abadie--Imbens bias-corrected} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+ & \multicolumn{3}{c}{Obligor $+$ quarter FE} & \multicolumn{3}{c}{Obligor $+$ sector-quarter FE} & \multicolumn{3}{c}{Obligor $+$ quarter FE} & \multicolumn{3}{c}{Obligor $+$ sector-quarter FE} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) & (11) & (12) \\
+\midrule
+\multicolumn{13}{l}{\textbf{Panel A: Without controls}} \\[2pt]
+GPRC spike$_{t-1}$ & $-0.030$$^{***}$ & $-0.030$$^{***}$ & $-0.030$$^{***}$ & $-0.032$$^{***}$ & $-0.032$$^{***}$ & $-0.032$$^{***}$ & $-0.027$$^{**}$ & $-0.027$$^{**}$ & $-0.027$$^{**}$ & $-0.026$$^{**}$ & $-0.026$$^{**}$ & $-0.026$$^{**}$ \\
+ & (0.009) & (0.010) & (0.010) & (0.009) & (0.011) & (0.010) & (0.011) & (0.013) & (0.012) & (0.010) & (0.013) & (0.011) \\
+Observations & 9,906 & 9,906 & 9,906 & 9,812 & 9,812 & 9,812 & 9,906 & 9,906 & 9,906 & 9,812 & 9,812 & 9,812 \\
+Within $R^2$ & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+\midrule
+\multicolumn{13}{l}{\textbf{Panel B: With firm and macro controls}} \\[2pt]
+GPRC spike$_{t-1}$ & $-0.034$$^{***}$ & $-0.034$$^{***}$ & $-0.034$$^{***}$ & $-0.034$$^{***}$ & $-0.034$$^{***}$ & $-0.034$$^{***}$ & $-0.028$$^{**}$ & $-0.028$$^{**}$ & $-0.028$$^{**}$ & $-0.030$$^{**}$ & $-0.030$$^{**}$ & $-0.030$$^{***}$ \\
+ & (0.010) & (0.010) & (0.010) & (0.009) & (0.012) & (0.011) & (0.012) & (0.011) & (0.011) & (0.011) & (0.013) & (0.011) \\
+Log assets & $-0.088$ & $-0.088$$^{*}$ & $-0.088$$^{*}$ & $-0.134$$^{**}$ & $-0.134$$^{***}$ & $-0.134$$^{***}$ & $0.020$ & $0.020$ & $0.020$ & $0.010$ & $0.010$ & $0.010$ \\
+ & (0.065) & (0.048) & (0.050) & (0.050) & (0.047) & (0.049) & (0.067) & (0.053) & (0.055) & (0.057) & (0.051) & (0.054) \\
+EBITDA margin & $0.039$$^{*}$ & $0.039$$^{**}$ & $0.039$$^{**}$ & $0.040$ & $0.040$$^{**}$ & $0.040$$^{**}$ & $0.040$$^{*}$ & $0.040$$^{**}$ & $0.040$$^{**}$ & $0.050$$^{**}$ & $0.050$$^{**}$ & $0.050$$^{**}$ \\
+ & (0.019) & (0.016) & (0.017) & (0.024) & (0.018) & (0.018) & (0.020) & (0.018) & (0.019) & (0.024) & (0.020) & (0.020) \\
+Asset turnover & $-0.074$$^{*}$ & $-0.074$$^{**}$ & $-0.074$$^{**}$ & $-0.064$$^{*}$ & $-0.064$$^{***}$ & $-0.064$$^{***}$ & $-0.079$$^{*}$ & $-0.079$$^{**}$ & $-0.079$$^{**}$ & $-0.054$ & $-0.054$$^{**}$ & $-0.054$$^{**}$ \\
+ & (0.038) & (0.030) & (0.030) & (0.035) & (0.020) & (0.019) & (0.042) & (0.032) & (0.032) & (0.036) & (0.024) & (0.025) \\
+Leverage ratio & $-0.020$ & $-0.020$ & $-0.020$ & $-0.041$ & $-0.041$$^{**}$ & $-0.041$$^{***}$ & $-0.023$ & $-0.023$ & $-0.023$ & $-0.032$ & $-0.032$$^{*}$ & $-0.032$$^{*}$ \\
+ & (0.022) & (0.017) & (0.017) & (0.024) & (0.016) & (0.015) & (0.021) & (0.018) & (0.018) & (0.022) & (0.018) & (0.016) \\
+Leverage volatility & $0.012$ & $0.012$$^{**}$ & $0.012$$^{**}$ & $0.013$$^{*}$ & $0.013$$^{**}$ & $0.013$$^{**}$ & $0.007$ & $0.007$ & $0.007$ & $0.004$ & $0.004$ & $0.004$ \\
+ & (0.008) & (0.005) & (0.006) & (0.007) & (0.006) & (0.006) & (0.008) & (0.006) & (0.006) & (0.009) & (0.007) & (0.007) \\
+Interest burden & $0.025$$^{*}$ & $0.025$$^{*}$ & $0.025$$^{**}$ & $0.041$$^{**}$ & $0.041$$^{***}$ & $0.041$$^{***}$ & $0.037$$^{**}$ & $0.037$$^{**}$ & $0.037$$^{***}$ & $0.056$$^{**}$ & $0.056$$^{***}$ & $0.056$$^{***}$ \\
+ & (0.014) & (0.013) & (0.012) & (0.017) & (0.015) & (0.014) & (0.015) & (0.015) & (0.013) & (0.024) & (0.017) & (0.015) \\
+Low interest coverage & $-0.001$ & $-0.001$ & $-0.001$ & $0.010$ & $0.010$ & $0.010$ & $-0.002$ & $-0.002$ & $-0.002$ & $0.010$ & $0.010$ & $0.010$ \\
+ & (0.020) & (0.012) & (0.012) & (0.016) & (0.012) & (0.013) & (0.022) & (0.014) & (0.014) & (0.016) & (0.014) & (0.015) \\
+Log real GDP per capita & $0.992$ & $0.992$$^{***}$ & $0.992$$^{***}$ & $1.077$ & $1.077$$^{**}$ & $1.077$$^{***}$ & $0.589$ & $0.589$ & $0.589$$^{*}$ & $0.481$ & $0.481$ & $0.481$ \\
+ & (0.665) & (0.355) & (0.326) & (0.819) & (0.458) & (0.407) & (0.492) & (0.367) & (0.353) & (0.642) & (0.467) & (0.418) \\
+Inflation volatility & $0.038$$^{***}$ & $0.038$$^{***}$ & $0.038$$^{***}$ & $0.023$$^{**}$ & $0.023$$^{*}$ & $0.023$$^{**}$ & $0.050$$^{*}$ & $0.050$$^{***}$ & $0.050$$^{***}$ & $0.044$ & $0.044$$^{***}$ & $0.044$$^{***}$ \\
+ & (0.010) & (0.009) & (0.009) & (0.008) & (0.012) & (0.010) & (0.024) & (0.010) & (0.011) & (0.027) & (0.013) & (0.013) \\
+Central bank policy rate & $0.023$ & $0.023$$^{***}$ & $0.023$$^{***}$ & $-0.001$ & $-0.001$ & $-0.001$ & $0.039$$^{*}$ & $0.039$$^{***}$ & $0.039$$^{***}$ & $0.004$ & $0.004$ & $0.004$ \\
+ & (0.017) & (0.008) & (0.009) & (0.028) & (0.012) & (0.011) & (0.019) & (0.009) & (0.010) & (0.035) & (0.014) & (0.012) \\
+Fiscal balance/GDP & $-0.030$$^{***}$ & $-0.030$$^{***}$ & $-0.030$$^{**}$ & $-0.031$$^{***}$ & $-0.031$$^{***}$ & $-0.031$$^{***}$ & $-0.049$$^{***}$ & $-0.049$$^{***}$ & $-0.049$$^{***}$ & $-0.045$$^{***}$ & $-0.045$$^{***}$ & $-0.045$$^{***}$ \\
+ & (0.009) & (0.012) & (0.012) & (0.008) & (0.010) & (0.010) & (0.014) & (0.013) & (0.013) & (0.010) & (0.012) & (0.012) \\
+Government debt/GDP & $0.128$ & $0.128$$^{*}$ & $0.128$$^{*}$ & $0.086$ & $0.086$ & $0.086$ & $0.258$$^{**}$ & $0.258$$^{***}$ & $0.258$$^{***}$ & $0.267$$^{***}$ & $0.267$$^{***}$ & $0.267$$^{***}$ \\
+ & (0.107) & (0.068) & (0.070) & (0.123) & (0.072) & (0.077) & (0.094) & (0.077) & (0.078) & (0.084) & (0.081) & (0.085) \\
+Observations & 8,810 & 8,810 & 8,810 & 8,704 & 8,704 & 8,704 & 8,810 & 8,810 & 8,810 & 8,704 & 8,704 & 8,704 \\
+Within $R^2$ & 0.005 & 0.005 & 0.005 & 0.005 & 0.005 & 0.005 & 0.005 & 0.005 & 0.005 & 0.005 & 0.005 & 0.005 \\
+\midrule
+Credit obligor FE & YES & YES & YES & YES & YES & YES & YES & YES & YES & YES & YES & YES \\
+Quarter FE & YES & YES & YES & NO & NO & NO & YES & YES & YES & NO & NO & NO \\
+Sector-quarter FE & NO & NO & NO & YES & YES & YES & NO & NO & NO & YES & YES & YES \\
+Cluster SE & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & Sec$\times$C$\times$Q \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item This table repeats Table~4 in the paper with the quarterly smoothed country-level controls. The dependent variable is the rating difference within a matched pair, green minus conventional. Columns (7) to (12) apply the Abadie--Imbens bias correction to the dependent variable. All explanatory variables are lagged by one quarter ($t-1$). Standard errors clustered at the sector (Sec), sector-quarter (Sec$\times$Q), or sector-country-quarter (Sec$\times$C$\times$Q) level are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\end{landscape}
+\restoregeometry
+
+% =============================================================================
+% Table 6: difference-in-differences regressions (Table 5 in the paper)
+% =============================================================================
+\newgeometry{top=1.5cm, bottom=1.5cm, left=0.45cm, right=0.45cm}
+\begin{landscape}
+\begin{table}[htbp]\centering
+\caption{Difference-in-differences regressions with quarterly smoothed country-level controls}\label{tab:oa_did}
+\begin{threeparttable}
+\footnotesize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{0.6}
+\begin{tabular*}{0.98\linewidth}{@{\extracolsep{\fill}}lccc|ccc|ccc|ccc@{}}
+\toprule
+ & \multicolumn{6}{c}{Mahalanobis} & \multicolumn{6}{c}{Abadie--Imbens bias-corrected} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+ & \multicolumn{3}{c}{Obligor $+$ quarter FE} & \multicolumn{3}{c}{Obligor $+$ sector-quarter FE} & \multicolumn{3}{c}{Obligor $+$ quarter FE} & \multicolumn{3}{c}{Obligor $+$ sector-quarter FE} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) & (11) & (12) \\
+\midrule
+\multicolumn{13}{l}{\textbf{Panel A: Without controls}} \\[2pt]
+GPRC spike$_{t-1}$ & $-0.070$$^{***}$ & $-0.070$$^{**}$ & $-0.070$$^{**}$ & $-0.067$$^{***}$ & $-0.067$$^{*}$ & $-0.067$$^{**}$ & $-0.091$$^{***}$ & $-0.091$$^{**}$ & $-0.091$$^{***}$ & $-0.086$$^{***}$ & $-0.086$$^{**}$ & $-0.086$$^{***}$ \\
+ & (0.023) & (0.034) & (0.028) & (0.019) & (0.038) & (0.032) & (0.022) & (0.035) & (0.030) & (0.021) & (0.039) & (0.033) \\
+Green & $-0.008$ & $-0.008$ & $-0.008$ & $-0.022$ & $-0.022$$^{*}$ & $-0.022$$^{*}$ & $-0.088$$^{*}$ & $-0.088$$^{***}$ & $-0.088$$^{***}$ & $-0.102$$^{*}$ & $-0.102$$^{***}$ & $-0.102$$^{***}$ \\
+ & (0.017) & (0.012) & (0.012) & (0.020) & (0.012) & (0.011) & (0.047) & (0.016) & (0.016) & (0.050) & (0.016) & (0.016) \\
+GPRC spike$_{t-1}\times$Green & $-0.073$$^{**}$ & $-0.073$$^{***}$ & $-0.073$$^{***}$ & $-0.066$$^{**}$ & $-0.066$$^{***}$ & $-0.066$$^{***}$ & $-0.041$$^{*}$ & $-0.041$$^{*}$ & $-0.041$$^{**}$ & $-0.035$ & $-0.035$ & $-0.035$$^{*}$ \\
+ & (0.026) & (0.018) & (0.018) & (0.026) & (0.019) & (0.018) & (0.021) & (0.022) & (0.021) & (0.022) & (0.023) & (0.021) \\
+Observations & 27,503 & 27,503 & 27,503 & 27,414 & 27,414 & 27,414 & 27,503 & 27,503 & 27,503 & 27,414 & 27,414 & 27,414 \\
+Within $R^2$ & 0.004 & 0.004 & 0.004 & 0.004 & 0.004 & 0.004 & 0.006 & 0.006 & 0.006 & 0.007 & 0.007 & 0.007 \\
+\midrule
+\multicolumn{13}{l}{\textbf{Panel B: With firm and macro controls}} \\[2pt]
+GPRC spike$_{t-1}$ & $-0.034$$^{**}$ & $-0.034$ & $-0.034$ & $-0.042$$^{***}$ & $-0.042$ & $-0.042$$^{*}$ & $-0.043$$^{**}$ & $-0.043$ & $-0.043$$^{*}$ & $-0.051$$^{***}$ & $-0.051$$^{*}$ & $-0.051$$^{**}$ \\
+ & (0.014) & (0.025) & (0.023) & (0.009) & (0.029) & (0.025) & (0.018) & (0.027) & (0.024) & (0.012) & (0.031) & (0.026) \\
+Green & $-0.026$$^{*}$ & $-0.026$$^{**}$ & $-0.026$$^{**}$ & $-0.034$$^{**}$ & $-0.034$$^{***}$ & $-0.034$$^{***}$ & $-0.068$$^{***}$ & $-0.068$$^{***}$ & $-0.068$$^{***}$ & $-0.076$$^{***}$ & $-0.076$$^{***}$ & $-0.076$$^{***}$ \\
+ & (0.013) & (0.011) & (0.011) & (0.014) & (0.010) & (0.011) & (0.019) & (0.012) & (0.014) & (0.019) & (0.012) & (0.014) \\
+GPRC spike$_{t-1}\times$Green & $-0.071$$^{**}$ & $-0.071$$^{***}$ & $-0.071$$^{***}$ & $-0.066$$^{**}$ & $-0.066$$^{***}$ & $-0.066$$^{***}$ & $-0.057$$^{*}$ & $-0.057$$^{***}$ & $-0.057$$^{***}$ & $-0.052$$^{*}$ & $-0.052$$^{***}$ & $-0.052$$^{***}$ \\
+ & (0.027) & (0.018) & (0.017) & (0.024) & (0.018) & (0.017) & (0.032) & (0.019) & (0.020) & (0.030) & (0.019) & (0.020) \\
+Log assets & $0.180$ & $0.180$$^{**}$ & $0.180$$^{**}$ & $0.217$$^{**}$ & $0.217$$^{***}$ & $0.217$$^{***}$ & $0.149$ & $0.149$$^{*}$ & $0.149$$^{*}$ & $0.223$$^{**}$ & $0.223$$^{***}$ & $0.223$$^{***}$ \\
+ & (0.108) & (0.075) & (0.081) & (0.101) & (0.081) & (0.082) & (0.104) & (0.077) & (0.082) & (0.099) & (0.083) & (0.083) \\
+EBITDA margin & $0.069$ & $0.069$$^{***}$ & $0.069$$^{***}$ & $0.095$ & $0.095$$^{***}$ & $0.095$$^{***}$ & $0.064$$^{*}$ & $0.064$$^{***}$ & $0.064$$^{***}$ & $0.090$ & $0.090$$^{***}$ & $0.090$$^{***}$ \\
+ & (0.041) & (0.020) & (0.023) & (0.057) & (0.022) & (0.026) & (0.037) & (0.019) & (0.023) & (0.053) & (0.022) & (0.025) \\
+Asset turnover & $0.079$ & $0.079$$^{***}$ & $0.079$$^{***}$ & $0.074$ & $0.074$$^{***}$ & $0.074$$^{***}$ & $0.099$$^{*}$ & $0.099$$^{***}$ & $0.099$$^{***}$ & $0.097$ & $0.097$$^{***}$ & $0.097$$^{***}$ \\
+ & (0.050) & (0.022) & (0.024) & (0.055) & (0.023) & (0.023) & (0.055) & (0.025) & (0.026) & (0.063) & (0.026) & (0.027) \\
+Leverage ratio & $-0.218$$^{**}$ & $-0.218$$^{***}$ & $-0.218$$^{***}$ & $-0.242$$^{**}$ & $-0.242$$^{***}$ & $-0.242$$^{***}$ & $-0.231$$^{**}$ & $-0.231$$^{***}$ & $-0.231$$^{***}$ & $-0.258$$^{**}$ & $-0.258$$^{***}$ & $-0.258$$^{***}$ \\
+ & (0.098) & (0.032) & (0.029) & (0.101) & (0.036) & (0.031) & (0.097) & (0.032) & (0.029) & (0.100) & (0.036) & (0.032) \\
+Leverage volatility & $-0.053$$^{**}$ & $-0.053$$^{***}$ & $-0.053$$^{***}$ & $-0.057$$^{**}$ & $-0.057$$^{***}$ & $-0.057$$^{***}$ & $-0.048$$^{**}$ & $-0.048$$^{***}$ & $-0.048$$^{***}$ & $-0.050$$^{**}$ & $-0.050$$^{***}$ & $-0.050$$^{***}$ \\
+ & (0.023) & (0.010) & (0.011) & (0.022) & (0.011) & (0.012) & (0.023) & (0.010) & (0.011) & (0.021) & (0.011) & (0.012) \\
+Interest burden & $-0.114$$^{**}$ & $-0.114$$^{***}$ & $-0.114$$^{***}$ & $-0.097$$^{**}$ & $-0.097$$^{***}$ & $-0.097$$^{***}$ & $-0.128$$^{***}$ & $-0.128$$^{***}$ & $-0.128$$^{***}$ & $-0.108$$^{**}$ & $-0.108$$^{***}$ & $-0.108$$^{***}$ \\
+ & (0.044) & (0.028) & (0.029) & (0.045) & (0.032) & (0.032) & (0.045) & (0.028) & (0.029) & (0.045) & (0.033) & (0.032) \\
+Low interest coverage & $-0.072$ & $-0.072$$^{***}$ & $-0.072$$^{***}$ & $-0.082$ & $-0.082$$^{***}$ & $-0.082$$^{***}$ & $-0.067$ & $-0.067$$^{**}$ & $-0.067$$^{**}$ & $-0.076$ & $-0.076$$^{***}$ & $-0.076$$^{**}$ \\
+ & (0.053) & (0.027) & (0.028) & (0.051) & (0.030) & (0.030) & (0.052) & (0.027) & (0.028) & (0.050) & (0.029) & (0.030) \\
+Log real GDP per capita & $1.719$ & $1.719$$^{***}$ & $1.719$$^{***}$ & $1.311$ & $1.311$$^{*}$ & $1.311$$^{**}$ & $1.621$ & $1.621$$^{***}$ & $1.621$$^{***}$ & $1.325$ & $1.325$$^{*}$ & $1.325$$^{**}$ \\
+ & (1.047) & (0.592) & (0.531) & (1.267) & (0.737) & (0.601) & (0.985) & (0.582) & (0.532) & (1.103) & (0.719) & (0.600) \\
+Inflation volatility & $-0.084$$^{*}$ & $-0.084$$^{***}$ & $-0.084$$^{***}$ & $-0.080$$^{**}$ & $-0.080$$^{***}$ & $-0.080$$^{***}$ & $-0.104$$^{**}$ & $-0.104$$^{***}$ & $-0.104$$^{***}$ & $-0.104$$^{**}$ & $-0.104$$^{***}$ & $-0.104$$^{***}$ \\
+ & (0.042) & (0.020) & (0.021) & (0.037) & (0.024) & (0.025) & (0.042) & (0.019) & (0.021) & (0.039) & (0.024) & (0.025) \\
+Central bank policy rate & $-0.066$$^{**}$ & $-0.066$$^{***}$ & $-0.066$$^{***}$ & $-0.104$$^{***}$ & $-0.104$$^{***}$ & $-0.104$$^{***}$ & $-0.056$$^{*}$ & $-0.056$$^{***}$ & $-0.056$$^{***}$ & $-0.096$$^{***}$ & $-0.096$$^{***}$ & $-0.096$$^{***}$ \\
+ & (0.025) & (0.017) & (0.019) & (0.021) & (0.020) & (0.023) & (0.031) & (0.017) & (0.019) & (0.023) & (0.021) & (0.022) \\
+Fiscal balance/GDP & $0.043$ & $0.043$$^{***}$ & $0.043$$^{**}$ & $0.060$ & $0.060$$^{***}$ & $0.060$$^{***}$ & $0.053$ & $0.053$$^{***}$ & $0.053$$^{***}$ & $0.069$$^{*}$ & $0.069$$^{***}$ & $0.069$$^{***}$ \\
+ & (0.035) & (0.016) & (0.019) & (0.042) & (0.017) & (0.020) & (0.033) & (0.016) & (0.019) & (0.037) & (0.016) & (0.020) \\
+Government debt/GDP & $-0.730$$^{***}$ & $-0.730$$^{***}$ & $-0.730$$^{***}$ & $-0.800$$^{***}$ & $-0.800$$^{***}$ & $-0.800$$^{***}$ & $-0.740$$^{***}$ & $-0.740$$^{***}$ & $-0.740$$^{***}$ & $-0.826$$^{***}$ & $-0.826$$^{***}$ & $-0.826$$^{***}$ \\
+ & (0.171) & (0.181) & (0.154) & (0.147) & (0.208) & (0.170) & (0.180) & (0.178) & (0.155) & (0.175) & (0.206) & (0.170) \\
+Observations & 23,970 & 23,970 & 23,970 & 23,885 & 23,885 & 23,885 & 23,970 & 23,970 & 23,970 & 23,885 & 23,885 & 23,885 \\
+Within $R^2$ & 0.038 & 0.038 & 0.038 & 0.039 & 0.039 & 0.039 & 0.039 & 0.039 & 0.039 & 0.039 & 0.039 & 0.039 \\
+\midrule
+Credit obligor FE & YES & YES & YES & YES & YES & YES & YES & YES & YES & YES & YES & YES \\
+Quarter FE & YES & YES & YES & NO & NO & NO & YES & YES & YES & NO & NO & NO \\
+Sector-quarter FE & NO & NO & NO & YES & YES & YES & NO & NO & NO & YES & YES & YES \\
+Cluster SE & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & Sec$\times$C$\times$Q \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item This table repeats Table~5 in the paper with the quarterly smoothed country-level controls. The dependent variable is the bond-level rating. Columns (7) to (12) apply the Abadie--Imbens bias correction to the dependent variable. GPRC spike and all controls are lagged by one quarter ($t-1$). Standard errors clustered at the sector (Sec), sector-quarter (Sec$\times$Q), or sector-country-quarter (Sec$\times$C$\times$Q) level are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\end{landscape}
+\restoregeometry
+
+% =============================================================================
+% Table 7: local projections (Table 7 in the paper)
+% =============================================================================
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Local projection estimates with quarterly smoothed country-level controls}
+\label{tab:oa_lp}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l ccc @{\hspace{2em}} ccc}
+\toprule
+ & \multicolumn{3}{c}{Mahalanobis} & \multicolumn{3}{c}{Abadie--Imbens bias-corrected} \\
+\cmidrule(r{1em}){2-4}\cmidrule(l{1em}){5-7}
+ & Green & Conventional & Rating & Green & Conventional & Rating \\
+ & bonds & bonds & difference & bonds & bonds & difference \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+$h=0$ & $-0.037^{**}$ & $-0.032^{**}$ & $-0.007^{}$ & $-0.037^{**}$ & $-0.034^{**}$ & $-0.007^{}$ \\
+ & (0.017) & (0.016) & (0.008) & (0.017) & (0.016) & (0.008) \\
+$h=1$ & $-0.059^{***}$ & $-0.045^{**}$ & $-0.017^{*}$ & $-0.059^{***}$ & $-0.047^{**}$ & $-0.017^{*}$ \\
+ & (0.022) & (0.022) & (0.010) & (0.022) & (0.023) & (0.010) \\
+$h=2$ & $-0.085^{***}$ & $-0.056^{**}$ & $-0.020^{*}$ & $-0.085^{***}$ & $-0.060^{**}$ & $-0.020^{*}$ \\
+ & (0.025) & (0.026) & (0.012) & (0.025) & (0.026) & (0.012) \\
+$h=3$ & $-0.083^{***}$ & $-0.055^{*}$ & $-0.015^{}$ & $-0.083^{***}$ & $-0.058^{**}$ & $-0.015^{}$ \\
+ & (0.028) & (0.029) & (0.014) & (0.028) & (0.030) & (0.014) \\
+$h=4$ & $-0.067^{**}$ & $-0.058^{**}$ & $0.010^{}$ & $-0.067^{**}$ & $-0.064^{**}$ & $0.010^{}$ \\
+ & (0.028) & (0.029) & (0.016) & (0.028) & (0.030) & (0.016) \\
+$h=5$ & $-0.004^{}$ & $-0.019^{}$ & $0.023^{}$ & $-0.004^{}$ & $-0.026^{}$ & $0.023^{}$ \\
+ & (0.029) & (0.030) & (0.015) & (0.029) & (0.031) & (0.015) \\
+$h=6$ & $0.085^{***}$ & $0.061^{*}$ & $0.024^{}$ & $0.085^{***}$ & $0.054^{}$ & $0.024^{}$ \\
+ & (0.032) & (0.033) & (0.017) & (0.032) & (0.034) & (0.017) \\
+$h=7$ & $0.118^{***}$ & $0.119^{***}$ & $0.017^{}$ & $0.118^{***}$ & $0.108^{***}$ & $0.017^{}$ \\
+ & (0.037) & (0.039) & (0.021) & (0.037) & (0.039) & (0.021) \\
+$h=8$ & $0.177^{***}$ & $0.173^{***}$ & $0.030^{}$ & $0.177^{***}$ & $0.162^{***}$ & $0.030^{}$ \\
+ & (0.043) & (0.045) & (0.024) & (0.043) & (0.045) & (0.024) \\
+\midrule
+Credit obligor FE & YES & YES & NO & YES & YES & NO \\
+Pair FE & NO & NO & YES & NO & NO & YES \\
+Quarter FE & YES & YES & YES & YES & YES & YES \\
+Controls & YES & YES & YES & YES & YES & YES \\
+Cluster SE & Sec$\times$C$\times$Q & Sec$\times$C$\times$Q & Sec$\times$C$\times$Q & Sec$\times$C$\times$Q & Sec$\times$C$\times$Q & Sec$\times$C$\times$Q \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item Panel A reports the matched sample of 908 pairs. Panel B reports the full sample, with the same observations as Panels B and C of the summary statistics table in the paper. The continuous variables are winsorised at the 1st and 99th percentiles. Leverage and return on assets are in per cent, and leverage volatility and term-spread volatility are in percentage points. Government debt, government expenditure, and the current account are in per cent of GDP. Table~1 in the paper defines the variables.
+\item This table repeats Table~7 in the paper with the quarterly smoothed country-level controls. The dependent variable is the cumulative change from $t-1$ to $t+h$ in the rating of green bonds in columns (1) and (4), in the rating of conventional bonds in columns (2) and (5), and in the rating difference within a matched pair, green minus conventional, in columns (3) and (6). Each row reports the coefficient on GPRC spike$_{t-1}$ at horizon $h$. Standard errors clustered at the sector-country-quarter (Sec$\times$C$\times$Q) level are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
+
+\bibliographystyle{apalike}
+\bibliography{../references}
 
 \end{document}

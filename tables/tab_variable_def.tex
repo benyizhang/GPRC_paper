@@ -1,34 +1,36 @@
 \begin{table}[htbp!]
     \centering    
-    \caption{Definitions and sources of the control variables}
+    \caption{Definitions and sources of the main variables and control variables}
     \label{tab:variable_definitions}
     \begin{threeparttable}
         \footnotesize
         \begin{tabularx}{\textwidth}{@{}l X >{\raggedright\arraybackslash}p{2.7cm}@{}}
             \toprule
             Variable & Definition & Source \\ \midrule
-            \multicolumn{3}{@{}l}{\textbf{Main variables of interest}} \\[2pt]
-            S\&P equivalent rating & Bond rating mapped by LSEG from Moody's, Fitch, and other major agencies onto the S\&P scale. Letter ratings are converted into a numeric score (22 for AAA down to 1 for D) and averaged for each bond within the quarter. & LSEG \\[2pt]
-            GPRC overhang & GPRC overhang equals one if the quarterly GPRC index of the country is above the 10-year moving average, and zero otherwise. & \cite{caldara_measuring_2022} \\
+            \multicolumn{3}{@{}l}{\textbf{Main variables of interest}} \\ [2pt]
+            S\&P equivalent rating & Bond rating mapped by LSEG from Moody's, Fitch, and other major agencies onto the S\&P scale. Letter ratings are converted into a numeric score (22 for AAA down to 1 for D) and averaged for each bond within the quarter. & LSEG \\ [2pt]
+            GPRC overhang & GPRC overhang equals one if the quarterly GPRC index of the country is above the 10-year moving average, and zero otherwise. & \cite{caldara_measuring_2022} \\ [2pt]
             \midrule
-            \multicolumn{3}{@{}l}{\textbf{Obligor-level control variables}} \\[2pt]
-            Log assets & Natural logarithm of total assets in US dollars. & LSEG \\[2pt]
-            Leverage ratio & Total debt divided by total assets. & LSEG \\[2pt]
-            Return on assets & Net income divided by total assets. & LSEG \\[2pt]
-            Leverage volatility & 8-quarter rolling standard deviation of the leverage ratio, measured from quarter $t-7$ to quarter $t$. & LSEG \\[2pt]
-            Interest coverage D1 & Interest coverage is defined as EBITDA divided by interest expense. D1 equals one if an obligor's interest coverage is below the 20th percentile across all obligor-quarters with financial data, and zero otherwise. & LSEG \\
+            \multicolumn{3}{@{}l}{\textbf{Obligor-level control variables}} \\ [2pt]
+            Log assets & Natural logarithm of total assets in US dollars. & LSEG \\ [2pt]
+            EBITDA margin & EBITDA divided by revenue. & LSEG \\ [2pt]
+            Asset turnover & Revenue divided by total assets. & LSEG \\ [2pt]
+            Leverage ratio & Total debt including finance and operating lease liabilities divided by total assets. & LSEG \\ [2pt]
+            Leverage volatility & 8-quarter rolling standard deviation of total debt divided by total assets, measured from quarter $t-7$ to quarter $t$. & LSEG \\ [2pt]
+            Interest burden & Interest expense divided by total assets. & LSEG \\ [2pt]
+            Low interest coverage & Pretax interest coverage is defined as the sum of EBIT and interest expense, divided by interest expense. Low interest coverage equals one if the pretax interest coverage of an obligor is below 5, and zero otherwise. & LSEG \\ [2pt]
             \midrule
-            \multicolumn{3}{@{}l}{\textbf{Country-level control variables}} \\[2pt]
-            Log real GDP per capita & Natural logarithm of real GDP per capita in US dollars. & GMD \\[2pt]
-            Government debt/GDP & Government debt as a percentage of GDP. & GMD \\[2pt]
-            Government expenditure/GDP & Government expenditure as a percentage of GDP. & GMD \\[2pt]
-            Current account/GDP & Current account balance as a percentage of GDP. & GMD \\[2pt]
-            Term-spread volatility & 20-quarter rolling standard deviation of the term spread, defined as the difference between the long-term interest rate and the short-term interest rate. & GMD, LSEG\\
+            \multicolumn{3}{@{}l}{\textbf{Country-level control variables}} \\ [2pt]
+            Log real GDP per capita & Natural logarithm of real GDP per capita in local currency. & GMD \\ [2pt]
+            Inflation volatility & 20-quarter rolling standard deviation of the consumer price inflation rate. & GMD \\ [2pt]
+            Central bank policy rate & Policy rate of the central bank in percent. & GMD \\ [2pt]
+            Fiscal balance/GDP & Government fiscal balance as a percentage of GDP. Negative values indicate a deficit. & GMD \\ [2pt]
+            Government debt/GDP & Government debt as a percentage of GDP. & GMD \\ [2pt]
 \bottomrule
 \end{tabularx}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item LSEG denotes LSEG Workspace and GMD denotes the Global Macro Database \citep{muller_global_2025}. The rolling standard deviations require at least 3 quarterly values for leverage volatility and at least 12 quarterly values for term-spread volatility. The long-term interest rate of China from 2006 to 2014 comes from LSEG.
+\item LSEG denotes LSEG Workspace and GMD denotes the Global Macro Database \citep{muller_global_2025}. The rolling standard deviations require at least 3 quarterly values for leverage volatility and at least 12 quarterly values for inflation volatility.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
