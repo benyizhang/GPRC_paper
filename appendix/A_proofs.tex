@@ -358,5 +358,34 @@ The second term is the baseline gap in Eq.~\eqref{appC:func15}, which closes in 
 \end{equation}
 The rating divergence induced by the information precision channel is therefore temporary in both cases, whereas the difference in incremental risk exposure leaves a persistent rating gap.
 
-
+% -----------------------------------------------------------------
+% Appendix C: Abadie-Imbens bias correction (Section 5.2)
+% -----------------------------------------------------------------
+\section{Abadie-Imbens Bias Correction}
+\label{app:bias_correction}
+We apply the bias correction of \cite{abadie_bias-corrected_2011} in two steps. We first regress the ratings of the matched conventional bonds on bond characteristics, 
+\begin{equation}
+\label{eq:ai_outcome_model}
+Y_{jt}
+=
+\mathbf{x}_{j}^{\prime}\boldsymbol{\pi}
++
+\mathbf{B}_{j}^{\prime}\boldsymbol{\kappa}
++
+\lambda_t
++
+\varepsilon_{jt},
+\qquad G_j=0,
+\end{equation}
+where $Y_{jt}$ is the numeric rating of conventional bond $j$ in quarter $t$, $\mathbf{x}_{j}$ contains the four continuous characteristics and the issue year, $\mathbf{B}_{j}$ contains the seven contractual flags, $\lambda_t$ are quarter fixed effects, and $G_j$ is the green indicator, so $G_j=0$ restricts the estimation to conventional bonds. Let $\widehat{\mu}_0(\cdot)$ denote the fitted rating from \autoref{eq:ai_outcome_model}. The adjusted rating of the conventional bond $j^{*}(i)$ matched to green bond $i$ is
+\begin{equation}
+\label{eq:ai_adjusted_outcome}
+\widetilde{Y}_{j^{*}(i)t} = Y_{j^{*}(i)t} +
+\left[
+\widehat{\mu}_0(\mathbf{x}_{i},\mathbf{B}_{i},t)
+-
+\widehat{\mu}_0(\mathbf{x}_{j^{*}(i)},\mathbf{B}_{j^{*}(i)},t)
+\right].
+\end{equation}
+The term in brackets is the fitted rating at the characteristics of green bond $i$ minus the fitted rating at the characteristics of its matched conventional bond. The ratings of the green bonds remain unchanged.
 \end{appendices}
