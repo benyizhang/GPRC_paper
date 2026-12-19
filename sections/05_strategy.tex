@@ -1,9 +1,12 @@
+%=========================
+% Empirical Strategy  
+%=========================
 \section{Empirical Strategy}
 \label{sec:strategy}
 Unlike prior green finance studies that compare bonds of the same legal issuer \citep{zerbib_effect_2019,larcker_wheres_2020, flammer_corporate_2021, janda_estimation_2023}, our identification strategy rests on comparisons within the same credit obligor. In our sample, green and conventional bonds of the same credit obligor share its corporate fundamentals and country of primary risk, so both face the same geopolitical shock in any given quarter. Any difference in how their ratings respond to GPRC overhang is therefore unlikely to stem directly from common obligor- or country-level factors. Instead, it points primarily to differences between the bonds themselves, largely addressed by matching on observables, or to how rating agencies incorporate the common shock into the two ratings. In this section, we first present our matching strategy (see Section~\ref{sec:matching}) and then move to our empirical specifications (see Section~\ref{sec:model specs}), including two-way fixed-effects models, difference-in-differences (DiD) regressions, and dynamic local projections.
 
 %=========================
-% Matching (Mahalanobis + Abadie–Imbens); WSE moved to Online Appendix A
+% Matching (Mahalanobis + Abadie–Imbens); 
 %=========================
 \subsection{Matching Procedure}
 \label{sec:matching}
@@ -53,7 +56,7 @@ While the procedure in \autoref{eq:matching_selection} generates 908 matched pai
 The Mahalanobis distance keeps the two bonds of a pair close in the four continuous characteristics, but the matches are not exact. \cite{abadie_large_2006} show that inexact matches leave a bias in matching estimators once matching relies on more than one continuous variable, and our matching relies on four. Following \cite{colak_spin-offs_2007}, we therefore apply the bias correction of \cite{abadie_bias-corrected_2011} to correct the asymptotic bias that arises from our nearest-neighbour matching. The correction estimates how much of the rating difference within a pair comes from the remaining differences in bond characteristics and adjusts the rating of the matched conventional bond by this amount (see \autoref{app:bias_correction} for details). Since the pair assignment remains tied to the Mahalanobis distance, we further check sensitivity to the choice of metric by repeating the matching with a weighted standardised Euclidean distance over the same candidate sets $\mathcal{J}(i)$. In the Euclidean-matched sample, 96.6\% of the matched green bonds keep the same conventional counterpart, indicating that the matched pairs are largely insensitive to the choice of distance metric (see \href{https://github.com/benyizhang/GPRC_paper/blob/main/Online_Appendix/Online_Appendix.pdf}{Section~OA.2 of the Online Appendix}).
 
 %=========================
-% Specifications
+% Model Specifications
 %=========================
 \subsection{Model Specifications}
 \label{sec:model specs}
