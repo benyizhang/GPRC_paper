@@ -40,6 +40,9 @@
 \renewcommand{\sectionautorefname}{Section}
 \renewcommand{\subsectionautorefname}{Section}
 \renewcommand{\equationautorefname}{Eq.}
+\makeatletter
+\newcommand{\hyplabel}[1]{\phantomsection\def\@currentlabel{#1}\label{#1}}
+\makeatother
 
 \theoremstyle{plain}
 \newtheorem{proposition}{Proposition}
