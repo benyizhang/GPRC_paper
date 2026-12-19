@@ -363,21 +363,20 @@ The rating divergence induced by the information precision channel is therefore 
 % -----------------------------------------------------------------
 \section{Abadie-Imbens Bias Correction}
 \label{app:bias_correction}
-We apply the bias correction of \cite{abadie_bias-corrected_2011} in two steps. We first regress the ratings of the matched conventional bonds on bond characteristics, 
+
+The asymptotic bias correction of \cite{abadie_bias-corrected_2011} described in Section~\ref{sec:matching} proceeds in two steps. First, we regress the ratings of the matched conventional bonds on bond characteristics, 
 \begin{equation}
 \label{eq:ai_outcome_model}
-Y_{jt}
-=
-\mathbf{x}_{j}^{\prime}\boldsymbol{\pi}
-+
-\mathbf{B}_{j}^{\prime}\boldsymbol{\kappa}
-+
-\lambda_t
-+
-\varepsilon_{jt},
-\qquad G_j=0,
+Y_{jt} = \mathbf{x}_{j}^{\prime}\boldsymbol{\pi} +
+         \mathbf{B}_{j}^{\prime}\boldsymbol{\kappa}+
+         \lambda_t
+         +
+         \varepsilon_{jt},
+         \qquad G_j=0,
 \end{equation}
-where $Y_{jt}$ is the numeric rating of conventional bond $j$ in quarter $t$, $\mathbf{x}_{j}$ contains the four continuous characteristics and the issue year, $\mathbf{B}_{j}$ contains the seven contractual flags, $\lambda_t$ are quarter fixed effects, and $G_j$ is the green indicator, so $G_j=0$ restricts the estimation to conventional bonds. Let $\widehat{\mu}_0(\cdot)$ denote the fitted rating from \autoref{eq:ai_outcome_model}. The adjusted rating of the conventional bond $j^{*}(i)$ matched to green bond $i$ is
+where $Y_{jt}$ is the numeric rating of conventional bond $j$ in quarter $t$, $\mathbf{x}_{j}$ contains the four continuous characteristics and the issue year, $\mathbf{B}_{j}$ contains the seven contractual flags, $\lambda_t$ are quarter fixed effects, and $G_j$ is the green indicator, so $G_j=0$ restricts the estimation to conventional bonds. Let $\widehat{\mu}_0(\cdot)$ denote the fitted rating from \autoref{eq:ai_outcome_model}. 
+
+Second, we use the fitted rating from \autoref{eq:ai_outcome_model}, denoted by $\widehat{\mu}_0(\cdot)$, to compute the adjusted rating of the conventional bond $j^{*}(i)$ matched to green bond $i$ as
 \begin{equation}
 \label{eq:ai_adjusted_outcome}
 \widetilde{Y}_{j^{*}(i)t} = Y_{j^{*}(i)t} +
