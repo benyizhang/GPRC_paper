@@ -62,13 +62,19 @@ The Mahalanobis distance keeps the two bonds of a pair close in the four continu
 \label{sec:model specs}
 Throughout our empirical analysis, the treatment variable is the lagged GPRC overhang dummy $D_{c,t-1}$ defined in Section~\ref{sec:data}, which equals one if country $c$ is in a state of GPRC overhang in quarter $t-1$ and zero otherwise. Lagging the treatment ensures that geopolitical shocks precede subsequent rating adjustments, reflecting the institutional delay as rating agencies face a trade-off between rating stability and timeliness (see Section~\ref{sec:model_rating}). Ratings are measured by the quarterly average rating score of a bond, where a higher score indicates better credit quality. A negative coefficient therefore corresponds to a rating downgrade measured in notches. We index bonds by $i$, matched pairs by $p$, credit obligors by $f$, countries of primary risk by $c$, and quarters by $t$. 
 
-We begin with the unmatched sample to document how the ratings of the two bond types move with GPRC overhang before any matching is imposed. Specifically, we estimate the following specification separately for green bonds and for conventional bonds
+%=========================
+% Unmatched subsample regression 
+%=========================
+We begin with the unmatched sample to document how the ratings of the two bond types move with GPRC overhang before any matching is implied. Specifically, we estimate the following specification separately for green bonds and for conventional bonds
 \begin{equation}
 \label{eq:pool_split}
 \text{Rating}_{i,t} = \beta D_{c,t-1} + \mathbf{X}_{t-1}^{\prime}\boldsymbol{\gamma} + \alpha_f + \lambda_t + \varepsilon_{i,t},
 \end{equation}
 where $\text{Rating}_{i,t}$ denotes the rating score of bond $i$ in quarter $t$, and $\mathbf{X}_{t-1}$ represents a vector of seven obligor-level and five country-level control variables that are incorporated into the model specification with a one-quarter lag. The terms $\alpha_f$ and $\lambda_t$ refer to credit obligor and quarter fixed effects, and $\varepsilon_{i,t}$ is the error term. The coefficient $\beta$ measures the average rating change of the respective bond type in the quarter after a GPRC overhang, and \ref{H1} predicts a negative $\beta$ for both bond types. Given differences in contractual terms and sample composition between green and conventional bonds in the unmatched sample, the two estimates are not directly comparable. Rather than establishing a causal relationship, the regression results from Eq.~\eqref{eq:pool_split} provide descriptive evidence that motivates our subsequent matched-sample regressions.
 
+%=========================
+% within-pair rating gap regression
+%=========================
 Based on the matched sample described in Section~\ref{sec:matching}, we test whether the rating of a green bond falls relative to the rating of its matched conventional bond after a GPRC overhang (\ref{H2}). For each matched pair $p$, we define the within-pair rating gap as
 \begin{equation}
 \label{eq:gapdef}
@@ -81,15 +87,20 @@ where $\text{Rating}^{G}_{p,t}$ and $\text{Rating}^{C}_{p,t}$ denote the rating 
 \end{equation}
 The coefficient $\beta$ measures the average shift in the within-pair rating gap following a quarter of GPRC overhang. Since both bonds in a pair belong to the same credit obligor in the same country and face the same overhang, the common component of their rating responses cancels out. Consequently, $\beta$ captures the difference between the rating response of the green bond and the rating response of its matched conventional bond, and \ref{H2} predicts a negative $\beta$.
 
+%=========================
+% DiD regression 
+%=========================
 In addition to the within-pair rating gap regression, we extend Eq.~\eqref{eq:pool_split} to a DiD specification on the matched sample. Taking the matched conventional bonds as the control group, the green bonds as the treatment group, and the quarters that follow a GPRC overhang ($D_{c,t-1}=1$) as the treatment period, we estimate
 \begin{equation}
 \label{eq:did}
 \text{Rating}_{i,t} = \beta_1 D_{c,t-1} + \beta_2 \text{Green}_i + \beta_3 \left(D_{c,t-1}\times \text{Green}_i\right) + \mathbf{X}_{t-1}^{\prime}\boldsymbol{\gamma} + \alpha_f + \lambda_t + \varepsilon_{i,t},
 \end{equation}
-where $\text{Green}_i$ equals one if bond $i$ is a green bond and zero if it is a matched conventional bond. The coefficient $\beta_1$ measures the rating response of the matched conventional bonds to GPRC overhang, and $\beta_2$ measures the average rating difference between the two bond types prior to a GPRC overhang. Our main coefficient of interest is $\beta_3$, the additional rating response of green bonds, so that the total response of green bonds is $\beta_1+\beta_3$. \ref{H1} predicts that $\beta_1$ and $\beta_1+\beta_3$ are negative, and \ref{H2} predicts a negative $\beta_3$. A conventional bond that serves as a control in several pairs (see Section~\ref{sec:matching}) enters the DiD sample once for each of these pairs and thus carries a weight equal to the number of its pairs, as in the rating gap specification.
+where $\text{Green}_i$ equals one if bond $i$ is a green bond and zero if it is a matched conventional bond. The coefficient $\beta_1$ measures the rating response of the matched conventional bonds to GPRC overhang, and $\beta_2$ measures the average rating difference between the two bond types prior to a GPRC overhang. Our main coefficient of interest is $\beta_3$ measuring the additional rating response of green bonds, and the total response of green bonds is $\beta_1+\beta_3$. \ref{H1} predicts that $\beta_1$ and $\beta_1+\beta_3$ are negative, and \ref{H2} predicts a negative $\beta_3$. A conventional bond that serves as a control in several pairs (see Section~\ref{sec:matching}) enters the DiD sample once for each of these pairs and thus carries a weight equal to the number of its pairs, as in the rating gap specification.
 
-% Local projection 还需要修改。 
-The specifications above measure the average rating response in the quarter after a GPRC overhang, but they do not show how the response evolves over time. To trace the rating gap over the following quarters and to test \ref{H3}, we follow \cite{jorda_estimation_2005} and estimate local projections for each horizon $h=0,1,\dots,8$
+%=========================
+% Local projection 
+%=========================
+The specifications above measure the static average rating response in the quarter after a GPRC overhang, but they do not show how the response evolves over time. To trace the rating gap over the following quarters and to test \ref{H3}, we follow \cite{jorda_estimation_2005} and estimate local projections for each horizon $h=0,1,\dots,8$
 \begin{equation}
 \label{eq:lp}
 \text{Gap}_{p,t+h} - \text{Gap}_{p,t-1} = \delta_h D_{c,t-1} + \sum_{l=1}^{3}\left(\psi_{l}\, \text{Gap}_{p,t-l} + \varphi_{l}\, D_{c,t-1-l}\right) + \mathbf{X}_{t-1}^{\prime}\boldsymbol{\gamma} + \alpha_f + \lambda_t + \varepsilon_{p,t+h},
