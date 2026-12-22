@@ -55,7 +55,7 @@ Year & GB downgrade (\%) & CB downgrade (\%) & GB bonds & CB bonds \\
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item GB and CB refer to green bonds and conventional bonds, respectively. GB downgrade is the share of green bonds downgraded at least once in the year. CB downgrade is the share of downgraded conventional bonds of the same credit obligor, averaged across green bond pairs. GB bonds and CB bonds are the numbers of green bonds and conventional bonds compared in the year, with each bond counted once.
+\item This table supplements Figure~5 in Section~4.1 of the paper. GB and CB refer to green bonds and conventional bonds, respectively. GB downgrade is the share of green bonds downgraded at least once in the year. CB downgrade is the share of downgraded conventional bonds of the same credit obligor, averaged across green bond pairs. GB bonds and CB bonds are the numbers of green bonds and conventional bonds compared in the year, with each bond counted once.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -76,7 +76,7 @@ Figure~\ref{fig:overhang_duration} supplements the discussion of GPRC overhang e
     \vspace{2mm}
     \begin{minipage}{1\textwidth}
         \footnotesize
-        This figure plots the number of GPRC overhang episodes by episode duration for China, the United States, and Finland. An episode is a run of consecutive quarters in which the country is in a state of GPRC overhang, and its duration is the number of quarters in the run. The vertical dashed lines mark the mean duration in each country.
+        This figure plots the number of GPRC overhang episodes by episode duration for China, the United States, and Finland. An episode is a run of consecutive quarters in which the country is in a state of GPRC overhang, and its duration is the number of quarters in the run. The vertical dashed lines mark the mean duration in each country. The figure supplements Section~4.2 of the paper.
     \end{minipage}
     \vspace{1pt}
     \includegraphics[width=\linewidth]{figures/_unused/china_usa_finland_risk_overhang_duration_frequency_scatter_notitle.pdf}
@@ -137,7 +137,7 @@ GPRC overhang & 0.00 & 0.52 & 1.00 & \multicolumn{1}{c}{1.00} & 0.50 & -0.06 & -
 \bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
-\item Notes: GB and CB refer to the green bond sample and the conventional bond sample, respectively. The observations are the same as in Table~2 in the paper, and the control variables in \textbf{Panel B} and \textbf{Panel C} are reported before standardisation. The continuous control variables are winsorised at the 1st and 99th percentiles. The EBITDA margin, asset turnover, the leverage ratio, and the interest burden are in per cent, and leverage volatility and inflation volatility are in percentage points. The central bank policy rate is in per cent, and the fiscal balance and government debt are in per cent of GDP. The central bank policy rate includes negative values because several central banks set negative policy rates between 2012 and 2023. Table~1 in the paper defines the variables.
+\item Notes: GB and CB refer to the green bond sample and the conventional bond sample, respectively. The observations are the same as in Table~2 in Section~4.3 of the paper, and the control variables in \textbf{Panel B} and \textbf{Panel C} are reported before standardisation. The continuous control variables are winsorised at the 1st and 99th percentiles. The EBITDA margin, asset turnover, the leverage ratio, and the interest burden are in per cent, and leverage volatility and inflation volatility are in percentage points. The central bank policy rate is in per cent, and the fiscal balance and government debt are in per cent of GDP. The central bank policy rate includes negative values because several central banks set negative policy rates between 2012 and 2023. Table~1 in the paper defines the variables.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -174,7 +174,7 @@ Government debt/GDP & 8.84 & 75.25 & 65.55 & 258.89 & 47.11 & 1.55 & 3.59 & 1,17
 \bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
-\item Notes: The country-quarters are the same as for the country-level controls in Table~2 in the paper. The annual data are converted into smooth quarterly series with the benchmarking method of \cite{denton_adjustment_1971} and \cite{dagum_benchmarking_2006}. The variables are winsorised at the 1st and 99th percentiles. In Panel~B, inflation volatility is in percentage points, the central bank policy rate is in per cent, and the fiscal balance and government debt are in per cent of GDP. Table~1 in the paper defines the variables.
+\item Notes: The country-quarters are the same as for the country-level controls in Table~2 in Section~4.3 of the paper. The annual data are converted into smooth quarterly series with the benchmarking method of \cite{denton_adjustment_1971} and \cite{dagum_benchmarking_2006}. The variables are winsorised at the 1st and 99th percentiles. In Panel~B, inflation volatility is in percentage points, the central bank policy rate is in per cent, and the fiscal balance and government debt are in per cent of GDP. Table~1 in the paper defines the variables.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -184,9 +184,22 @@ Government debt/GDP & 8.84 & 75.25 & 65.55 & 258.89 & 47.11 & 1.55 & 3.59 & 1,17
 %=========================
 \section{Matching}
 \label{sec:diagnostics}
+\begin{figure}[t!]
+    \centering
+    \caption{Covariate balance and equivalence tests under both distances}
+    \label{fig:balance}
+    \vspace{2mm}
+    \begin{minipage}{1\textwidth}
+        \footnotesize
+        This figure reports balance diagnostics for the two matched samples, with the weighted standardised Euclidean distance on the left and the Mahalanobis distance on the right. Panel~A plots the absolute standardised mean difference of each bond characteristic before matching (orange, hollow) and after matching (blue, solid). The denominator is held at its value before matching, so that the two sets of points share one scale \citep{stuart_matching_2010}. The dashed line marks the 0.10 threshold. Panel~B plots the mean standardised difference within pairs and its 90\% confidence interval. The shaded band is the equivalence region of $\pm 0.10$. The figure supplements Figure~9 in Section~5.1 of the paper.
+    \end{minipage}
+    \vspace{1pt}
+    \vspace{2mm}
+    \includegraphics[width=0.8\linewidth]{figures/online_appendix/bal_tost_2x2.pdf}
+\end{figure}
 
 \subsection*{Weighted standardised Euclidean matching}
-The paper selects the matched conventional bond by the Mahalanobis distance (Section~5.2 of the paper). Because the nearest neighbour may depend on the distance, we repeat the matching with a weighted standardised Euclidean distance. Only the distance changes. The candidates remain the conventional bonds of the same credit obligor that match the green bond exactly on the seven contractual terms and satisfy the three-year caliper, and we again select one nearest neighbour for each green bond with replacement. For green bond $i$ and candidate $j$, the weighted standardised Euclidean distance is
+The paper selects the matched conventional bond by the Mahalanobis distance (Section~5.1 of the paper). Because the nearest neighbour may depend on the distance, we repeat the matching with a weighted standardised Euclidean distance. Only the distance changes. The candidates remain the conventional bonds of the same credit obligor that match the green bond exactly on the seven contractual terms and satisfy the three-year caliper, and we again select one nearest neighbour for each green bond with replacement. For green bond $i$ and candidate $j$, the weighted standardised Euclidean distance is
 \begin{equation*}
 d_E(i,j)^2
 =
@@ -201,29 +214,16 @@ Figure~\ref{fig:balance} compares the green bonds with the matched conventional 
 \mathrm{SMD}_k = \frac{\bar X_{G,k}-\bar X_{C,k}} {\sqrt{(s^2_{G,k}+s^2_{C,k})/2}},
 \end{equation*}
 where $\bar X_{G,k}$ and $\bar X_{C,k}$ are the means and $s^2_{G,k}$ and $s^2_{C,k}$ the variances of characteristic $k$ for green and conventional bonds. Following \cite{rubin_using_2001}, we regard a characteristic as balanced when its absolute SMD is below 0.10. Panel~B reports equivalence tests \citep{hartman_equivalence_2018}. For each characteristic, it shows the mean standardised difference within pairs and its 90\% confidence interval, and we regard the two bond types as equivalent in that characteristic when the whole interval lies within $\pm 0.10$.
-
-\begin{figure}[htbp!]
-    \centering
-    \caption{Covariate balance and equivalence tests under both distances}
-    \label{fig:balance}
-    \vspace{2mm}
-    \begin{minipage}{1\textwidth}
-        \footnotesize
-        This figure reports balance diagnostics for the two matched samples, with the weighted standardised Euclidean distance on the left and the Mahalanobis distance on the right. Panel~A plots the absolute standardised mean difference of each bond characteristic before matching (orange, hollow) and after matching (blue, solid). The denominator is held at its value before matching, so that the two sets of points share one scale \citep{stuart_matching_2010}. The dashed line marks the 0.10 threshold. Panel~B plots the mean standardised difference within pairs and its 90\% confidence interval. The shaded band is the equivalence region of $\pm 0.10$.
-    \end{minipage}
-    \vspace{1pt}
-    \vspace{2mm}
-    \includegraphics[width=0.8\linewidth]{figures/online_appendix/bal_tost_2x2.pdf}
-\end{figure}
-
 Both matched samples are balanced. After matching, the largest absolute SMD across the 11 characteristics is 0.015 under the Mahalanobis distance and 0.016 under the weighted standardised Euclidean distance. In Panel~B, the 90\% confidence interval of each of the 11 characteristics lies within the equivalence region under both distances. A logit regression of the green indicator on the 11 characteristics also fails to separate the two bond types, with a likelihood-ratio statistic of $\chi^2(11)=0.447$ ($p=1.000$) under the Mahalanobis distance and $\chi^2(11)=0.473$ ($p=1.000$) under the weighted standardised Euclidean distance.
 
-Issue year is not among the 11 characteristics, because it enters the matching only through the three-year caliper. Within a pair, the green bond is on average issued later than the matched conventional bond, and issue year is the one characteristic that lies outside the equivalence region in Panel~B. The pseudo-pair and placebo tests in Section~6 of the paper address this difference. The bias-corrected sample contains the same pairs as the Mahalanobis sample, so its balance is the same.
+Issue year is not among the 11 characteristics, because it enters the matching only through the three-year caliper. Within a pair, the green bond is on average issued later than the matched conventional bond, and issue year is the one characteristic that lies outside the equivalence region in Panel~B. The pseudo-pair and placebo tests in Section~6.4 of the paper address this difference. The bias-corrected sample contains the same pairs as the Mahalanobis sample, so its balance is the same.
 
 % =============================================================================
-\section{Regression Results with Quarterly Smoothed Country-Level Controls}
+\section{Additional Regression Results}
+\label{sec:oa_regressions}
+\subsection*{Regressions with quarterly smoothed country-level controls}
 % =============================================================================
-This section repeats the regressions of the paper with the quarterly smoothed country-level control variables in Table~\ref{tab:controls_quarterly}. The obligor-level control variables, the observations, the fixed effects, and the clustering of standard errors are the same as in the paper.
+Tables~\ref{tab:oa_subsample} to \ref{tab:oa_lp} repeat the regressions of the paper with the quarterly smoothed country-level control variables in Table~\ref{tab:controls_quarterly}. The obligor-level control variables, the observations, the fixed effects, and the clustering of standard errors are the same as in the paper.
 
 The conclusions of the paper are unchanged. All coefficients on GPRC overhang and on its interaction with Green keep the sign and the significance level reported in the paper. In the unmatched sample, the coefficient on GPRC overhang is $-0.078$ for green bonds and $0.024$ for conventional bonds (Table~\ref{tab:oa_subsample}, Panel~B, columns (3) and (9)). In the matched sample, the coefficient on GPRC overhang is $-0.034$ in the rating difference regressions (Table~\ref{tab:oa_rd}, Panel~B, column (3)), and the interaction between GPRC overhang and Green is $-0.071$ in the difference-in-differences regressions (Table~\ref{tab:oa_did}, Panel~B, column (3)). Both estimates are statistically significant at the 1\% level. The local projections show that the rating gap falls by 0.017 notches at $h=1$ and by 0.020 notches at $h=2$ (Table~\ref{tab:oa_lp}, column (3)), and both estimates are significant at the 10\% level.
 
@@ -287,7 +287,7 @@ Cluster SE & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & S
 \bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
-\item This table repeats Table~3 in the paper with the quarterly smoothed country-level controls. The dependent variable is the numeric rating. All explanatory variables are lagged by one quarter ($t-1$). Standard errors clustered at the sector (Sec), sector-quarter (Sec$\times$Q), or sector-country-quarter (Sec$\times$C$\times$Q) level are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
+\item This table repeats Table~3 in Section~6.1 of the paper with the quarterly smoothed country-level controls. The dependent variable is the numeric rating. All explanatory variables are lagged by one quarter ($t-1$). Standard errors clustered at the sector (Sec), sector-quarter (Sec$\times$Q), or sector-country-quarter (Sec$\times$C$\times$Q) level are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -356,7 +356,7 @@ Cluster SE & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & S
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\footnotesize
-\item This table repeats Table~4 in the paper with the quarterly smoothed country-level controls. The dependent variable is the rating difference within a matched pair, green minus conventional. Columns (7) to (12) apply the Abadie--Imbens bias correction to the dependent variable. All explanatory variables are lagged by one quarter ($t-1$). Standard errors clustered at the sector (Sec), sector-quarter (Sec$\times$Q), or sector-country-quarter (Sec$\times$C$\times$Q) level are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
+\item This table repeats Table~4 in Section~6.2 of the paper with the quarterly smoothed country-level controls. The dependent variable is the rating difference within a matched pair, green minus conventional. Columns (7) to (12) apply the Abadie--Imbens bias correction to the dependent variable. All explanatory variables are lagged by one quarter ($t-1$). Standard errors clustered at the sector (Sec), sector-quarter (Sec$\times$Q), or sector-country-quarter (Sec$\times$C$\times$Q) level are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -433,7 +433,7 @@ Cluster SE & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & S
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\footnotesize
-\item This table repeats Table~5 in the paper with the quarterly smoothed country-level controls. The dependent variable is the bond-level rating. Columns (7) to (12) apply the Abadie--Imbens bias correction to the dependent variable. GPRC overhang and all controls are lagged by one quarter ($t-1$). Standard errors clustered at the sector (Sec), sector-quarter (Sec$\times$Q), or sector-country-quarter (Sec$\times$C$\times$Q) level are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
+\item This table repeats Table~5 in Section~6.3 of the paper with the quarterly smoothed country-level controls. The dependent variable is the bond-level rating. Columns (7) to (12) apply the Abadie--Imbens bias correction to the dependent variable. GPRC overhang and all controls are lagged by one quarter ($t-1$). Standard errors clustered at the sector (Sec), sector-quarter (Sec$\times$Q), or sector-country-quarter (Sec$\times$C$\times$Q) level are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -486,11 +486,175 @@ Cluster SE & Sec$\times$C$\times$Q & Sec$\times$C$\times$Q & Sec$\times$C$\times
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item This table repeats Table~7 in the paper with the quarterly smoothed country-level controls. The dependent variable is the cumulative change from $t-1$ to $t+h$ in the rating of green bonds in columns (1) and (4), in the rating of conventional bonds in columns (2) and (5), and in the rating gap within a matched pair, green minus conventional, in columns (3) and (6). Each row reports the coefficient on GPRC overhang$_{t-1}$ at horizon $h$. Standard errors clustered at the sector-country-quarter (Sec$\times$C$\times$Q) level are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
+\item This table repeats Table~7 in Section~6.5 of the paper with the quarterly smoothed country-level controls. The dependent variable is the cumulative change from $t-1$ to $t+h$ in the rating of green bonds in columns (1) and (4), in the rating of conventional bonds in columns (2) and (5), and in the rating gap within a matched pair, green minus conventional, in columns (3) and (6). Each row reports the coefficient on GPRC overhang$_{t-1}$ at horizon $h$. Standard errors clustered at the sector-country-quarter (Sec$\times$C$\times$Q) level are in parentheses. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
+\clearpage
+\subsection*{Regressions with weighted standardised Euclidean matching}
+Tables~\ref{tab:oa_rd_wse} and \ref{tab:oa_did_wse} repeat the rating difference regressions and the difference-in-differences regressions of the paper on the matched sample obtained with the weighted standardised Euclidean distance (Section~\ref{sec:diagnostics}). The control variables, the fixed effects, and the clustering of standard errors are the same as in the paper. Figure~\ref{fig:oa_lp} plots the local projection estimates for this matched sample next to the estimates of the paper.
+
+% =============================================================================
+% Table 8: rating difference regressions, WSE matching (Table 4 in the paper)
+% =============================================================================
+\begin{table}[htbp]\centering
+\caption{Rating difference regressions with weighted standardised Euclidean matching}\label{tab:oa_rd_wse}
+\begin{threeparttable}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.87}
+\begin{tabular}{lccc|ccc}
+\toprule
+ & \multicolumn{3}{c}{Obligor $+$ quarter FE} & \multicolumn{3}{c}{Obligor $+$ sector-quarter FE} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+\multicolumn{7}{l}{\textbf{Panel A: Without controls}} \\[2pt]
+GPRC overhang$_{t-1}$ & $-0.027$$^{**}$ & $-0.027$$^{***}$ & $-0.027$$^{***}$ & $-0.028$$^{**}$ & $-0.028$$^{**}$ & $-0.028$$^{***}$ \\
+ & (0.011) & (0.010) & (0.010) & (0.011) & (0.011) & (0.010) \\
+Observations & 9,900 & 9,900 & 9,900 & 9,803 & 9,803 & 9,803 \\
+Within $R^2$ & 0.001 & 0.001 & 0.001 & 0.000 & 0.000 & 0.000 \\
+\midrule
+\multicolumn{7}{l}{\textbf{Panel B: With firm and macro controls}} \\[2pt]
+GPRC overhang$_{t-1}$ & $-0.034$$^{***}$ & $-0.034$$^{***}$ & $-0.034$$^{***}$ & $-0.035$$^{***}$ & $-0.035$$^{***}$ & $-0.035$$^{***}$ \\
+ & (0.011) & (0.011) & (0.011) & (0.011) & (0.013) & (0.011) \\
+Log assets & $-0.082$ & $-0.082$ & $-0.082$ & $-0.141$$^{***}$ & $-0.141$$^{***}$ & $-0.141$$^{***}$ \\
+ & (0.060) & (0.051) & (0.052) & (0.047) & (0.048) & (0.052) \\
+Leverage ratio & $-0.020$ & $-0.020$ & $-0.020$ & $-0.042$$^{*}$ & $-0.042$$^{**}$ & $-0.042$$^{***}$ \\
+ & (0.022) & (0.017) & (0.017) & (0.023) & (0.016) & (0.015) \\
+Leverage volatility & $0.011$ & $0.011$$^{**}$ & $0.011$$^{*}$ & $0.013$$^{*}$ & $0.013$$^{**}$ & $0.013$$^{**}$ \\
+ & (0.008) & (0.005) & (0.006) & (0.007) & (0.006) & (0.006) \\
+Interest burden & $0.024$ & $0.024$$^{*}$ & $0.024$$^{*}$ & $0.043$$^{**}$ & $0.043$$^{**}$ & $0.043$$^{***}$ \\
+ & (0.015) & (0.014) & (0.013) & (0.018) & (0.017) & (0.016) \\
+EBITDA margin & $0.040$$^{*}$ & $0.040$ & $0.040$ & $0.041$ & $0.041$ & $0.041$ \\
+ & (0.020) & (0.030) & (0.030) & (0.024) & (0.034) & (0.032) \\
+Asset turnover & $-0.070$$^{*}$ & $-0.070$$^{**}$ & $-0.070$$^{**}$ & $-0.060$ & $-0.060$$^{***}$ & $-0.060$$^{***}$ \\
+ & (0.038) & (0.030) & (0.030) & (0.035) & (0.021) & (0.019) \\
+Low interest coverage & $-0.001$ & $-0.001$ & $-0.001$ & $0.010$ & $0.010$ & $0.010$ \\
+ & (0.019) & (0.013) & (0.013) & (0.015) & (0.012) & (0.013) \\
+Log real GDP per capita & $0.924$ & $0.924$$^{***}$ & $0.924$$^{***}$ & $1.003$ & $1.003$$^{**}$ & $1.003$$^{**}$ \\
+ & (0.630) & (0.345) & (0.326) & (0.760) & (0.440) & (0.405) \\
+Government debt/GDP & $0.159$$^{*}$ & $0.159$$^{**}$ & $0.159$$^{**}$ & $0.147$ & $0.147$$^{*}$ & $0.147$$^{*}$ \\
+ & (0.082) & (0.080) & (0.076) & (0.089) & (0.086) & (0.080) \\
+Fiscal balance/GDP & $-0.019$$^{*}$ & $-0.019$ & $-0.019$ & $-0.020$$^{***}$ & $-0.020$$^{*}$ & $-0.020$$^{*}$ \\
+ & (0.009) & (0.013) & (0.013) & (0.007) & (0.012) & (0.011) \\
+Central bank policy rate & $0.022$ & $0.022$$^{**}$ & $0.022$$^{**}$ & $-0.002$ & $-0.002$ & $-0.002$ \\
+ & (0.016) & (0.010) & (0.010) & (0.027) & (0.014) & (0.012) \\
+Inflation volatility & $0.038$$^{***}$ & $0.038$$^{***}$ & $0.038$$^{***}$ & $0.029$$^{***}$ & $0.029$$^{**}$ & $0.029$$^{***}$ \\
+ & (0.011) & (0.011) & (0.010) & (0.008) & (0.013) & (0.011) \\
+Observations & 8,798 & 8,798 & 8,798 & 8,692 & 8,692 & 8,692 \\
+Within $R^2$ & 0.003 & 0.003 & 0.003 & 0.003 & 0.003 & 0.003 \\
+\midrule
+Credit obligor FE & YES & YES & YES & YES & YES & YES \\
+Quarter FE & YES & YES & YES & NO & NO & NO \\
+Sector-quarter FE & NO & NO & NO & YES & YES & YES \\
+Cluster SE & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & Sec$\times$C$\times$Q \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item This table repeats Table~4 in Section~6.2 of the paper on the matched sample obtained with the weighted standardised Euclidean distance. The dependent variable is the within-pair rating difference, green minus conventional. All explanatory variables are lagged by one quarter ($t-1$). Standard errors in parentheses are clustered at the sector (Sec), sector-quarter (Sec$\times$Q), or sector-country-quarter (Sec$\times$C$\times$Q) level. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% =============================================================================
+% Table 9: difference-in-differences regressions, WSE matching (Table 5 in the paper)
+% =============================================================================
+\begin{table}[htbp]\centering
+\caption{Difference-in-differences regressions with weighted standardised Euclidean matching}\label{tab:oa_did_wse}
+\begin{threeparttable}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.87}
+\begin{tabular}{lccc|ccc}
+\toprule
+ & \multicolumn{3}{c}{Obligor $+$ quarter FE} & \multicolumn{3}{c}{Obligor $+$ sector-quarter FE} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+\multicolumn{7}{l}{\textbf{Panel A: Without controls}} \\[2pt]
+GPRC overhang$_{t-1}$ & $-0.079$$^{***}$ & $-0.079$$^{**}$ & $-0.079$$^{***}$ & $-0.074$$^{***}$ & $-0.074$$^{**}$ & $-0.074$$^{**}$ \\
+ & (0.024) & (0.035) & (0.029) & (0.019) & (0.038) & (0.032) \\
+Green & $-0.011$ & $-0.011$ & $-0.011$ & $-0.024$ & $-0.024$$^{*}$ & $-0.024$$^{**}$ \\
+ & (0.014) & (0.012) & (0.012) & (0.016) & (0.012) & (0.011) \\
+GPRC overhang$_{t-1}\times$Green & $-0.060$$^{*}$ & $-0.060$$^{***}$ & $-0.060$$^{***}$ & $-0.054$ & $-0.054$$^{***}$ & $-0.054$$^{***}$ \\
+ & (0.032) & (0.019) & (0.018) & (0.032) & (0.019) & (0.018) \\
+Observations & 27,502 & 27,502 & 27,502 & 27,410 & 27,410 & 27,410 \\
+Within $R^2$ & 0.004 & 0.004 & 0.004 & 0.004 & 0.004 & 0.004 \\
+\midrule
+\multicolumn{7}{l}{\textbf{Panel B: With firm and macro controls}} \\[2pt]
+GPRC overhang$_{t-1}$ & $-0.041$$^{**}$ & $-0.041$ & $-0.041$$^{*}$ & $-0.048$$^{***}$ & $-0.048$ & $-0.048$$^{*}$ \\
+ & (0.016) & (0.026) & (0.023) & (0.011) & (0.029) & (0.025) \\
+Green & $-0.027$$^{*}$ & $-0.027$$^{**}$ & $-0.027$$^{**}$ & $-0.034$$^{**}$ & $-0.034$$^{***}$ & $-0.034$$^{***}$ \\
+ & (0.013) & (0.011) & (0.011) & (0.013) & (0.011) & (0.011) \\
+GPRC overhang$_{t-1}\times$Green & $-0.059$$^{*}$ & $-0.059$$^{***}$ & $-0.059$$^{***}$ & $-0.054$$^{*}$ & $-0.054$$^{***}$ & $-0.054$$^{***}$ \\
+ & (0.029) & (0.018) & (0.017) & (0.028) & (0.018) & (0.018) \\
+Log assets & $0.162$ & $0.162$$^{**}$ & $0.162$$^{**}$ & $0.203$$^{*}$ & $0.203$$^{**}$ & $0.203$$^{**}$ \\
+ & (0.112) & (0.074) & (0.081) & (0.103) & (0.080) & (0.082) \\
+Leverage ratio & $-0.218$$^{**}$ & $-0.218$$^{***}$ & $-0.218$$^{***}$ & $-0.243$$^{**}$ & $-0.243$$^{***}$ & $-0.243$$^{***}$ \\
+ & (0.098) & (0.032) & (0.029) & (0.101) & (0.036) & (0.031) \\
+Leverage volatility & $-0.054$$^{**}$ & $-0.054$$^{***}$ & $-0.054$$^{***}$ & $-0.057$$^{**}$ & $-0.057$$^{***}$ & $-0.057$$^{***}$ \\
+ & (0.023) & (0.010) & (0.011) & (0.022) & (0.011) & (0.012) \\
+Interest burden & $-0.115$$^{**}$ & $-0.115$$^{***}$ & $-0.115$$^{***}$ & $-0.098$$^{**}$ & $-0.098$$^{***}$ & $-0.098$$^{***}$ \\
+ & (0.044) & (0.028) & (0.029) & (0.046) & (0.032) & (0.032) \\
+EBITDA margin & $0.068$ & $0.068$$^{***}$ & $0.068$$^{***}$ & $0.093$ & $0.093$$^{***}$ & $0.093$$^{***}$ \\
+ & (0.042) & (0.020) & (0.023) & (0.058) & (0.023) & (0.026) \\
+Asset turnover & $0.076$ & $0.076$$^{***}$ & $0.076$$^{***}$ & $0.072$ & $0.072$$^{***}$ & $0.072$$^{***}$ \\
+ & (0.050) & (0.023) & (0.024) & (0.055) & (0.023) & (0.023) \\
+Low interest coverage & $-0.072$ & $-0.072$$^{***}$ & $-0.072$$^{***}$ & $-0.080$ & $-0.080$$^{***}$ & $-0.080$$^{***}$ \\
+ & (0.052) & (0.027) & (0.028) & (0.051) & (0.029) & (0.031) \\
+Log real GDP per capita & $1.889$$^{*}$ & $1.889$$^{***}$ & $1.889$$^{***}$ & $1.480$ & $1.480$$^{*}$ & $1.480$$^{**}$ \\
+ & (1.082) & (0.619) & (0.540) & (1.343) & (0.764) & (0.614) \\
+Government debt/GDP & $-0.782$$^{***}$ & $-0.782$$^{***}$ & $-0.782$$^{***}$ & $-0.843$$^{***}$ & $-0.843$$^{***}$ & $-0.843$$^{***}$ \\
+ & (0.148) & (0.182) & (0.157) & (0.098) & (0.207) & (0.172) \\
+Fiscal balance/GDP & $0.036$ & $0.036$$^{**}$ & $0.036$$^{*}$ & $0.053$ & $0.053$$^{***}$ & $0.053$$^{**}$ \\
+ & (0.036) & (0.017) & (0.021) & (0.042) & (0.018) & (0.022) \\
+Central bank policy rate & $-0.075$$^{***}$ & $-0.075$$^{***}$ & $-0.075$$^{***}$ & $-0.117$$^{***}$ & $-0.117$$^{***}$ & $-0.117$$^{***}$ \\
+ & (0.025) & (0.019) & (0.019) & (0.020) & (0.023) & (0.023) \\
+Inflation volatility & $-0.080$$^{**}$ & $-0.080$$^{***}$ & $-0.080$$^{***}$ & $-0.073$$^{**}$ & $-0.073$$^{***}$ & $-0.073$$^{***}$ \\
+ & (0.036) & (0.018) & (0.020) & (0.028) & (0.022) & (0.024) \\
+Observations & 23,977 & 23,977 & 23,977 & 23,885 & 23,885 & 23,885 \\
+Within $R^2$ & 0.037 & 0.037 & 0.037 & 0.037 & 0.037 & 0.037 \\
+\midrule
+Credit obligor FE & YES & YES & YES & YES & YES & YES \\
+Quarter FE & YES & YES & YES & NO & NO & NO \\
+Sector-quarter FE & NO & NO & NO & YES & YES & YES \\
+Cluster SE & Sec & Sec$\times$Q & Sec$\times$C$\times$Q & Sec & Sec$\times$Q & Sec$\times$C$\times$Q \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item This table repeats Table~5 in Section~6.3 of the paper on the matched sample obtained with the weighted standardised Euclidean distance. The dependent variable is the bond-level rating. The coefficient on GPRC overhang captures the response of conventional bonds, and the interaction term captures the additional response of green bonds. All explanatory variables are lagged by one quarter ($t-1$). Standard errors in parentheses are clustered at the sector (Sec), sector-quarter (Sec$\times$Q), or sector-country-quarter (Sec$\times$C$\times$Q) level. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% =============================================================================
+% Figure 3: local projection paths under the three matched samples
+% =============================================================================
+\begin{figure}[htbp]
+    \centering
+    \caption{Local projection estimates under the three matched samples}
+    \label{fig:oa_lp}
+    \begin{minipage}{\linewidth}
+    \footnotesize
+    This figure repeats Figure~15 in Section~6.5 of the paper with one more panel for the matched sample obtained with the weighted standardised Euclidean distance (left), next to the Mahalanobis distance (middle) and the Abadie--Imbens bias-corrected ratings (right). Each point is the coefficient on GPRC overhang$_{t-1}$ at horizon $h$. \textbf{Panel A} plots the rating paths of green bonds (green, solid) and conventional bonds (brown, dashed), and the circles mark the trough of each path. \textbf{Panel B} plots the path of the rating gap within a matched pair, green minus conventional, and the orange band is the 90\% confidence interval. The grey area marks the horizons after $h=3$.
+    \end{minipage}
+    \vspace{2mm}
+
+    \begin{minipage}[t]{\linewidth}\centering
+    \text{Panel A: Green bonds and conventional bonds}\\[2pt]
+    \includegraphics[width=\linewidth]{figures/online_appendix/fig_lp_gbcb_3designs.pdf}
+    \end{minipage}
+    \vspace{2mm}
+
+    \begin{minipage}[t]{\linewidth}\centering
+    \text{Panel B: Rating gap between green and conventional bonds}\\[2pt]
+    \includegraphics[width=\linewidth]{figures/online_appendix/fig_lp_rd_3designs.pdf}
+    \end{minipage}
+\end{figure}
+
+\clearpage
 \bibliographystyle{apalike}
 \bibliography{../references}
 

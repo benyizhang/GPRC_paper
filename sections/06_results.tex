@@ -15,18 +15,13 @@ Note that we assign the annual values of macroeconomic indicators sourced from t
 
 \subsection{Matched sample within-pair rating gap}
 \label{sec:res_rd}
-The subsample regressions leave our main research question remain unsolved about whether geopolitical risk affect green and conventional bond differently in terms of their credit rating. 
+Despite the preliminary evidence from the subsample regressions, our main research question remains unresolved. To test whether geopolitical shocks affect the credit ratings of green and conventional bonds differently, we move to matched-sample, starting with the within-pair rating gap estimation. Table~\ref{tab:rd_both} presents estimates of Eq.~\eqref{eq:rd} for the 908 Mahalanobis-distance matched bond pairs. 
 
-Table~\ref{tab:rd_both} presents the model estimation of Eq.\eqref{eq:gapdef} for the 908 pairs of Mahalanobis distanced macthed bond sample. 
+Within the matched bond sample, green bond ratings are found to be affected more than conventional bond ratings following a GPRC overhang. The coefficients on $\text{GPRC overhang}_{t-1}$ range from $-0.030$ to $-0.035$ for the Mahalanobis-distance matched pairs (columns (1) to (6)) and from $-0.026$ to $-0.032$ after the Abadie--Imbens bias correction (columns (7) to (12)), and are statistically significant in all specifications. The estimates are similar when we use smoothed quarterly macroeconomic series or the weighted standardised Euclidean matching (see Tables~5 and 8 in \href{https://github.com/benyizhang/GPRC_paper/blob/main/Online_Appendix/Online_Appendix.pdf}{Section~OA.3 of the Online Appendix}).
 
+The coefficients measure an average shift in the gap rather than a downgrade of every green bond, and they silent on the two levels behind it. Specifically, the gap falls if the rating of the green bond falls following a GPRC overhang while the conventional bond rating stays unchanged, or if both falls and the green bond rating falls futher. Since Proposition~\ref{prop:common} establishes that geopolitical shocks negatively affect corporate bond credit ratings, the negative estimated coefficient on $\text{GPRC overhang}_{t-1}$ does not imply that the rating gap defined in Eq.~\eqref{eq:gapdef} narrows between the two matched bonds. Rather, it indicates that the gap widens, as the green bond rating declines more steeply than the rating of its matched conventional bond.
 
-To compare green and conventional bond ratings directly, we examine the rating gap within matched pairs. Both bonds in a pair have the same credit obligor, carry the same contractual terms, and face the same geopolitical shock, so the common component of their rating responses cancels out in the within-pair rating gap. Table~\ref{tab:rd_both} reports model estimates of Eq.~\eqref{eq:rd} for the rating gap based on the Mahalanobis matching in columns (1) to (6) and for the bias-corrected rating gap in columns (7) to (12).
-
-Our within-pair regressions show that green bond ratings fall relative to the ratings of their matched conventional bonds after a GPRC overhang, in line with \ref{H2}. The estimated coefficient on $\text{GPRC overhang}_{t-1}$ is negative and statistically significant at the 5\% level or better across all model specifications. This relative decline is not driven by the remaining differences in bond characteristics within a pair, as the bias-corrected rating gap leads to the same conclusion. Nor is it explained by corporate fundamentals and country-level risk factors, since the estimates remain largely unchanged once we include the control variables.
-
-Taken together, these results suggest that the relative decline in green bond ratings is unlikely to reflect differences in obligor creditworthiness, because both bonds in a pair depend on the same credit obligor. Even for the same obligor and the same geopolitical shock, credit ratings respond differently depending on the bond type. However, the within-pair rating gap captures only the relative response. It does not reveal whether both bond ratings decline and green bond ratings decline by more, or whether only green bond ratings decline. To separate the two responses, we turn to the DiD specification on the same matched sample (Section~\ref{sec:res_did}).
-
-\newpage 
+While differencing removes everything that the two bonds share, the gap alone cannot tell which of the two cases applies. Hence, we turn to the DiD specification on the same matched sample.
 
 \subsection{Matched Difference-in-Differences}
 \label{sec:res_did}
@@ -50,7 +45,7 @@ The ten controls carry the signs the rating-determinants literature of \autoref{
 \input{tables/tab_rd_both}
 \input{tables/tab_did_both}
 
-\subsection{Validity of the Differential}
+\subsection{Robustness checks}
 \label{sec:res_validity}
 Building on the interaction estimate in \autoref{sec:res_did}, we apply a set of diagnostic analyses, including a parallel trends analysis, placebo tests, and randomisation inference, to evaluate the validity of this estimate. \autoref{tab:did_fw_robust} collects the results, all estimated on the matched full sample with the ten control variables.
 
@@ -208,34 +203,6 @@ The same figure governs how far out the paths can be read. The shaded band marks
 
 Three remarks fix what the figures can and cannot show. The third panel of \autoref{fig:lpgap} coincides with the first point for point, because the Abadie-Imbens correction is constant within a pair and cancels in the change of the gap, so the panels are two independent designs and one identity. The gap at $h = 1$ and $h = 2$ does not depend on the lag order, at $-0.021$, $-0.019$ and $-0.018$ and at $-0.023$, $-0.024$ and $-0.023$ under two, three and four lags, rejecting at the 5\% level under every order, whereas the shoulder horizons are less stable and carry no weight in our reading. And the gap is estimated in its own regression rather than by subtracting the side estimates, so the curves need not net out. At $h = 3$ the difference of the side estimates is $-0.022$ while the gap regression returns $-0.007$. The panels are placed together to compare shapes, and the shapes agree.
 
-\subsection{Reading the Results Through the Model}
-\label{sec:res_model}
-
-The three hypotheses of \autoref{sec:model} concern the sign and the timing of the rating response, and \autoref{tab:h_verdicts} maps each to its empirical counterpart. H1, common deterioration, predicts that both bonds' ratings fall in the high-GPRC state. In the data, $\beta_1$ is negative in all twenty-four cells of \autoref{tab:did_both}, at least at the 10\% level throughout Panel A and weakly ($p = 0.098$) in column (3) of Panel B, $\beta_1 + \beta_3 = -0.112$ at the point estimates (no test of the sum is reported), and both local-projection sides fall at the 1\% level on impact. These level quantities are country-level associations, so H1 is consistent with the evidence rather than established by it. H2, differential incorporation, predicts that the green bond's rating responds by more. 
-
-In the data, $\beta_3 = -0.068$ at the 1\% level and the within-pair gap coefficient of $-0.035$ carry the predicted sign in every cell of their tables. H3, the temporary differential, predicts that the gap opens after the shock and closes as the conventional side catches up. 
-
-In the data, the gap opens at $h=1$ and $h=2$, narrows substantially at $h=3$, and is no longer statistically distinguishable from zero at that horizon. The distributed-lag interaction is largest over lags one to three and fades by the fourth. Both patterns are consistent with the convergence mechanism predicted by the model.
- The sign change at $h = 4$ lies outside the informative window and is not a prediction of the model, whose gap converges to zero from below. The model dates the differential to the quarter in which the signals arrive, whereas in the data the two sides are indistinguishable at $h = 0$ and the differential appears at $h = 1$ and $h = 2$. We read this as the discreteness of rating actions, which the continuous partial-adjustment rule does not capture, rather than as evidence against the mechanism, since the ordering the model predicts, green first and then convergence, is what the paths show. A finite window can show the gap shrinking but not its limit, so the support for H3 is support within the observable window.
-
-\begin{table}[htbp]\centering
-\caption{Hypotheses, model objects and empirical counterparts}
-\label{tab:h_verdicts}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}R{2.5cm}R{3.4cm}R{6.0cm}R{3.0cm}@{}}
-\toprule
- & Model object & Empirical counterpart & Verdict \\
-\midrule
-H1: Common deterioration & Both ratings fall in the shock (Proposition~\ref{prop:common}) & $\beta_1 < 0$ in all 24 cells, $p = 0.098$ in Panel B, column (3). $\beta_1 + \beta_3 = -0.112$ (point estimate). LP sides $-0.0436$ and $-0.0437$ at $h = 0$, both 1\% & Consistent (associations, with $\beta_1$ imprecise in Panel B) \\[3pt]
-H2:  Differential incorporation & Green rating falls by more (Proposition~\ref{prop:diff}) & $\beta_3 = -0.068$ (SE 0.017), 1\%. Gap coefficient $-0.035$ (SE 0.011), 1\% & Supported \\[3pt]
-H3: Temporary differential & Gap opens, then converges to zero (Proposition~\ref{prop:rating convergence}) & LP gap $-0.0176$ ($h = 1$), $-0.0229$ ($h = 2$), $-0.0070$ ($h = 3$). $+0.0207$ at $h = 4$ lies outside the window. Lags one to three significant, lag 4 fades & Supported within $h = 0$ to $3$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-What the evidence does not separate is the channel behind H2. The model derives the differential from the precision of the bond-specific signal, and the estimates are consistent with that mechanism. They are also consistent with the incremental-exposure channel, which the model admits as an extension, and with a refinancing or investor-clientele channel. All three predict a negative interaction and differ in what they predict for the cumulative path and the cross-section of pairs. Two caveats, both noted in \autoref{sec:model_predict}, apply. First, the model's predictions are local comparative statics in a continuous shock, whereas the treatment is a lagged binary state, so the comparison concerns signs and ordering rather than magnitudes. Second, the model has a permanent shock and no recovery, so it is silent on the rise of both paths beyond the informative window. We take up the channels, and the tests that would tell them apart, in \autoref{sec:discussion}.
-
 % ===== NUMBER SOURCE TABLE =====
 % --- 6.1 Unmatched evidence ---
 % 18,065 | Table 2 Panel A col (1) Observations (ledger L25)
@@ -298,9 +265,6 @@ What the evidence does not separate is the channel behind H2. The model derives 
 % A&I gap panel coincides point for point | ledger L765
 % lag-order robustness h=1 -0.021/-0.019/-0.018; h=2 -0.023/-0.024/-0.023 | ledger L760
 % side-minus-side -0.022 vs gap -0.007 at h=3 | ledger L766
-% --- 6.6 Model reading ---
-% all numbers repeated from the entries above (Table 4 col (3) Panel B; Table 3 col (1) Panel B; Tables 6-7)
-% "permanent shock, no recovery"; "local derivative vs lagged binary state" | THEORY_MODEL_VERIFICATION.md section 三 bridging notes
 % ===== CITATION TABLE =====
 % (autor_outsourcing_2003 is cited for the lead-lag design in 05_strategy.tex at eq:pt; not re-cited here)
 % larcker_wheres_2020 | same-issuer pair design used as the template for the pseudo-pair placebo | references.bib abstract ("Comparing green securities to nearly identical securities issued ... by the same issuers")
