@@ -359,9 +359,9 @@ The second term is the baseline gap in Eq.~\eqref{appC:func15}, which closes in 
 The rating divergence induced by the information precision channel is therefore temporary in both cases, whereas the difference in incremental risk exposure leaves a persistent rating gap.
 
 % -----------------------------------------------------------------
-% Appendix C: Abadie-Imbens bias correction (Section 5.2)
+% Appendix C: Abadie--Imbens bias correction (Section 5.2)
 % -----------------------------------------------------------------
-\section{Abadie-Imbens Bias Correction}
+\section{Abadie--Imbens Bias Correction}
 \label{app:bias_correction}
 
 The asymptotic bias correction of \cite{abadie_bias-corrected_2011} described in Section~\ref{sec:matching} proceeds in two steps. First, we regress the ratings of the matched conventional bonds on bond characteristics, 
@@ -374,7 +374,7 @@ Y_{jt} = \mathbf{x}_{j}^{\prime}\boldsymbol{\pi} +
          \varepsilon_{jt},
          \qquad G_j=0,
 \end{equation}
-where $Y_{jt}$ is the numeric rating of conventional bond $j$ in quarter $t$, $\mathbf{x}_{j}$ contains the four continuous characteristics and the issue year, $\mathbf{B}_{j}$ contains the seven contractual flags, $\lambda_t$ are quarter fixed effects, and $G_j$ is the green indicator, so $G_j=0$ restricts the estimation to conventional bonds.  
+where $Y_{jt}$ is the numeric rating of conventional bond $j$ in quarter $t$, $\mathbf{x}_{j}$ contains the four continuous characteristics and the issue year, $\mathbf{B}_{j}$ contains the seven contractual terms, $\lambda_t$ are quarter fixed effects, and $G_j$ is the green indicator, so $G_j=0$ restricts the estimation to conventional bonds.  
 
 Second, we use the fitted rating from \autoref{eq:ai_outcome_model}, denoted by $\widehat{\mu}_0(\cdot)$, to compute the adjusted rating of the conventional bond $j^{*}(i)$ matched to green bond $i$ as
 \begin{equation}

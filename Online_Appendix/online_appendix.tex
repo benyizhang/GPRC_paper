@@ -26,7 +26,7 @@
 \section{Data and Sample Construction}
 % =============================================================================
 \subsection*{Downgrade likelihood of green and conventional bonds}
-Figure~5 in the \textbf{Section 4 Data and Sample Construction} compares the downgrade likelihood of green and conventional bonds within the same credit obligor over the 60 months following the initial rating of the green bonds. Table~\ref{tab:downgrade_share} supplements this comparison by reporting the share of downgraded green and conventional bonds in each calendar year. The table covers the years from 2015 to 2025 and also shows the number of green bonds (GB) and conventional bonds (CB) behind each share.
+Figure~5 in \textbf{Section 4 Data and Sample Construction} compares the downgrade likelihood of green and conventional bonds within the same credit obligor over the 60 months following the initial rating of the green bonds. Table~\ref{tab:downgrade_share} supplements this comparison by reporting the share of downgraded green and conventional bonds in each calendar year. The table covers the years from 2015 to 2025 and also shows the number of green bonds (GB) and conventional bonds (CB) behind each share.
 
 \begin{table}[htbp]
     \centering
@@ -186,7 +186,7 @@ Government debt/GDP & 8.84 & 75.25 & 65.55 & 258.89 & 47.11 & 1.55 & 3.59 & 1,17
 \label{sec:diagnostics}
 
 \subsection*{Weighted standardised Euclidean matching}
-The paper selects the matched conventional bond by the Mahalanobis distance (Section~5.2 of the paper). Because the nearest neighbour may depend on the distance, we repeat the matching with a weighted standardised Euclidean distance. Only the distance changes. The candidates remain the conventional bonds of the same credit obligor that match the green bond exactly on the seven contractual flags and satisfy the three-year caliper, and we again select one nearest neighbour for each green bond with replacement. For green bond $i$ and candidate $j$, the weighted standardised Euclidean distance is
+The paper selects the matched conventional bond by the Mahalanobis distance (Section~5.2 of the paper). Because the nearest neighbour may depend on the distance, we repeat the matching with a weighted standardised Euclidean distance. Only the distance changes. The candidates remain the conventional bonds of the same credit obligor that match the green bond exactly on the seven contractual terms and satisfy the three-year caliper, and we again select one nearest neighbour for each green bond with replacement. For green bond $i$ and candidate $j$, the weighted standardised Euclidean distance is
 \begin{equation*}
 d_E(i,j)^2
 =
@@ -196,7 +196,7 @@ w_k\left(\frac{x_{ik}-x_{jk}}{s_k}\right)^2,
 where $x_{ik}$ is the value of continuous characteristic $k$ for bond $i$, $s_k$ is the standard deviation of characteristic $k$ over the full bond-level matching pool, and $w_k$ is the weight of characteristic $k$. Years to maturity, log issuance amount, and coupon rate receive a weight of 1, and issue price receives a weight of 0.5. Compared with the Mahalanobis distance, this distance ignores the correlations among the four continuous characteristics and gives issue price half the weight of the other three. The procedure again yields 908 matched pairs, and 96.6\% of the green bonds keep the same matched conventional bond as under the Mahalanobis distance.
 
 \subsection*{Matching diagnostics}
-Figure~\ref{fig:balance} compares the green bonds with the matched conventional bonds under both distances. We examine the eleven bond characteristics that enter the matching, the four continuous characteristics and the seven contractual flags, and we also show the issue year. Panel~A plots the absolute standardised mean difference (SMD) of each characteristic before and after matching. For characteristic $k$,
+Figure~\ref{fig:balance} compares the green bonds with the matched conventional bonds under both distances. We examine the 11 bond characteristics that enter the matching, the four continuous characteristics and the seven contractual terms, and we also show the issue year. Panel~A plots the absolute standardised mean difference (SMD) of each characteristic before and after matching. For characteristic $k$,
 \begin{equation*}
 \mathrm{SMD}_k = \frac{\bar X_{G,k}-\bar X_{C,k}} {\sqrt{(s^2_{G,k}+s^2_{C,k})/2}},
 \end{equation*}
@@ -216,9 +216,9 @@ where $\bar X_{G,k}$ and $\bar X_{C,k}$ are the means and $s^2_{G,k}$ and $s^2_{
     \includegraphics[width=0.8\linewidth]{figures/online_appendix/bal_tost_2x2.pdf}
 \end{figure}
 
-Both matched samples are balanced. After matching, the largest absolute SMD across the eleven characteristics is 0.015 under the Mahalanobis distance and 0.016 under the weighted standardised Euclidean distance. In Panel~B, the 90\% confidence interval of each of the eleven characteristics lies within the equivalence region under both distances. A logit regression of the green indicator on the eleven characteristics also fails to separate the two bond types, with a likelihood-ratio statistic of $\chi^2(11)=0.447$ ($p=1.000$) under the Mahalanobis distance and $\chi^2(11)=0.473$ ($p=1.000$) under the weighted standardised Euclidean distance.
+Both matched samples are balanced. After matching, the largest absolute SMD across the 11 characteristics is 0.015 under the Mahalanobis distance and 0.016 under the weighted standardised Euclidean distance. In Panel~B, the 90\% confidence interval of each of the 11 characteristics lies within the equivalence region under both distances. A logit regression of the green indicator on the 11 characteristics also fails to separate the two bond types, with a likelihood-ratio statistic of $\chi^2(11)=0.447$ ($p=1.000$) under the Mahalanobis distance and $\chi^2(11)=0.473$ ($p=1.000$) under the weighted standardised Euclidean distance.
 
-Issue year is not among the eleven characteristics, because it enters the matching only through the three-year caliper. Within a pair, the green bond is on average issued later than the matched conventional bond, and issue year is the one characteristic that lies outside the equivalence region in Panel~B. The pseudo-pair and placebo tests in Section~6 of the paper address this difference. The bias-corrected sample contains the same pairs as the Mahalanobis sample, so its balance is the same.
+Issue year is not among the 11 characteristics, because it enters the matching only through the three-year caliper. Within a pair, the green bond is on average issued later than the matched conventional bond, and issue year is the one characteristic that lies outside the equivalence region in Panel~B. The pseudo-pair and placebo tests in Section~6 of the paper address this difference. The bias-corrected sample contains the same pairs as the Mahalanobis sample, so its balance is the same.
 
 % =============================================================================
 \section{Regression Results with Quarterly Smoothed Country-Level Controls}
