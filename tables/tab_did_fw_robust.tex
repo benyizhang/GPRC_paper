@@ -1,5 +1,5 @@
 \begin{table}[htbp]\centering
-\caption{DiD validation: parallel trends, dynamics, randomisation inference, and placebo outcomes (matched full sample)}
+\caption{DiD validation: parallel trends, dynamics, randomisation inference, placebo outcomes, and the estimator of de Chaisemartin and D'Haultf\oe uille (matched full sample)}
 \label{tab:did_fw_robust}
 \begin{threeparttable}
 \footnotesize
@@ -54,10 +54,23 @@ coupon & 0.169 & 0.186 & putable dummy & 0.769 & 0.771 \\
 log amount issued & 0.562 & 0.589 & straight dummy & 0.544 & 0.524 \\
 issue price & 0.797 & 0.840 & \textbf{rating (positive control)} & 0.000 & 0.000 \\
 maturity at issue & 0.431 & 0.436 & & & \\
+\midrule
+\end{tabular*}\par\nointerlineskip
+
+% Panel E
+\begin{tabular*}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}@{\extracolsep{\fill}}>{\centering\arraybackslash}p{1.75cm}>{\centering\arraybackslash}p{1.75cm}>{\centering\arraybackslash}p{1.75cm}>{\centering\arraybackslash}p{1.75cm}>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{2.8cm}@{}}
+\multicolumn{7}{@{}p{\linewidth}@{}}{\textbf{Panel E: Estimator of de Chaisemartin and D'Haultf\oe uille (within-pair rating gap, one to four quarters after a change of overhang status)}} \\[2pt]
+Clustered by & 1 quarter & 2 quarters & 3 quarters & 4 quarters & Average total & Parallel trends $p$ \\
+\quad Sector & $-0.041$$^{**}$ & $-0.019$ & $-0.122$$^{***}$ & $-0.094$$^{***}$ & $-0.103$$^{***}$ & 0.282 \\
+ & (0.017) & (0.031) & (0.044) & (0.026) & (0.035) & \\
+\quad Credit obligor & $-0.041$$^{**}$ & $-0.019$ & $-0.122$$^{**}$ & $-0.094$$^{**}$ & $-0.103$$^{**}$ & 0.443 \\
+ & (0.019) & (0.031) & (0.060) & (0.044) & (0.050) & \\
+\quad Country & $-0.041$$^{***}$ & $-0.019$ & $-0.122$$^{*}$ & $-0.094$$^{**}$ & $-0.103$$^{***}$ & 0.433 \\
+ & (0.016) & (0.015) & (0.063) & (0.038) & (0.039) & \\
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\footnotesize
-\item Notes: all panels use the matched full sample with all control variables at $t-1$ and credit-obligor and quarter fixed effects. Panel A reports the coefficients on the interactions of the green indicator with the indicators for two, three and four quarters before a treated quarter, under sector$\times$country$\times$quarter clustering, and the joint $p$-value of the three under each clustering scheme of the main tables. Panel B reports the interactions zero to four quarters after a treated quarter and their sum, with a delta-method standard error. Panel C.1 re-estimates the interaction on pseudo pairs formed from conventional bonds only, with the later-issued bond labelled pseudo-green. Panel C.2 reports randomisation $p$-values from 5{,}000 draws that reassign GPRC overhang across countries within each quarter. Panel D reports the $p$-value of the interaction when each pre-determined bond characteristic in turn is the dependent variable, with the rating itself as a positive control. Standard errors in parentheses are cluster-robust. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
+\item Notes: all panels use the matched full sample with all control variables at $t-1$, and Panels A to D include credit-obligor and quarter fixed effects unless the row label states otherwise. Panel A reports the coefficients on the interactions of the green indicator with the indicators for two, three and four quarters before a treated quarter, under sector$\times$country$\times$quarter clustering, and the joint $p$-value of the three under each clustering scheme of the main tables. Panel B reports the interactions zero to four quarters after a treated quarter and their sum, with a delta-method standard error. Panel C.1 re-estimates the interaction on pseudo pairs formed from conventional bonds only, with the later-issued bond labelled pseudo-green. Panel C.2 reports randomisation $p$-values from 5{,}000 draws that reassign GPRC overhang across countries within each quarter. Panel D reports the $p$-value of the interaction when each pre-determined bond characteristic in turn is the dependent variable, with the rating itself as a positive control. Panel E reports the estimator of de Chaisemartin and D'Haultf\oe uille for the within-pair rating gap (8{,}812 pair-quarters), with the joint $p$-value of its parallel trends test over three quarters before the change in the last column. Standard errors in parentheses are cluster-robust. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
