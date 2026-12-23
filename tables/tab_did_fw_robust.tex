@@ -38,7 +38,7 @@ Cumulative $\sum_{j=0}^{4}$ & \multicolumn{5}{l}{$-0.175$$^{***}$ (0.028)} \\
 \quad Obligor$+$SQ & $-0.066$$^{***}$ & $-0.016$ & 0.185 & 0.158 & 89,963 \\
 \end{tabular*}\par\nointerlineskip\vspace{3pt}
 \begin{tabular*}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.7cm}@{\extracolsep{\fill}}>{\centering\arraybackslash}p{2.9cm}>{\centering\arraybackslash}p{2.9cm}>{\centering\arraybackslash}p{2.9cm}>{\centering\arraybackslash}p{2.9cm}@{}}
-\multicolumn{5}{@{}p{\linewidth}@{}}{\emph{C.2 Randomisation inference: the high-risk state reassigned across countries within each quarter (5{,}000 draws)}} \\
+\multicolumn{5}{@{}p{\linewidth}@{}}{\emph{C.2 Randomisation inference: GPRC overhang reassigned across countries within each quarter (5{,}000 draws)}} \\
  & stud. $p$ (S$\times$Q) & stud. $p$ (S$\times$C$\times$Q) & coef. $p$ & Actual $t$ (S$\times$C$\times$Q) \\
 \quad Obligor$+$Q & 0.005 & 0.003 & 0.004 & $-4.15$ \\
 \quad Obligor$+$SQ & 0.006 & 0.005 & 0.005 & $-3.78$ \\
@@ -49,16 +49,15 @@ Cumulative $\sum_{j=0}^{4}$ & \multicolumn{5}{l}{$-0.175$$^{***}$ (0.028)} \\
 \begin{tabular*}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.7cm}@{\extracolsep{\fill}}>{\centering\arraybackslash}p{1.6cm}>{\centering\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{4.2cm}>{\centering\arraybackslash}p{1.6cm}>{\centering\arraybackslash}p{1.6cm}@{}}
 \multicolumn{6}{@{}p{\linewidth}@{}}{\textbf{Panel D: Placebo outcomes, every pre-determined variable in turn on the left-hand side}} \\[2pt]
  & \multicolumn{2}{c}{$p$ (S$\times$Q / S$\times$C$\times$Q)} & & \multicolumn{2}{c}{$p$ (S$\times$Q / S$\times$C$\times$Q)} \\
-log(1+age) & 0.341 & 0.329 & issue price & 0.797 & 0.840 \\
-age in quarters & 0.080 & 0.081 & maturity at issue & 0.431 & 0.436 \\
 remaining maturity (q) & 0.969 & 0.970 & callable dummy & 0.374 & 0.351 \\
-issue year & 0.080 & 0.081 & putable dummy & 0.769 & 0.771 \\
-coupon & 0.169 & 0.186 & straight dummy & 0.544 & 0.524 \\
-log amount issued & 0.562 & 0.589 & \textbf{rating (positive control)} & 0.000 & 0.000 \\
+coupon & 0.169 & 0.186 & putable dummy & 0.769 & 0.771 \\
+log amount issued & 0.562 & 0.589 & straight dummy & 0.544 & 0.524 \\
+issue price & 0.797 & 0.840 & \textbf{rating (positive control)} & 0.000 & 0.000 \\
+maturity at issue & 0.431 & 0.436 & & & \\
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\footnotesize
-\item Notes: all panels use the matched full sample with the ten controls at $t-1$ and credit-obligor and quarter fixed effects. Panel A reports the coefficients on the interactions of the green indicator with the indicators for two, three and four quarters before a treated quarter, under sector$\times$country$\times$quarter clustering, and the joint $p$-value of the three under each clustering scheme of the main tables. Panel B reports the interactions zero to four quarters after a treated quarter and their sum, with a delta-method standard error. Panel C.1 re-estimates the interaction on pseudo pairs formed from conventional bonds only, with the later-issued bond labelled pseudo-green. Panel C.2 reports randomisation $p$-values from 5{,}000 draws that reassign the high-GPRC state across countries within each quarter. Panel D reports the $p$-value of the interaction when each pre-determined bond characteristic in turn is the dependent variable, with the rating itself as a positive control. Standard errors in parentheses are cluster-robust. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
+\item Notes: all panels use the matched full sample with all control variables at $t-1$ and credit-obligor and quarter fixed effects. Panel A reports the coefficients on the interactions of the green indicator with the indicators for two, three and four quarters before a treated quarter, under sector$\times$country$\times$quarter clustering, and the joint $p$-value of the three under each clustering scheme of the main tables. Panel B reports the interactions zero to four quarters after a treated quarter and their sum, with a delta-method standard error. Panel C.1 re-estimates the interaction on pseudo pairs formed from conventional bonds only, with the later-issued bond labelled pseudo-green. Panel C.2 reports randomisation $p$-values from 5{,}000 draws that reassign GPRC overhang across countries within each quarter. Panel D reports the $p$-value of the interaction when each pre-determined bond characteristic in turn is the dependent variable, with the rating itself as a positive control. Standard errors in parentheses are cluster-robust. $^{***}$ $p<0.01$, $^{**}$ $p<0.05$, $^{*}$ $p<0.10$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

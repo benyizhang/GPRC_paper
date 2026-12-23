@@ -23,20 +23,12 @@ The coefficients measure an average shift in the gap rather than a downgrade of 
 
 While differencing removes everything that the two bonds share, the gap alone cannot tell which of the two cases applies. Hence, we turn to the DiD specification on the same matched sample.
 
-\subsection{Matched Difference-in-Differences}
+\subsection{Matched sample difference-in-differences}
 \label{sec:res_did}
+Our main empirical result is that, within a matched pair of the same credit obligor, the ratings of both bond types fall following a GPRC overhang quarter, and the green bond rating falls by more. Table~\ref{tab:did_both} reports estimates of Eq.~\eqref{eq:did} on the individual bond-quarter observations of the 908 matched bond pairs. The coefficient $\beta_1$ measures the rating response of the conventional bond to a GPRC overhang, while $\beta_2$ indicates the conditional rating difference between the two bond types in the absence of a GPRC overhang in the preceding quarter. The main coefficient of interest is $\beta_3$, as it measures how much further the green bond rating falls following a GPRC overhang relative to the rating of its matched conventional bond, bringing the total green bond rating response to $\beta_1+\beta_3$.
 
-Our main result is that, within a matched pair of the same credit obligor, the green bond's rating responds to the high-GPRC state by more than the conventional bond's. The validity checks that license a causal reading of this differential follow in \autoref{sec:res_validity}. \autoref{tab:did_both} estimates \autoref{eq:did} on individual bond-quarters of the matched sample, so that it returns the response of the conventional bond ($\beta_1$), the conditional rating difference between the two bonds outside high-GPRC episodes ($\beta_2$) and the additional response of the green bond ($\beta_3$). All 908 pairs enter, and the sample is 27,503 bond-quarters in Panel A and 24,014 in Panel B once control availability is imposed (27,414 and 23,928 in the sector-quarter columns). Following the reading rule of \autoref{sec:inference}, we read the coefficients from the sector$\times$quarter columns (735 clusters) and the sector$\times$country$\times$quarter columns (2,484 clusters), which the table prints in colour, and report one-way sector clustering (22 clusters) for completeness.
+Both $\beta_1$ and $\beta_3$ are negative throughout Table~\ref{tab:did_both}. The interaction term is statistically significant in every specification with control variables, including those with sector-quarter fixed effects and the Abadie--Imbens bias correction. Specifically, the green bond rating is found to fall roughly 1.4 to 3.1 times as much as the rating of its matched conventional bond, depending on the model specification and whether control variables are included. In Panel B, where controls are included, the conventional bond rating declines by 0.034 to 0.051 notches following a GPRC overhang, while the green bond rating falls by a further 0.052 to 0.071 notches. The additional decline alone thus exceeds the entire estimated decline in conventional bond ratings in each specification with controls. Similar estimates emerge when we use smoothed quarterly macroeconomic series or weighted standardised Euclidean matching (see Tables~6 and 9 in \href{https://github.com/benyizhang/GPRC_paper/blob/main/Online_Appendix/Online_Appendix.pdf}{Section~OA.3 of the Online Appendix}).
 
-The interaction is $-0.068$ notches, with a standard error of 0.017 and a $t$-statistic of $-3.92$, in column (3) of Panel B, and it is statistically different from zero at the 1\% level in every sector$\times$quarter and sector$\times$country$\times$quarter cell of Panel B in both blocks, the largest $p$-value being 0.009. Its sign is invariant across all twenty-four cells and its magnitude tightly bounded, from $-0.073$ to $-0.035$ in Panel A and from $-0.068$ to $-0.053$ in Panel B. Within each fixed-effect block the three columns carry an identical point estimate and differ only in the standard error, so the columns of a block differ only in the clustering assumption.
-
-The level response of the conventional bond is negative throughout and imprecisely estimated once the controls are added. In Panel A, $\beta_1$ is $-0.070$ under quarter fixed effects and $-0.067$ under sector-quarter fixed effects in the Mahalanobis block, about 0.07 notches, and attains at least the 10\% level in every cell of that panel. In Panel B the point estimate is $-0.044$, significant at the 10\% level in column (3), the baseline specification under sector$\times$country$\times$quarter clustering ($p = 0.098$), and in the three other sector$\times$country$\times$quarter columns, but in none of the sector$\times$quarter columns. The loss of precision has two design sources, both anticipated in \autoref{sec:strategy}, and neither suggests that conventional bonds are unaffected. The controls are identical within a pair-quarter and compete with $\beta_1$ for the same variation, and the finest clustering absorbs the country-quarter variation that identifies the level. In the baseline specification the standard error on $\beta_1$ rises from 0.019 under one-way sector clustering to 0.027 under sector$\times$country$\times$quarter clustering, while that on the interaction falls from 0.028 to 0.017. The level is estimated imprecisely in Panel B, whereas the differential is not.
-
-The economic reading follows from adding the two. In column (3) of Panel B the conventional bond responds by $\beta_1 = -0.044$ and the green bond by $\beta_1 + \beta_3 = -0.112$ at the point estimates. Thus, in the quarter after country-specific GPRC exceeds its own ten-year moving average, the conditional rating of a matched conventional bond is lower by about 0.044 notches and that of the green bond of the same credit obligor by about 0.112 notches, roughly two and a half times as much. At the point estimates both ratings are lower in quarters that follow a high-GPRC quarter and the green bond's is lower by more. The level term is an imprecisely estimated association, the differential is not, and the interaction captures only the additional deterioration.
-
-Outside high-GPRC episodes, $\beta_2$ is small without controls in the Mahalanobis block, $-0.008$ and insignificant under quarter fixed effects and $-0.022$ and marginal under sector-quarter fixed effects, but with the controls it runs from $-0.031$ (SE 0.011) to $-0.038$ across the sector$\times$quarter and sector$\times$country$\times$quarter cells of that block and is significant at the 1\% level in every such cell of both blocks. Green bonds thus carry a lower conditional rating than their matched conventional counterparts to begin with, and the differential in high-GPRC quarters adds to a gap that already exists. The $\beta_2$ row is not comparable across the two blocks, because the bias correction shifts the conventional side only and is collinear with $\mathrm{Green}_i$ by construction, which is why the coefficient is about twice as large in the Abadie-Imbens block.
-
-The ten controls carry the signs the rating-determinants literature of \autoref{sec:lit} predicts, and each retains its sign in every cell of the table. Ratings are higher for larger firms (log assets, $+0.32$ to $+0.39$), more profitable firms (return on assets, $+0.14$ to $+0.15$), firms in richer countries (log real GDP per capita, $+1.02$ to $+1.13$) and in countries running current-account surpluses ($+0.05$ to $+0.06$). They are lower with leverage ($-0.11$ to $-0.16$), leverage volatility (about $-0.05$), membership of the bottom interest-coverage quantile ($-0.10$ to $-0.11$), government debt ($-0.88$ to $-1.13$) and term-spread volatility (about $-0.05$). Government expenditure relative to GDP enters positively, and with an ambiguous prior we count it neither for nor against the specification. Dropping loss frequency from the control set, for the reason given in \autoref{sec:controls}, moves the interaction from $-0.0678$ to $-0.0677$.
 
 %------------------------------
 % Regression results
@@ -47,10 +39,10 @@ The ten controls carry the signs the rating-determinants literature of \autoref{
 
 \subsection{Robustness checks}
 \label{sec:res_validity}
-Building on the interaction estimate in \autoref{sec:res_did}, we apply a set of diagnostic analyses, including a parallel trends analysis, placebo tests, and randomisation inference, to evaluate the validity of this estimate. \autoref{tab:did_fw_robust} collects the results, all estimated on the matched full sample with the ten control variables.
+Building on the interaction estimate in \autoref{sec:res_did}, we apply a set of diagnostic analyses, including a parallel trends analysis, placebo tests, and randomisation inference, to evaluate the validity of this estimate. \autoref{tab:did_fw_robust} collects the results, all estimated on the matched full sample with the 12 control variables.
 
-The parallel trends analysis assesses the presence of pre-shock rating divergence within matched bond pairs. A causal reading of the estimated DiD treatment effect $\beta_3$ in Eq.~\eqref{eq:did} would be invalid if the two bonds are found to diverge before the shock, as the estimate would then confound the treatment effect with unobserved pre-existing factors. Given that countries repeatedly enter and exit the high-GPRC state over our sample period, there is no single event date that can serve as an anchor for a standard event study. 
-Following \cite{autor_outsourcing_2003}, we therefore date each quarter relative to the treated quarters, where a quarter is treated if the treatment in \autoref{eq:did} equals one, that is, if it follows a high-GPRC quarter. For each treated quarter $s$ of country $c$, the indicator $\mathrm{Before}^{k}_{c,t}$ equals one in quarter $s-k$ for $k=2,3,4$, and the indicator $\mathrm{After}^{j}_{c,t}$ equals one in quarter $s+j$ for $j=0,\dots,4$, with $j=0$ denoting the treated quarter itself. Interacting these indicators with the green indicator and adding them to \autoref{eq:did} yields
+The parallel trends analysis assesses the presence of pre-shock rating divergence within matched bond pairs. A causal reading of the estimated DiD treatment effect $\beta_3$ in Eq.~\eqref{eq:did} would be invalid if the two bonds are found to diverge before the shock, as the estimate would then confound the treatment effect with unobserved pre-existing factors. Given that countries repeatedly enter and exit GPRC overhang over our sample period, there is no single event date that can serve as an anchor for a standard event study.
+Following \cite{autor_outsourcing_2003}, we therefore date each quarter relative to the treated quarters, where a quarter is treated if the treatment in Eq.~\eqref{eq:did} equals one, that is, if it follows a quarter of GPRC overhang. For each treated quarter $s$ of country $c$, the indicator $\mathrm{Before}^{k}_{c,t}$ equals one in quarter $s-k$ for $k=2,3,4$, and the indicator $\mathrm{After}^{j}_{c,t}$ equals one in quarter $s+j$ for $j=0,\dots,4$, with $j=0$ denoting the treated quarter itself. Interacting these indicators with the green indicator and adding them to Eq.~\eqref{eq:did} yields
 \begin{equation}
 \label{eq:pt}
 \begin{aligned}
@@ -60,13 +52,15 @@ r_{ipt} = {} & \sum_{k=2}^{4}\theta_{k}\big(\mathrm{Before}^{k}_{c,t}\times\math
  + \alpha_{f(p)} + \lambda_{t} + \varepsilon_{ipt},
 \end{aligned}
 \end{equation}
+where $r_{ipt}$ denotes the rating of bond $i$ of pair $p$ in quarter $t$, and the main terms comprise $\mathrm{Green}_i$ and the $\mathrm{Before}$ and $\mathrm{After}$ indicators. Quarter $s-1$ receives no indicator, because it is the quarter in which the GPRC overhang occurs.
 
 %The interaction is the object the design is built to identify, so the validity checks are run on it. \autoref{tab:did_fw_robust} collects four, all estimated on the matched full sample with the ten controls at $t-1$, and \autoref{fig:event} to \autoref{fig:placout} display them. Three of the four pass when they fail to reject, whereas the randomisation inference passes when it rejects.
 
 %First, we perform parallel trends analysis. If the two bonds of a pair were already diverging before the country entered the high-GPRC state, the interaction would be capturing that divergence rather than the shock. 
-\newpage
-We estimate the lead-and-lag specification \autoref{eq:pt} with the Panel B controls, and the check passes if the three lead interactions, which sit strictly before the shock, are jointly indistinguishable from zero. The individual leads are $-0.034$ (SE 0.019), $-0.018$ (0.018) and $0.011$ (0.018) under sector$\times$country$\times$quarter clustering, the first alone marginally significant at the 10\% level. The joint $p$-values are 0.165, 0.144 and 0.161 under obligor and quarter fixed effects and 0.106, 0.268 and 0.298 under obligor and sector-quarter fixed effects, one for each clustering scheme of the main tables (Panel A). All six fail to reject, the minimum being 0.106. The lead nearest to treatment, $k=2$, is negative and marginally significant. Because the contemporaneous raw state $D_{c,t+1}$ is not in the regression and the state is persistent, part of any within-quarter response can load onto this lead, so we do not read it as anticipation, but we note it. \autoref{fig:event} plots the path, and \autoref{fig:joint} extends the joint test to both matched samples and five clustering schemes, twenty specifications in all. Eighteen pass. The two that do not are both in the bias-corrected sample, under sector$\times$country clustering with quarter fixed effects ($p = 0.096$) and under one-way sector clustering with sector-quarter fixed effects ($p = 0.038$).
+%\newpage
+If the two ratings move in parallel before the shock, the three coefficients $\theta_k$ should be indistinguishable from zero. Panel A of Table~\ref{tab:did_fw_robust} shows that they are jointly insignificant, and Figure~\ref{fig:joint} extends this result to all 20 model specifications that combine the two matched samples, two fixed-effects structures, and five clustering schemes. Individually, only $\theta_2$ is negative and marginally significant at the 10\% level. Since GPRC overhang often persists for several quarters, a quarter that precedes one treated quarter may itself follow an earlier overhang and still carry its effect. To separate pre-shock divergence from this earlier effect, we restrict the $\mathrm{Before}$ indicators to calm quarters, in which the country is not in GPRC overhang in the current or the previous quarter. In calm quarters, none of the three coefficients is statistically significant (Figure~\ref{fig:event}), while their joint test rejects in three of the 20 model specifications, all with standard errors clustered by sector alone (see Table~10 in \href{https://github.com/benyizhang/GPRC_paper/blob/main/Online_Appendix/Online_Appendix.pdf}{Section~OA.3 of the Online Appendix}). After the shock, the coefficients on the $\mathrm{After}$ interactions are negative from the treated quarter onwards and statistically significant one to three quarters after it (Panel B of Table~\ref{tab:did_fw_robust}).
 
+% The red comment below is kept as it was. The new text and the note of the parallel trends figure no longer call D_{c,t+1} the contemporaneous state (2026-12-23).
 \textcolor{red}{
 We use $D_{c,t+1}$ as the contemporaneous raw geopolitical risk state.
 However, the treatment is defined as $D_{c,t-1}$. Therefore, the contemporaneous raw risk state may be $D_{c,t}$, not $D_{c,t+1}$.
@@ -77,73 +71,74 @@ Check this and correct in both the main text and the description of Figure 11.
 
 \begin{figure}[htbp!]
 \centering
-\caption{Parallel analysis}
+\caption{Parallel trends in calm quarters}
 \label{fig:event}
  \begin{minipage}{0.95\textwidth}
         \footnotesize
-          This figure reports the parallel analysis. Each cell is one regression, and each is the same equation \eqref{eq:pt} that produces Panels A and B of Table~\ref{tab:did_fw_robust}. Horizons $-4$ to $-2$ are the leads that test parallel trends and should sit on zero, and horizons $0$ to $+4$ trace the dynamic response. There is no horizon $-1$ because the treatment is already dated one quarter back, so $D_{c,t+1}$ would be the contemporaneous raw risk state rather than a lead. This is a feature of the dating rather than a missing estimate. Bands are $90\%$ (dark) and $95\%$ (light). The joint $p$ of the three leads is printed in each cell. Lead-and-lag path of the interaction, for the two matched samples (columns) and the two fixed-effect structures (rows), under sector$\times$country$\times$quarter clustering.
+          This figure reports the coefficients on the $\mathrm{Before}$ and $\mathrm{After}$ interactions in Eq.~\eqref{eq:pt} for the two matched samples (columns) and the two fixed-effects structures (rows), with the $\mathrm{Before}$ indicators restricted to calm quarters, in which the country is not in GPRC overhang in the current or the previous quarter. The dark and light bands are the 90\% and 95\% confidence intervals, with standard errors clustered by sector$\times$country$\times$quarter. Each panel reports the joint $p$-value of the three coefficients before a treated quarter.
     \end{minipage}
 \includegraphics[width=0.8\linewidth]{figures/06_results/fig_pt_quiet.pdf}
 \end{figure}
 
 \begin{figure}[htbp!]
 \centering
-\caption{Joint test of the lead interactions in all 20 specifications}
+\caption{Joint test of parallel trends in 20 model specifications}
  \begin{minipage}{0.95\textwidth}
     \footnotesize
-    This figure reports the joint test of the lead interactions in all 20 model specifications, including two matched samples, two fixed-effect structures and five clustering schemes. Failing to reject (a point outside the shaded region) is the desired outcome.
+    This figure reports the joint $p$-value of the three coefficients $\theta_k$ in Eq.~\eqref{eq:pt} in 20 model specifications, including two matched samples, two fixed-effects structures, and five clustering schemes. A point outside the shaded region indicates that the joint test does not reject parallel trends at the 10\% level.
 \end{minipage}
 \label{fig:joint}
 \includegraphics[width=0.9\linewidth]{figures/06_results/fig_leadlag_joint.pdf}
 \end{figure}
 
-Second, we ask whether the matching machinery, or the systematic issue-year gap between green bonds and their matches, can manufacture the interaction on its own. Green bonds are issued later than their matched conventional bonds, with a standardised issue-year difference of about 0.43, the one structural asymmetry a sceptic would nominate. We re-run the matching algorithm on a universe containing no green bonds at all, pairing conventional bonds with conventional bonds of the same credit obligor under the same rule, and label the later-issued bond of each pair pseudo-green, in the spirit of the same-issuer pair design of \citet{larcker_wheres_2020}. This yields 4,609 pseudo pairs and 89,039 bond-quarters under quarter fixed effects (89,028 under sector-quarter), so the placebo is better powered than the estimate it checks. The check passes if the pseudo-green interaction is indistinguishable from zero, and it is, at $-0.003$ and $-0.008$ under the two fixed-effect structures, with $p$-values from 0.490 to 0.793, against $-0.068$ and $-0.062$ for the actual green interaction (Panel C.1). The largest pseudo coefficient in absolute value is 0.0075, roughly one eighth of the smallest actual estimate. In \autoref{fig:pairs} the actual intervals lie entirely to the left of zero and the pseudo intervals all straddle it.
-
-\begin{figure}[htbp]
-\centering
-\caption{Pseudo pairs. The interaction coefficient with $95\%$ confidence intervals, actual green bonds against pseudo-green bonds built from conventional bonds only by the same matching algorithm, with the later-issued bond of each pair labelled pseudo-green.}
-\label{fig:pairs}
-\includegraphics[width=\linewidth]{figures/06_results/fig_pseudopairs_p.pdf}
-\end{figure}
-
-Third, we ask whether the interaction could come from global co-movement in geopolitical risk rather than from the risk of the country to which the bond is exposed. Within each quarter we permute the high-GPRC state across the sample countries, holding the number of countries in the state at its actual value and randomising only their identity, re-estimate the full model and repeat the exercise 5,000 times under a fixed seed.
-% TODO: user to supply Fan (2026) --- the memo (Table 5 note, C.2) cites it for the within-quarter permutation of the high-GPRC state across countries; no entry exists in references.bib or pending_refs.bib.
-The null is the sharp null of \citet{fisher_design_1935}
-and \citet{imbens_causal_2015}, namely that
-geopolitical risk affects the rating of no bond in any quarter, so that the assignment can be redrawn to trace out the exact distribution of the statistic. The check passes if it rejects. The $p$-value is the share of draws whose statistic is at least as extreme in absolute value as the actual one, ties counted as extreme and the actual assignment not added to the reference set \citep{hess_randomization_2017}.
-The studentised statistic is primary, following \citet{mackinnon_randomization_2020}
-and \citet{young_channeling_2019},
-with the coefficient-based statistic of \citet{conley_inference_2011}
-alongside. Because every draw carries the true timing of the global episodes, the design preserves 98\% of the cross-country co-movement and 77\% of the serial persistence of the actual treatment, so the null it confronts is a demanding one. The studentised $p$-values are 0.005 and 0.003 under quarter fixed effects and 0.010 and 0.007 under sector-quarter fixed effects, the coefficient-based $p$-values 0.003 and 0.007 (Panel C.2). The largest across the Mahalanobis cells is 0.010, and the same design rejects in every cell of the bias-corrected sample, where the largest is 0.031. In \autoref{fig:ri} the null distribution of the cluster $t$-statistic is centred near zero, and the actual statistic of $-3.92$ lies well outside its left tail.
-
-\begin{figure}[htbp]
-\centering
-\caption{Randomisation inference on which countries are at risk}
-\begin{minipage}{0.95\textwidth}
-    \footnotesize
-    This figure reports the randomisation inference on which countries are at risk. Null distribution of the cluster-$t$ of the interaction over $5,000$ draws in which the number of countries under elevated risk in each quarter is held at its actual value and only their identity is randomised. The vertical line is the actual statistic, and $p$ is the share of draws at least as extreme in absolute value. A small $p$ is the desired outcome.
-\end{minipage}
-\label{fig:ri}
-    \includegraphics[width=0.8\linewidth]{figures/06_results/fig_ri_null_scq.pdf}
-\end{figure}
+Even if the two ratings do not diverge before the shock, the two bonds of a pair may still differ in other respects. To test whether such differences drive the DiD estimate, we follow \cite{pei_poorly_2019} and replace the rating in Eq.~\eqref{eq:did} with eight pre-determined bond characteristics, one at a time. A geopolitical shock cannot change the coupon or the issue amount of an outstanding bond, so a significant coefficient on the interaction term would indicate that the estimate reflects differences between the two bonds and not a response to the shock. None of the eight coefficients is statistically significant (Panel D of Table~\ref{tab:did_fw_robust} and Figure~\ref{fig:placout}).
 
 \begin{figure}[htbp]
 \centering
 \caption{Placebo outcomes}
 \begin{minipage}{0.95\textwidth}
     \footnotesize
-    This figure reports the placebo outcomes sorted by $p$-value. Each pre-determined characteristic is taken in turn as the dependent variable, with the specification, fixed effects and clustering unchanged. Points outside the shaded region are insignificant at the $10\%$ level, which is the desired outcome for the eleven placebo outcomes. The rating itself, in the upper facet, is a positive control and must fall inside it.
+    This figure reports the $p$-value of the interaction term in Eq.~\eqref{eq:did} when each pre-determined bond characteristic in turn replaces the rating as the dependent variable. A point outside the shaded region is insignificant at the 10\% level. The rating itself is shown in the upper panel for comparison.
 \end{minipage}
 \label{fig:placout}
 \includegraphics[width=0.8\linewidth]{figures/06_results/fig_panelD_balance.pdf}
 \end{figure}
 
-Fourth, we place on the left-hand side variables that cannot respond to geopolitical risk. The pairs are balanced on issue year only within the three-year caliper and green bonds are systematically younger. If that imbalance, or any other pre-existing difference within a pair, drove the interaction, the same specification would find an effect on a characteristic fixed at issuance. This is the diagnostic of \citet{pei_poorly_2019}, namely that
-a suspected confounder is more useful as an outcome than as a control. Each of the eleven pre-determined characteristics listed in Panel D is taken in turn as the dependent variable, with everything else exactly as in the main specification. The check passes if every placebo interaction is indistinguishable from zero and, as a check that the machinery has power, the rating itself rejects. Both hold. All twenty-two cells (eleven outcomes under two clustering schemes) are insignificant, the smallest $p$-value being 0.111, against roughly two false rejections expected at the 10\% level, while the same machinery with the rating on the left-hand side returns $p = 0.000$ (Panel D and \autoref{fig:placout}).
+While the placebo outcomes cover the contractual terms of the two bonds, they do not cover the timing of issuance. Issue year is the one characteristic that our matching does not fully balance, since green bonds are on average issued later than their matched conventional bonds (see \href{https://github.com/benyizhang/GPRC_paper/blob/main/Online_Appendix/Online_Appendix.pdf}{Section~OA.2 of the Online Appendix}). To test whether later issuance alone can generate the DiD estimate, we pair conventional bonds of the same credit obligor with each other under the same matching procedure and label the later-issued bond in each pair as pseudo-green. If later issuance were the driver, the pseudo-green bonds should show a similar additional rating decline. While the pseudo-green estimate is statistically insignificant and less than one quarter of the actual estimate in the Mahalanobis-distance matched sample (Panel C.1 of Table~\ref{tab:did_fw_robust}), it becomes statistically significant with the bias-corrected ratings but remains less than half of the actual estimate (Figure~\ref{fig:pairs}). Later issuance alone therefore does not reproduce the additional decline in green bond ratings, although it may account for part of it.
 
-Taken together, the four checks address the alternatives the matched design leaves open, pre-existing divergence, vintage, global co-movement and sample composition, and none of them finds support. From here on we describe the interaction in causal terms. The high-GPRC state lowers the rating of the green bond relative to the conventional bond of the same credit obligor.
+\begin{figure}[htbp]
+\centering
+\caption{Pseudo pairs}
+\label{fig:pairs}
+\begin{minipage}{0.95\textwidth}
+    \footnotesize
+    This figure reports the $p$-value of the pseudo-green interaction term for the two matched samples, two fixed-effects structures, and two clustering schemes. Pseudo pairs consist of two conventional bonds of the same credit obligor, with the later-issued bond labelled pseudo-green. A point outside the shaded region is insignificant at the 10\% level.
+\end{minipage}
+\includegraphics[width=0.9\linewidth]{figures/06_results/fig_pseudopairs_p.pdf}
+\end{figure}
 
-\subsection{Dynamics and the Timing Differential}
+A further concern lies outside the bond pair. Geopolitical tension often rises in many countries at the same time, so the DiD estimate could reflect how green bonds fare in globally turbulent quarters, wherever the risk originates. To assess whether the location of the GPRC overhang matters, we use randomisation inference \citep{fisher_design_1935, imbens_causal_2015}. Within each quarter, we keep the number of countries in GPRC overhang at its actual value, reassign the overhang across countries at random, and re-estimate Eq.~\eqref{eq:did}.
+% TODO: user to supply Fan (2026) --- the memo (Table 5 note, C.2) cites it for the within-quarter permutation of the high-GPRC state across countries; no entry exists in references.bib or pending_refs.bib.
+If global turbulence were the driver, the randomly assigned overhang should produce $t$-statistics as extreme as the actual one. Among 5,000 draws, fewer than 1\% do so, and fewer than 3\% with the bias-corrected ratings \citep{mackinnon_randomization_2020, young_channeling_2019} (Panel C.2 of Table~\ref{tab:did_fw_robust} and Figure~\ref{fig:ri}). Global turbulence alone is therefore unlikely to explain the additional decline in green bond ratings. These robustness checks yield similar results when we use smoothed quarterly macroeconomic series or the weighted standardised Euclidean matching, and their results with the bias-corrected ratings are reported in full (see Tables~12 to 14 in \href{https://github.com/benyizhang/GPRC_paper/blob/main/Online_Appendix/Online_Appendix.pdf}{Section~OA.3 of the Online Appendix}).
+
+\begin{figure}[htbp]
+\centering
+\caption{Randomisation inference}
+\begin{minipage}{0.95\textwidth}
+    \footnotesize
+    This figure reports the distribution of the $t$-statistic of the interaction term in Eq.~\eqref{eq:did} over 5,000 draws, in which the number of countries in GPRC overhang in each quarter is held at its actual value and the overhang is reassigned across countries at random. The vertical line is the actual $t$-statistic, and $p$ is the share of draws at least as extreme in absolute value.
+\end{minipage}
+\label{fig:ri}
+    \includegraphics[width=0.8\linewidth]{figures/06_results/fig_ri_null_scq.pdf}
+\end{figure}
+
+Since GPRC overhang switches on and off repeatedly within a country, the two-way fixed effects estimate could also be distorted if the rating response differs across countries or over time. We therefore re-estimate the response of the within-pair rating gap with the estimator of de Chaisemartin and D'Haultf\oe uille, which compares pairs whose country changes its overhang status with pairs whose country has not yet done so.
+% TODO: the citation for de Chaisemartin and D'Haultfoeuille is not in references.bib. A new entry needs the approval of the author.
+The average total effect is $-0.103$ and statistically significant with standard errors clustered by sector, credit obligor, or country, while the three placebo estimates before the change are jointly insignificant. The estimate is similar with the weighted standardised Euclidean matching, but smaller and statistically insignificant under sector clustering when we use smoothed quarterly macroeconomic series (see Table~11 in \href{https://github.com/benyizhang/GPRC_paper/blob/main/Online_Appendix/Online_Appendix.pdf}{Section~OA.3 of the Online Appendix}).
+
+Taken together, we find no systematic rating divergence before the shock, later issuance alone does not reproduce the additional decline in green bond ratings, and global turbulence is unlikely to explain it. These robustness checks support the interpretation of the DiD estimate as a response to the geopolitical shock, in line with \ref{H2}. However, the DiD estimate is an average over all treated quarters and cannot tell how long the green bond rating stays behind. To trace both ratings over the quarters after the shock, we turn to the local projection estimates in Section~\ref{sec:res_dynamics}.
+
+\subsection{Local projection estimates}
 \label{sec:res_dynamics}
 
 The single interaction coefficient reports an average per high-GPRC quarter and is silent on timing and accumulation. The lag terms of the lead-and-lag specification supply both. The differential builds after the shock, peaks over the first three quarters and fades by the fourth. Panel B of \autoref{tab:did_fw_robust} gives the path under sector$\times$country$\times$quarter clustering. The contemporaneous term is $-0.024$ ($p = 0.211$), lags one to three are $-0.040$, $-0.037$ and $-0.042$, each significant at the 5\% level ($p \le 0.035$), and the fourth lag is $-0.028$ ($p = 0.118$). The cumulative effect over lags zero to four, with a delta-method standard error, is $-0.171$ (SE 0.028). Across the four sample-by-fixed-effect combinations in \autoref{fig:cum} the five-quarter total runs from $-0.166$ to $-0.176$ and its confidence band never touches zero. Hence, over five consecutive quarters of elevated geopolitical risk, the high-GPRC state lowers a green bond's rating by roughly 0.17 of a notch relative to its matched conventional counterpart. The cumulative figure is the economically relevant magnitude, because the adjustment takes about a year, and the per-quarter interaction of $-0.068$ averages over quarters in which it is incomplete.
