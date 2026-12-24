@@ -14,6 +14,12 @@ Figure~\ref{fig:theorical framework} illustrates our theoretical framework. We m
     \centering
     \caption{Theoretical model framework}
     \label{fig:theorical framework}
+    \begin{minipage}{0.95\linewidth}
+    \footnotesize
+    This figure shows the bond-specific signals in the general form of Eq.~\eqref{eq:B}. The credit judgement shown corresponds to the baseline case $k_G=k_C=0$ (Eq.~\ref{eq:bayes_weights}), and Appendix~\ref{app:a.2} gives the credit judgement for $k_b>0$.
+    \end{minipage}
+    \vspace{2mm}
+
     \includegraphics[width=1\linewidth]{figures/03_model/fig_framework_en.pdf}
 \end{figure}
 
@@ -255,7 +261,7 @@ Figure~\ref{fig:model_paths} illustrates the three propositions with a numerical
 
 \item[H2 (\emph{Divergent rating responses}).]\hyplabel{H2} Green bonds experience steeper rating downgrades than matched conventional bonds following GPRC overhang (Proposition~\ref{prop:diff}). This differential effect implies a negative interaction between GPRC overhang and the green indicator in Eq.~\ref{eq:did} ($\beta_3<0$), as well as a negative GPRC overhang coefficient in the within-pair rating gap specification in Eq.~\ref{eq:rd} ($\beta<0$).
 
-\item[H3 (\emph{Temporary rating divergence}).]\hyplabel{H3} The GPRC overhang-driven rating gap between green and matched conventional bonds is temporary under the information precision channel (Proposition~\ref{prop:rating convergence}). In the dynamic model specifications, the green-minus-conventional rating gap, $\mathrm{Gap}(h)$, widens initially, reaches a trough, and then narrows as common obligor-level information accumulates, while both rating responses converge towards the same long-run level (Eqs.~\ref{eq:Dh} to \ref{eq:rho_threshold}).
+\item[H3 (\emph{Temporary rating divergence}).]\hyplabel{H3} The GPRC overhang-driven rating gap between green and matched conventional bonds is temporary under the information precision channel (Proposition~\ref{prop:rating convergence}). In the dynamic model specifications, the green-minus-conventional rating gap, $\mathrm{Gap}(h)$, opens in the impact quarter, reaches a single trough, and then narrows as common obligor-level information accumulates, while both rating responses converge towards the same long-run level (Eqs.~\ref{eq:Dh} to \ref{eq:rho_threshold}). If rating inertia is sufficiently strong (Eq.~\ref{eq:rho_threshold}), the gap continues to widen after the impact quarter before it narrows.
 \end{description}
 
 The hypotheses are not equally informative about the underlying mechanism. H1 and H2 are implied by the information precision channel, but a negative interaction on its own can also arise under an incremental risk exposure channel. H3 is the discriminating prediction, since only the information precision channel predicts a gap that closes as post-shock obligor-level information accumulates (Proposition~\ref{prop:rating convergence}). By contrast, when the incremental risk exposure channel ($k_G > k_C$) is included, the gap persists and converges to $-(k_G - k_C)$, as shown in Appendix~\ref{app:B.3}. Rather than exhaustively investigating all possible channels, our empirical analysis focuses primarily on testing the predictions of the information precision channel. Section~\ref{sec:results} reports the main results on the rating responses of the two bonds and the post-shock time profile of the gap, while Section~\ref{sec:discussion} discusses how these results relate to competing channels.
